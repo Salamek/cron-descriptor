@@ -497,6 +497,10 @@ def test_comma_with_trailing_every_step(options: Options) -> None:
     assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
     assert get_description("5,15,*/10 * * * *", options) == "At 5, 15 minutes past the hour, and every 10 minutes"
     assert get_description("5,*/10 * * * * *", options) == "At 5 seconds past the minute and every 10 seconds"
+    assert (
+        get_description("5,*/10,*/15 * * * *", options)
+        == "At 5 minutes past the hour, every 10 minutes, and every 15 minutes"
+    )
     assert get_description("0 0 10,*/3 * *", options) == "At 12:00 AM, on day 10 of the month and every 3 days"
 
 
