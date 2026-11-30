@@ -646,7 +646,12 @@ class ExpressionDescriptor:
 
         if "/" in expression:
             segments = expression.split("/")
-            description = get_interval_description_format(segments[1]).format(segments[1])
+            # a step of 1 is the same as "*": "every minute", not "every 1 minutes"
+            description = (
+                all_description
+                if segments[1] == "1"
+                else get_interval_description_format(segments[1]).format(segments[1])
+            )
 
             # interval contains 'between' piece (i.e. 2-59/3 )
             if "-" in segments[0]:
