@@ -367,6 +367,18 @@ def test_minutes_interval_with_step_value(options: Options) -> None:
 def test_hours_interval_with_step_value(options: Options) -> None:
     assert get_description("* * 5/8 * * ?", options) == "Every second, every 8 hours, starting at 05:00 AM"
 
+def test_seconds_interval_with_step_of_one(options: Options) -> None:
+    assert get_description("5/1 * * * * ?", options) == "Every second, starting at 5 seconds past the minute"
+
+def test_minutes_interval_with_step_of_one(options: Options) -> None:
+    assert get_description("0 5/1 * * * ?", options) == "Every minute, starting at 5 minutes past the hour"
+
+def test_hours_interval_with_step_of_one(options: Options) -> None:
+    assert get_description("0 0 1/1 * * ?", options) == "Every hour, starting at 01:00 AM"
+
+def test_years_interval_with_step_of_one(options: Options) -> None:
+    assert get_description("0 0 12 * * ? 2025/1", options) == "At 12:00 PM, 2025 through 9999"
+
 def test_day_of_month_interval_with_step_value(options: Options) -> None:
     assert get_description("0 5 7 2/3 * ? *", options) == "At 07:05 AM, every 3 days, starting on day 2 of the month"
 
