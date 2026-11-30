@@ -192,6 +192,11 @@ class ExpressionParser:
         length = len(expression_parts)
         for i in range(length):
 
+            # In a list, "*/1" covers every value and "1-3/1" is the range "1-3"
+            if "," in expression_parts[i]:
+                items = expression_parts[i].split(",")
+                expression_parts[i] = "*" if "*/1" in items else ",".join(re.sub(r"^(\w+-\w+)/1$", r"\1", item) for item in items)
+
             # convert all '*/1' to '*'
             if expression_parts[i] == "*/1":
                 expression_parts[i] = "*"

@@ -574,3 +574,15 @@ def test_list_starting_with_zero_or_one_step(options: Options) -> None:
     assert get_description("0 0 1 1/6,11/6 *", options) == (
         "At 12:00 AM, on day 1 of the month, only in every 6 months and every 6 months, starting November"
     )
+
+
+def test_step_of_one_in_list(options: Options) -> None:
+    # "*/1" covers every value, so the whole list does
+    assert get_description("* * */1,5 * *", options) == "Every minute"
+    assert get_description("* * * 5,*/1 *", options) == "Every minute"
+    assert get_description("0 0/1,30 * * * ?", options) == "Every minute"
+    # "1-3/1" is the range "1-3"
+    assert get_description("* * * 1-3/1,8 *", options) == "Every minute, only in January through March and August"
+    assert get_description("* * 1-5/1,20 * *", options) == "Every minute, on day 1 through 5 and 20 of the month"
+    # other steps are kept
+    assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
