@@ -176,6 +176,9 @@ class ExpressionParser:
         if expression_parts[0] == "0":
             expression_parts[0] = ""
 
+        # Resolve this first: a "/" left in the list would change how the next time part is read
+        expression_parts[:] = [self._normalize_step_of_one_in_list(part) for part in expression_parts]
+
         # If time interval is specified for seconds or minutes and next time part is single item, make it a "self-range" so
         # the expression can be interpreted as an interval 'between' range.
         # For example:
@@ -191,11 +194,6 @@ class ExpressionParser:
         # Loop through all parts and apply global normalization
         length = len(expression_parts)
         for i in range(length):
-
-            # In a list, "*/1" covers every value and "1-3/1" is the range "1-3"
-            if "," in expression_parts[i]:
-                items = expression_parts[i].split(",")
-                expression_parts[i] = "*" if "*/1" in items else ",".join(re.sub(r"^(\w+-\w+)/1$", r"\1", item) for item in items)
 
             # convert all '*/1' to '*'
             if expression_parts[i] == "*/1":
@@ -220,6 +218,15 @@ class ExpressionParser:
                 if step_range_through is not None:
                     parts = expression_parts[i].split("/")
                     expression_parts[i] = f"{parts[0]}-{step_range_through}/{parts[1]}"
+
+    def _normalize_step_of_one_in_list(self, expression: str) -> str:
+        """In a list, "*/1" covers every value and "1-3/1" is the range "1-3"."""
+        items = expression.split(",")
+        if len(items) == 1:
+            return expression
+        if "*/1" in items:
+            return "*"
+        return ",".join(re.sub(r"^(\w+-\w+)/1$", r"\1", item) for item in items)
 
     def _normalize_day_of_week_names(self, expression: str) -> str:
         """Convert SUN-SAT names to 0-6, and a bare L to 6."""

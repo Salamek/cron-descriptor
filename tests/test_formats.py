@@ -584,5 +584,7 @@ def test_step_of_one_in_list(options: Options) -> None:
     # "1-3/1" is the range "1-3"
     assert get_description("* * * 1-3/1,8 *", options) == "Every minute, only in January through March and August"
     assert get_description("* * 1-5/1,20 * *", options) == "Every minute, on day 1 through 5 and 20 of the month"
+    # the hour reads as it does without the "/1"
+    assert get_description("0,8-31/1 23 * * *", options) == get_description("0,8-31 23 * * *", options)
     # other steps are kept
     assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
