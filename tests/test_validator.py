@@ -163,3 +163,22 @@ def test_weekday_occurrence_starts_at_one(expression: str) -> None:
     with pytest.raises(FormatError, match="Accepted week value is 1~5"):
         ExpressionValidator().validate(expression)
 
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "*/0 * * * *",
+        "1/0 * * * *",
+        "1-5/0 * * * *",
+        "* */0 * * *",
+        "* * */0 * *",
+        "* * * */0 *",
+        "* * * * */0",
+        "* * ? * 1-3/0",
+        "0 * * ? * * */0",
+    ],
+)
+def test_step_of_zero_is_invalid(expression: str) -> None:
+    with pytest.raises(FormatError, match="Accepted increment value range is 1~"):
+        ExpressionValidator().validate(expression)
+
