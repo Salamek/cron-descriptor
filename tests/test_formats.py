@@ -20,6 +20,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+import pytest
+
 from cron_descriptor import Options, get_description
 
 """
@@ -574,3 +576,33 @@ def test_list_starting_with_zero_or_one_step(options: Options) -> None:
     assert get_description("0 0 1 1/6,11/6 *", options) == (
         "At 12:00 AM, on day 1 of the month, only in every 6 months and every 6 months, starting November"
     )
+
+
+def test_step_of_one_in_list(options: Options) -> None:
+    # "*/1" covers every value, so the whole list does
+    assert get_description("* * */1,5 * *", options) == "Every minute"
+    assert get_description("* * * 5,*/1 *", options) == "Every minute"
+    assert get_description("0 0/1,30 * * * ?", options) == "Every minute"
+    # "1-3/1" is the range "1-3"
+    assert get_description("* * * 1-3/1,8 *", options) == "Every minute, only in January through March and August"
+    assert get_description("* * 1-5/1,20 * *", options) == "Every minute, on day 1 through 5 and 20 of the month"
+    # the hour reads as it does without the "/1"
+    assert get_description("0,8-31/1 23 * * *", options) == get_description("0,8-31 23 * * *", options)
+    # other steps are kept
+    assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
+
+
+@pytest.mark.parametrize(("expression", "expected"), [  # type: ignore[untyped-decorator]
+    # neither day field starts with "*", so either one may match and every day does
+    ("0 0 10,*/1 * MON", "At 12:00 AM"),
+    ("0 0 10 * MON,*/1", "At 12:00 AM"),
+    ("0 0 1/1,10 * MON", "At 12:00 AM"),
+    # one day field starts with "*", so both have to match
+    ("0 0 */1,10 * MON", "At 12:00 AM, only on Monday"),
+    ("0 0 10 * */1,MON", "At 12:00 AM, on day 10 of the month"),
+    ("0 0 10,*/1 * *", "At 12:00 AM"),
+    ("0 0 * * MON,*/1", "At 12:00 AM"),
+    ("0 0 10,*/1 * */2", "At 12:00 AM, every 2 days of the week"),
+])
+def test_step_of_one_in_day_list(options: Options, expression: str, expected: str) -> None:
+    assert get_description(expression, options) == expected

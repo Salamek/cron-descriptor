@@ -128,6 +128,10 @@ class ExpressionParser:
         expression_parts[3] = expression_parts[3].replace("?", "*").upper()
         expression_parts[5] = expression_parts[5].replace("?", "*")
 
+        # As in Cronie: if neither day field starts with "*", a day that matches either of them is enough.
+        # Check this before the "1/" start values below are rewritten.
+        either_day_field_matches = not any(expression_parts[i].startswith("*") for i in (3, 5))
+
         # convert 0/, 1/ to */
         if expression_parts[0].startswith("0/"):
             expression_parts[0] = expression_parts[0].replace("0/", "*/", 1)  # seconds
@@ -176,6 +180,13 @@ class ExpressionParser:
         if expression_parts[0] == "0":
             expression_parts[0] = ""
 
+        # Resolve this first: a "/" left in the list would change how the next time part is read
+        covers_every_day = either_day_field_matches and any(
+            self._is_list_with_step_of_one(expression_parts[i]) for i in (3, 5))
+        expression_parts[:] = [self._normalize_step_of_one_in_list(part) for part in expression_parts]
+        if covers_every_day:
+            expression_parts[3] = expression_parts[5] = "*"
+
         # If time interval is specified for seconds or minutes and next time part is single item, make it a "self-range" so
         # the expression can be interpreted as an interval 'between' range.
         # For example:
@@ -215,6 +226,20 @@ class ExpressionParser:
                 if step_range_through is not None:
                     parts = expression_parts[i].split("/")
                     expression_parts[i] = f"{parts[0]}-{step_range_through}/{parts[1]}"
+
+    def _is_list_with_step_of_one(self, expression: str) -> bool:
+        """Tells if the expression is a list with a "*/1" item."""
+        items = expression.split(",")
+        return len(items) > 1 and "*/1" in items
+
+    def _normalize_step_of_one_in_list(self, expression: str) -> str:
+        """In a list, "*/1" covers every value and "1-3/1" is the range "1-3"."""
+        if self._is_list_with_step_of_one(expression):
+            return "*"
+        items = expression.split(",")
+        if len(items) == 1:
+            return expression
+        return ",".join(re.sub(r"^(\w+-\w+)/1$", r"\1", item) for item in items)
 
     def _normalize_day_of_week_names(self, expression: str) -> str:
         """Convert SUN-SAT names to 0-6, and a bare L to 6."""
