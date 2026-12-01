@@ -527,11 +527,21 @@ def test_comma_with_leading_every_step(options: Options) -> None:
         "At 12:00 AM, on day 1 of the month, every 3 months and only in February"
     )
     assert get_description("0 0 * * */2,4", options) == "At 12:00 AM, every 2 days of the week and only on Thursday"
-    assert get_description("0 0 10 * */2,4", options) == (
-        "At 12:00 AM, on day 10 of the month, every 2 days of the week and Thursday"
-    )
     assert get_description("*/10,5,*/15 * * * *", options) == (
         "Every 10 minutes, at 5 minutes past the hour, and every 15 minutes"
+    )
+
+
+def test_day_of_month_with_day_of_week_list(options: Options) -> None:
+    # Cron ANDs the two fields when day-of-week starts with "*" and ORs them when it starts with a value
+    assert get_description("0 0 10 * */2,4", options) == (
+        "At 12:00 AM, on day 10 of the month, only on every 2 days of the week and Thursday"
+    )
+    assert get_description("0 0 10 * */2", options) == (
+        "At 12:00 AM, on day 10 of the month, only on every 2 days of the week"
+    )
+    assert get_description("0 0 10 * 4,*/2", options) == (
+        "At 12:00 AM, on day 10 of the month, or on Thursday and every 2 days of the week"
     )
 
 

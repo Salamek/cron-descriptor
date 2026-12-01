@@ -468,7 +468,7 @@ class ExpressionDescriptor:
                     groups[0] += ","
                 return self.get_list_description(groups)
 
-        return self.get_segment_description(
+        description = self.get_segment_description(
             self._expression_parts[5],
             self.translate(", every day"),
             get_day_name,
@@ -476,6 +476,13 @@ class ExpressionDescriptor:
             lambda _: self.translate(", {0} through {1}"),
             get_format,
             lambda _: self.translate(", {0} through {1}"),
+        )
+        # A day-of-week field starting with "*" (e.g. "*/2,4") makes cron AND it with a
+        # restricted day-of-month, the same "asterisk bug" as above, so say "only on"
+        return (
+            self.translate(", only on {0}").format(description[len(self._leading_separator(description)):])
+            if description and dow_expression.startswith("*/") and not self._expression_parts[3].startswith("*")
+            else description
         )
 
     def get_month_description(self) -> str:
