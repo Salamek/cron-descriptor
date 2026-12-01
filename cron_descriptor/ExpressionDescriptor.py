@@ -727,17 +727,28 @@ class ExpressionDescriptor:
         the field format ("at {0} minutes past the hour") when they come last.
         """
         if all(segment.startswith("*/") for segment in segments):
-            # Only steps: the field format is not used. Keep the ", " that some fields'
-            # interval formats start with (", every 2 days")
+            # Only steps: the field format is not used. Keep the separator that some fields'
+            # interval formats start with (", every 2 days") once, before the whole list
             step = segments[0].split("/")[1]
-            prefix = ", " if get_interval_description_format(step).format(step).startswith(", ") else ""
-            return prefix + description_content
+            return ExpressionDescriptor._leading_separator(
+                get_interval_description_format(step).format(step),
+            ) + description_content
 
         last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
         wrapped_length = item_starts[last_other + 1]
         return get_description_format(expression).format(
             description_content[:wrapped_length],
         ) + description_content[wrapped_length:]
+
+    @staticmethod
+    def _leading_separator(description: str) -> str:
+        """Returns the separator a description starts with, if any.
+
+        Interval formats of some fields start with one, and it differs per locale:
+        ", " in en_US, "、" in ja_JP, "، " in fa_IR.
+        """
+        match = re.match(r"\W*", description)
+        return match.group() if match else ""
 
     def _describe_step_in_comma(
         self,
@@ -753,9 +764,9 @@ class ExpressionDescriptor:
         """
         sub_segments = segment.split("/")
         step_description = get_interval_description_format(sub_segments[1]).format(sub_segments[1])
-        # Some fields' interval formats start with ", " (", every 2 days"), which would
+        # Some fields' interval formats start with a separator (", every 2 days"), which would
         # leave a dangling separator once the list is wrapped in the field's format
-        step_description = step_description.removeprefix(", ")
+        step_description = step_description.removeprefix(self._leading_separator(step_description))
         if "-" in sub_segments[0]:
             between_desc = self.generate_between_segment_description(
                 sub_segments[0], get_range_format, get_single_item_description,
