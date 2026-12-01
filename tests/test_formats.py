@@ -518,6 +518,36 @@ def test_comma_with_trailing_every_step(options: Options) -> None:
     assert get_description("0 0 10,*/3 * *", options) == "At 12:00 AM, on day 10 of the month and every 3 days"
 
 
+def test_comma_with_only_every_steps(options: Options) -> None:
+    assert get_description("*/10,*/15 * * * *", options) == "Every 10 minutes and every 15 minutes"
+    assert get_description("*/10,*/15 * * * * *", options) == "Every 10 seconds and every 15 seconds"
+    assert get_description("0 */2,*/3 * * *", options) == "Every 2 hours and every 3 hours"
+    assert get_description("5 */2,*/3 * * *", options) == (
+        "At 5 minutes past the hour, every 2 hours and every 3 hours"
+    )
+    assert get_description("*/5,*/10,*/15 * * * *", options) == (
+        "Every 5 minutes, every 10 minutes, and every 15 minutes"
+    )
+    assert get_description("0 0 */2,*/3 * *", options) == "At 12:00 AM, every 2 days and every 3 days"
+    assert get_description("0 0 1 */2,*/3 *", options) == (
+        "At 12:00 AM, on day 1 of the month, every 2 months and every 3 months"
+    )
+    assert get_description("0 0 * * */2,*/3", options) == (
+        "At 12:00 AM, every 2 days of the week and every 3 days of the week"
+    )
+
+
+def test_comma_with_only_every_steps_keeps_locale_separator_once() -> None:
+    # ja_JP interval formats start with "、" and fa_IR ones with "، ": it belongs before the
+    # whole list, not before each item
+    ja = Options(locale_code="ja_JP")
+    assert get_description("0 0 */2,*/3 * *", ja) == "次において実施 00:00、2 日ごと と 3 日ごと"
+    assert get_description("0 0 1 */2,*/3 *", ja) == "次において実施 00:00、月の 1 日目、2 か月ごと と 3 か月ごと"
+    assert get_description("0 0 1,*/3 * *", ja) == "次において実施 00:00、月の 1 日目 と 3 日ごと"
+    fa = Options(locale_code="fa_IR")
+    assert get_description("0 0 */2,*/3 * *", fa) == "در 00:00، هر 2 روز و هر 3 روز"
+
+
 def test_day_of_week_nth_list_same_day(options: Options) -> None:
     assert get_description("0 0 9 * * 1#2,1#4", options) == "At 09:00 AM, on the second and fourth Monday of the month"
     assert get_description("0 45 7 * * 5#1,5#3,5#5", options) == (
