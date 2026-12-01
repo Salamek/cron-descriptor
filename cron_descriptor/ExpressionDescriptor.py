@@ -645,14 +645,11 @@ class ExpressionDescriptor:
                 else:
                     description_content += (get_list_item_description or get_single_item_description)(segment)
 
-            # Trailing items like */10 already name their unit ("every 10 minutes"), so the field format
-            # ("at {0} minutes past the hour") wraps only the items before them
             item_starts.append(len(description_content))
-            last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
-            wrapped_length = item_starts[last_other + 1]
-            return get_description_format(expression).format(
-                description_content[:wrapped_length],
-            ) + description_content[wrapped_length:]
+            return self._wrap_list_description(
+                expression, segments, description_content, item_starts,
+                get_interval_description_format, get_description_format,
+            )
 
         if "/" in expression:
             segments = expression.split("/")
@@ -714,6 +711,33 @@ class ExpressionDescriptor:
         description += between_description_format.format(between_segment_1_description, between_segment_2_description)
 
         return description
+
+    @staticmethod
+    def _wrap_list_description(
+        expression: str,
+        segments: list[str],
+        description_content: str,
+        item_starts: list[int],
+        get_interval_description_format: Callable[[str], str],
+        get_description_format: Callable[[str], str],
+    ) -> str:
+        """Wraps the described list items in the field format.
+
+        Items like */10 already name their unit ("every 10 minutes"), so they are left out of
+        the field format ("at {0} minutes past the hour") when they come last.
+        """
+        if all(segment.startswith("*/") for segment in segments):
+            # Only steps: the field format is not used. Keep the ", " that some fields'
+            # interval formats start with (", every 2 days")
+            step = segments[0].split("/")[1]
+            prefix = ", " if get_interval_description_format(step).format(step).startswith(", ") else ""
+            return prefix + description_content
+
+        last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
+        wrapped_length = item_starts[last_other + 1]
+        return get_description_format(expression).format(
+            description_content[:wrapped_length],
+        ) + description_content[wrapped_length:]
 
     def _describe_step_in_comma(
         self,

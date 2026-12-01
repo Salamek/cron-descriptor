@@ -516,6 +516,25 @@ def test_comma_with_trailing_every_step(options: Options) -> None:
     assert get_description("0 0 10,*/3 * *", options) == "At 12:00 AM, on day 10 of the month and every 3 days"
 
 
+def test_comma_with_only_every_steps(options: Options) -> None:
+    assert get_description("*/10,*/15 * * * *", options) == "Every 10 minutes and every 15 minutes"
+    assert get_description("*/10,*/15 * * * * *", options) == "Every 10 seconds and every 15 seconds"
+    assert get_description("0 */2,*/3 * * *", options) == "Every 2 hours and every 3 hours"
+    assert get_description("5 */2,*/3 * * *", options) == (
+        "At 5 minutes past the hour, every 2 hours and every 3 hours"
+    )
+    assert get_description("*/5,*/10,*/15 * * * *", options) == (
+        "Every 5 minutes, every 10 minutes, and every 15 minutes"
+    )
+    assert get_description("0 0 */2,*/3 * *", options) == "At 12:00 AM, every 2 days and every 3 days"
+    assert get_description("0 0 1 */2,*/3 *", options) == (
+        "At 12:00 AM, on day 1 of the month, every 2 months and every 3 months"
+    )
+    assert get_description("0 0 * * */2,*/3", options) == (
+        "At 12:00 AM, every 2 days of the week and every 3 days of the week"
+    )
+
+
 def test_day_of_week_nth_list_same_day(options: Options) -> None:
     assert get_description("0 0 9 * * 1#2,1#4", options) == "At 09:00 AM, on the second and fourth Monday of the month"
     assert get_description("0 45 7 * * 5#1,5#3,5#5", options) == (
