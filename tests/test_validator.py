@@ -153,3 +153,13 @@ def test_valid_month_and_weekday_lists(expression: str) -> None:
 def test_invalid_month_and_weekday_lists(expression: str) -> None:
     with pytest.raises(FormatError):
         ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["* * * * 1#0", "* * * * MON#0", "0 0 9 ? * 5#0"],
+)
+def test_weekday_occurrence_starts_at_one(expression: str) -> None:
+    with pytest.raises(FormatError, match="Accepted week value is 1~5"):
+        ExpressionValidator().validate(expression)
+
