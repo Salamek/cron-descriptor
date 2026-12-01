@@ -514,7 +514,7 @@ class ExpressionValidator:
         elif re.match(r"\d#\d$", expr):
             parts = expr.split("#")
             self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-            self.check_range(expr=parts[1], mi=mi, mx=5, prefix=prefix, type_="dow")
+            self.check_range(expr=parts[1], mi=1, mx=5, prefix=prefix, type_="dow")
         elif re.match(r"\D{3}#\d$", expr):
             parts = expr.split("#")
             cron_days = {v: k for (k, v) in self._cron_days.items()}
@@ -523,7 +523,7 @@ class ExpressionValidator:
             except KeyError as e:
                 msg = f"({prefix}) Invalid value '{expr}'"
                 raise FormatError(msg) from e
-            self.check_range(expr=parts[1], mi=mi, mx=5, prefix=prefix, type_="dow")
+            self.check_range(expr=parts[1], mi=1, mx=5, prefix=prefix, type_="dow")
         else:
             msg = f"({prefix}) Illegal Expression Format '{expr}'"
             raise FormatError(msg)
