@@ -32,7 +32,7 @@ from cron_descriptor import ExpressionDescriptor
             "5,1/2", False,
             "At 12:00 AM, only on Friday and every 2 days of the week, Monday through Sunday",
         ),
-        ("1/2,5", True, "At 12:00 AM, only on every 2 days of the week and Thursday"),
+        ("1/2,5", True, "At 12:00 AM, every 2 days of the week and only on Thursday"),
         (
             "5,1/2", True,
             "At 12:00 AM, only on Thursday and every 2 days of the week, Sunday through Saturday",
