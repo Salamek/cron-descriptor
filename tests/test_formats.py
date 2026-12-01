@@ -592,7 +592,7 @@ def test_step_of_one_in_list(options: Options) -> None:
     assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
 
 
-@pytest.mark.parametrize(("expression", "expected"), [
+@pytest.mark.parametrize(("expression", "expected"), [  # type: ignore[untyped-decorator]
     # neither day field starts with "*", so either one may match and every day does
     ("0 0 10,*/1 * MON", "At 12:00 AM"),
     ("0 0 10 * MON,*/1", "At 12:00 AM"),
