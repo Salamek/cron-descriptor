@@ -151,7 +151,7 @@ class ExpressionValidator:
             elif re.match(r"\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
                 self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=mi, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"\d{1,2}-\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
@@ -159,11 +159,11 @@ class ExpressionValidator:
                 self.check_range(expr=fst_parts[0], mi=mi, mx=mx, prefix=prefix)
                 self.check_range(expr=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
                 self.compare_range(st=fst_parts[0], ed=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=mi, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"\*/\d{1,2}$", expr):
                 parts = expr.split("/")
-                self.check_range(type_="interval", expr=parts[1], mi=mi, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"^(\d{1,2}|\d{1,2}-\d{1,2})(,\d{1,2}|,\d{1,2}-\d{1,2})+$", expr):
                 limit = 60
@@ -214,7 +214,7 @@ class ExpressionValidator:
             elif re.match(r"\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
                 self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=mi, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"\d{1,2}-\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
@@ -222,11 +222,11 @@ class ExpressionValidator:
                 self.check_range(expr=fst_parts[0], mi=mi, mx=mx, prefix=prefix)
                 self.check_range(expr=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
                 self.compare_range(st=fst_parts[0], ed=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=mi, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"\*/\d{1,2}$", expr):
                 parts = expr.split("/")
-                self.check_range(type_="interval", expr=parts[1], mi=mi, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"^(\d{1,2}|\d{1,2}-\d{1,2})(,\d{1,2}|,\d{1,2}-\d{1,2})+$", expr):
                 limit = 24
@@ -279,7 +279,7 @@ class ExpressionValidator:
             elif re.match(r"\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
                 self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"\d{1,2}-\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
@@ -287,11 +287,11 @@ class ExpressionValidator:
                 self.check_range(expr=fst_parts[0], mi=mi, mx=mx, prefix=prefix)
                 self.check_range(expr=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
                 self.compare_range(st=fst_parts[0], ed=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"\*/\d{1,2}$", expr):
                 parts = expr.split("/")
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"^\d{1,2}(,\d{1,2})+$", expr):
                 limit = 31
@@ -366,7 +366,7 @@ class ExpressionValidator:
             elif re.match(r"\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
                 self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=mx, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
             elif re.match(r"\d{1,2}-\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
@@ -374,11 +374,11 @@ class ExpressionValidator:
                 self.check_range(expr=fst_parts[0], mi=mi, mx=mx, prefix=prefix)
                 self.check_range(expr=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
                 self.compare_range(st=fst_parts[0], ed=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=12, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=12, prefix=prefix)
 
             elif re.match(r"\*/\d{1,2}$", expr):
                 parts = expr.split("/")
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=12, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=12, prefix=prefix)
 
             elif re.match(r"^\d{1,2}(,\d{1,2})+$", expr):
                 limit = 12
@@ -452,7 +452,7 @@ class ExpressionValidator:
         elif re.match(r"\d{1}/\d{1}$", expr):
             parts = expr.split("/")
             self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-            self.check_range(type_="interval", expr=parts[1], mi=0, mx=mx, prefix=prefix)
+            self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
         elif re.match(r"\d{1}-\d{1}/\d{1}$", expr):
             parts = expr.split("/")
@@ -460,11 +460,11 @@ class ExpressionValidator:
             self.check_range(expr=fst_parts[0], mi=mi, mx=mx, prefix=prefix)
             self.check_range(expr=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
             self.compare_range(st=fst_parts[0], ed=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
-            self.check_range(type_="interval", expr=parts[1], mi=0, mx=mx, prefix=prefix)
+            self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
         elif re.match(r"[*]/\d{1}$", expr):
             parts = expr.split("/")
-            self.check_range(type_="interval", expr=parts[1], mi=0, mx=mx, prefix=prefix)
+            self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
         elif re.match(r"\d{1}-\d{1}$", expr):
             parts = expr.split("-")
@@ -555,7 +555,7 @@ class ExpressionValidator:
             elif re.match(r"\d{4}/\d{1,3}$", expr):
                 parts = expr.split("/")
                 self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=129, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=129, prefix=prefix)
 
             elif re.match(r"\d{4}-\d{4}/\d{1,3}$", expr):
                 parts = expr.split("/")
@@ -563,16 +563,16 @@ class ExpressionValidator:
                 self.check_range(expr=fst_parts[0], mi=mi, mx=mx, prefix=prefix)
                 self.check_range(expr=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
                 self.compare_range(st=fst_parts[0], ed=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=129, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=129, prefix=prefix)
 
             elif re.match(r"\*/\d{1,3}$", expr):
                 parts = expr.split("/")
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=129, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=129, prefix=prefix)
 
             elif re.match(r"\d{1}/\d{1,3}$", expr):
                 parts = expr.split("/")
                 self.check_range(expr=parts[0], mi=0, mx=129, prefix=prefix)
-                self.check_range(type_="interval", expr=parts[1], mi=0, mx=129, prefix=prefix)
+                self.check_range(type_="interval", expr=parts[1], mi=1, mx=129, prefix=prefix)
 
             elif re.match(r"^(\d{4}|\d{4}-\d{4})(,\d{4}|,\d{4}-\d{4})+$", expr):
                 limit = 84
