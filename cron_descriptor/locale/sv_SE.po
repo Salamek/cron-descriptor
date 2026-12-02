@@ -206,3 +206,7 @@ msgstr ", varje timme"
 #, python-brace-format
 msgid ", starting {0}"
 msgstr ", börjar {0}"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr ", {0} dagar före den sista dagen i månaden"

@@ -218,3 +218,7 @@ msgstr ", a cada minuto"
 #: ExpressionDescriptor.py:434
 msgid ", every hour"
 msgstr ", a cada hora"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr ", {0} dias antes do último dia do mês"

@@ -211,3 +211,7 @@ msgstr ", ஒவ்வொரு நிமிடமும்"
 #: ExpressionDescriptor.py:434
 msgid ", every hour"
 msgstr ", ஒவ்வொரு மணி நேரமும்"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr ", மாதத்தின் கடைசி நாளுக்கு {0} நாட்கள் முன்பு"

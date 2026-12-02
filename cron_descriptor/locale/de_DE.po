@@ -228,3 +228,7 @@ msgstr ", beginnend {0}"
 #, python-brace-format
 msgid ", every {0} weeks"
 msgstr ", alle {0} Wochen"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr ", {0} Tage vor dem letzten Tag des Monats"

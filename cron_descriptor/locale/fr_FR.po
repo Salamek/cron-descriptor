@@ -224,3 +224,7 @@ msgstr ", toutes les heures"
 #, python-brace-format
 msgid ", starting {0}"
 msgstr ", départ {0}"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr ", {0} jours avant le dernier jour du mois"

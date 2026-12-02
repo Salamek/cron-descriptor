@@ -224,3 +224,7 @@ msgstr ", mỗi phút"
 #: ExpressionDescriptor.py:553
 msgid ", every hour"
 msgstr ", mỗi giờ"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr ", {0} ngày trước ngày cuối tháng"

@@ -244,7 +244,7 @@ msgid ", starting {0}"
 msgstr "เริ่มต้น{0}"
 
 #: ExpressionDescriptor.py:390
-#, fuzzy
+#, python-brace-format
 msgid ", {0} days before the last day of the month"
 msgstr " {0} วันก่อนวันสุดท้ายของเดือน"
 

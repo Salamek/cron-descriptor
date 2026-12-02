@@ -223,3 +223,7 @@ msgstr "、毎分"
 #: ExpressionDescriptor.py:553
 msgid ", every hour"
 msgstr "、毎時"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr "、月末から {0} 日前"

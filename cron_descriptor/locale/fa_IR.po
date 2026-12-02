@@ -168,7 +168,7 @@ msgstr "، فقط در {0}"
 
 #: ExpressionDescriptor.py:350
 msgid ", on the last day of the month"
-msgstr "، در آخرین {0} ماه"
+msgstr "، در آخرین روز ماه"
 
 #: ExpressionDescriptor.py:352
 msgid ", on the last weekday of the month"
@@ -224,3 +224,7 @@ msgstr "، هر دقیقه"
 #: ExpressionDescriptor.py:553
 msgid ", every hour"
 msgstr "، هر ساعت"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr "، {0} روز قبل از آخرین روز ماه"

@@ -215,3 +215,7 @@ msgstr ", každú minútu"
 #: ExpressionDescriptor.py:434
 msgid ", every hour"
 msgstr ", každú hodinu"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month"
+msgstr ", {0} dní pred posledným dňom mesiaca"
