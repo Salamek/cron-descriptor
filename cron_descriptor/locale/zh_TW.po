@@ -196,7 +196,7 @@ msgstr ", 開始 {0}"
 
 #. CommaDaysBeforeTheLastDayOfTheMonth
 msgid ", {0} days before the last day of the month"
-msgstr ", {0} 這個月的最後一天的前幾天"
+msgstr ", 每月最後一天的前 {0} 天"
 
 #. ComaOnlyInYearX0
 msgid ", only in {0}"

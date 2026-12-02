@@ -22,6 +22,7 @@
 
 import logging
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,6 +30,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+import polib
 import pytest
 
 from cron_descriptor import ExpressionDescriptor, Options
@@ -150,3 +152,20 @@ def test_missing_translation_keeps_optional_key_fallback() -> None:
     descriptor = ExpressionDescriptor("* * * * *", locale_code="en_US")
     assert descriptor.translate("at {0} [hourRanges]") == ""
     assert descriptor.translate("at {0}") == "at {0}"
+
+
+def _catalogs() -> list[Path]:
+    return sorted((Path(__file__).resolve().parents[1] / "cron_descriptor" / "locale").glob("*.mo"))
+
+
+@pytest.mark.parametrize("catalog", _catalogs(), ids=lambda path: path.stem)  # type: ignore[untyped-decorator]
+def test_translations_keep_the_placeholders_of_their_message(catalog: Path) -> None:
+    for entry in polib.mofile(str(catalog)):
+        placeholders = set(re.findall(r"\{\d+\}", entry.msgid))
+        assert set(re.findall(r"\{\d+\}", entry.msgstr)) == placeholders, (entry.msgid, entry.msgstr)
+
+
+@pytest.mark.parametrize("catalog", _catalogs(), ids=lambda path: path.stem)  # type: ignore[untyped-decorator]
+def test_days_before_the_last_day_of_the_month_in_every_locale(catalog: Path) -> None:
+    descriptor = ExpressionDescriptor("0 0 L-5 * *", locale_code=catalog.stem, use_24hour_time_format=True)
+    assert "5" in descriptor.get_description()
