@@ -37,7 +37,7 @@ dev = [
     "mypy",
     "polib"
 ]
-test = ["pytest"]
+test = ["pytest", "polib"]
 
 [project.readme]
 file = "README.md"
