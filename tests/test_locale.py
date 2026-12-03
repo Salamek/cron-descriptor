@@ -194,3 +194,23 @@ def test_thai_every_minute_is_described_instead_of_raising() -> None:
 def test_thai_every_second_day_keeps_the_time_of_day() -> None:
     descriptor = ExpressionDescriptor("0 0 */2 * *", locale_code="th_TH", use_24hour_time_format=True)
     assert descriptor.get_description() == "00:00, ทุก 2 วัน"
+
+
+@pytest.mark.parametrize(
+    ("locale_code", "expression", "expected"),
+    [
+        ("ta_IN", "30 6,14,16 * * *", "14:30 மற்றும் 16:30"),
+        ("ta_IN", "0 0 * * 1#2", "அதன் மேல் இரண்டாவது"),
+        ("el_GR", "0 0 * * 1#2", "την δεύτερος"),
+    ],
+)
+def test_separator_translations_keep_the_whitespace_of_the_msgid(locale_code: str, expression: str, expected: str) -> None:
+    # " and" and ", on the " are concatenated with the neighbouring text, so a
+    # msgstr that drops their whitespace glues two words together.
+    descriptor = ExpressionDescriptor(expression, locale_code=locale_code, use_24hour_time_format=True)
+    assert expected in descriptor.get_description()
+
+
+def test_hungarian_hour_list_has_no_double_space() -> None:
+    descriptor = ExpressionDescriptor("30 6,14,16 * * *", locale_code="hu_HU", use_24hour_time_format=True)
+    assert "14:30 és 16:30" in descriptor.get_description()

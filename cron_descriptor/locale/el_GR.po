@@ -118,7 +118,7 @@ msgstr "πέμπτος"
 
 #. ComaOnThe
 msgid ", on the "
-msgstr ", την"
+msgstr ", την "
 
 #. SpaceX0OfTheMonth
 msgid " {0} of the month"
