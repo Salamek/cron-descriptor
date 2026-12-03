@@ -196,7 +196,7 @@ def test_thai_every_second_day_keeps_the_time_of_day() -> None:
     assert descriptor.get_description() == "00:00, ทุก 2 วัน"
 
 
-@pytest.mark.parametrize(
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     ("locale_code", "expression", "expected"),
     [
         ("ta_IN", "30 6,14,16 * * *", "14:30 மற்றும் 16:30"),
