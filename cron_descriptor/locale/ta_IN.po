@@ -215,3 +215,7 @@ msgstr ", ஒவ்வொரு மணி நேரமும்"
 #, python-brace-format
 msgid ", {0} days before the last day of the month"
 msgstr ", மாதத்தின் கடைசி நாளுக்கு {0} நாட்கள் முன்பு"
+
+#, python-brace-format
+msgid ", starting {0}"
+msgstr ", {0} தொடங்கி"
