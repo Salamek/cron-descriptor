@@ -182,3 +182,15 @@ def _catalogs_with_th_th_expected_to_fail() -> list[object]:
 def test_the_start_of_a_step_in_every_locale(catalog: Path, expression: str) -> None:
     descriptor = ExpressionDescriptor(expression, locale_code=catalog.stem, use_24hour_time_format=True)
     assert "7" in descriptor.get_description()
+
+
+def test_thai_every_minute_is_described_instead_of_raising() -> None:
+    # The verbose ", every ..." messages must keep their leading comma in every
+    # catalog, otherwise stripping them from the description leaves it empty.
+    descriptor = ExpressionDescriptor("* * * * *", locale_code="th_TH")
+    assert descriptor.get_description() == "ทุกนาที"
+
+
+def test_thai_every_second_day_keeps_the_time_of_day() -> None:
+    descriptor = ExpressionDescriptor("0 0 */2 * *", locale_code="th_TH", use_24hour_time_format=True)
+    assert descriptor.get_description() == "00:00, ทุก 2 วัน"

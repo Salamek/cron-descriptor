@@ -146,16 +146,16 @@ msgstr "หรือ{0}"
 #: ExpressionDescriptor.py:260 ExpressionDescriptor.py:303
 #: ExpressionDescriptor.py:435
 msgid ", every day"
-msgstr "ทุกวัน"
+msgstr ", ทุกวัน"
 
 #: ExpressionDescriptor.py:260
 #, fuzzy, python-brace-format
 msgid ", every {0} days of the week"
-msgstr "ทุก {0} วันในสัปดาห์"
+msgstr ", ทุก {0} วันในสัปดาห์"
 
 #, python-brace-format
 msgid ", every {0} weeks"
-msgstr "ทุก {0} สัปดาห์"
+msgstr ", ทุก {0} สัปดาห์"
 
 #: ExpressionDescriptor.py:260 ExpressionDescriptor.py:274
 #: ExpressionDescriptor.py:318
@@ -166,7 +166,7 @@ msgstr "ตั้งแต่ {0} ถึง {1}"
 #: ExpressionDescriptor.py:272
 #, python-brace-format
 msgid ", every {0} months"
-msgstr "ทุก {0} เดือน"
+msgstr ", ทุก {0} เดือน"
 
 #: ExpressionDescriptor.py:275 ExpressionDescriptor.py:319
 #, fuzzy, python-brace-format
@@ -199,7 +199,7 @@ msgstr "ในวันที่ {0} ของเดือน"
 #: ExpressionDescriptor.py:303
 #, python-brace-format
 msgid ", every {0} days"
-msgstr "ทุก {0} วัน"
+msgstr ", ทุก {0} วัน"
 
 #: ExpressionDescriptor.py:304
 #, fuzzy, python-brace-format
@@ -214,7 +214,7 @@ msgstr "ในวันที่ {0} ของเดือน"
 #: ExpressionDescriptor.py:316
 #, python-brace-format
 msgid ", every {0} years"
-msgstr "ทุก {0} ปี"
+msgstr ", ทุก {0} ปี"
 
 #: ExpressionDescriptor.py:385
 msgid " and "
@@ -222,11 +222,11 @@ msgstr "และ"
 
 #: ExpressionDescriptor.py:433
 msgid ", every minute"
-msgstr "ทุกนาที"
+msgstr ", ทุกนาที"
 
 #: ExpressionDescriptor.py:434
 msgid ", every hour"
-msgstr "ทุกชั่วโมง"
+msgstr ", ทุกชั่วโมง"
 
 #: ExpressionDescriptor.py:564
 #, fuzzy
