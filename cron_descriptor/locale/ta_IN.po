@@ -36,7 +36,7 @@ msgstr "மணிக்கு"
 
 #: ExpressionDescriptor.py:175
 msgid " and"
-msgstr "மற்றும்"
+msgstr " மற்றும்"
 
 #: ExpressionDescriptor.py:201
 msgid "every second"
@@ -117,7 +117,7 @@ msgstr "ஐந்தாவது"
 
 #: ExpressionDescriptor.py:251
 msgid ", on the "
-msgstr ", அதன் மேல்"
+msgstr ", அதன் மேல் "
 
 #: ExpressionDescriptor.py:252
 #, python-brace-format

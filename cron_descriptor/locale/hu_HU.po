@@ -34,7 +34,7 @@ msgstr "minden percben {0} és {1} között"
 
 #. SpaceAnd
 msgid " and"
-msgstr " és "
+msgstr " és"
 
 #. EverySecond
 msgid "every second"

@@ -2935,7 +2935,7 @@
     "id": "el_GR/TestDayOfWeekOnceInMonth/1",
     "locale": "el_GR",
     "expression": "* * * * MON#3",
-    "expected": "Κάθε λεπτό, τηντρίτος Δευτέρα του μήνα",
+    "expected": "Κάθε λεπτό, την τρίτος Δευτέρα του μήνα",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3199,7 +3199,7 @@
     "id": "el_GR/TestDayOfWeekModifier/1",
     "locale": "el_GR",
     "expression": "23 12 * * SUN#2",
-    "expected": "Στις 12:23 μμ, τηνδεύτερος Κυριακή του μήνα",
+    "expected": "Στις 12:23 μμ, την δεύτερος Κυριακή του μήνα",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3210,7 +3210,7 @@
     "id": "el_GR/TestDayOfWeekModifierWithSundayStartOne/1",
     "locale": "el_GR",
     "expression": "23 12 * * 1#2",
-    "expected": "Στις 12:23 μμ, τηνδεύτερος Κυριακή του μήνα",
+    "expected": "Στις 12:23 μμ, την δεύτερος Κυριακή του μήνα",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -6250,7 +6250,7 @@
     "id": "hu_HU/TestTwoTimesEachAfternoon/1",
     "locale": "hu_HU",
     "expression": "30 14,16 * * *",
-    "expected": " 14:30 és  16:30",
+    "expected": " 14:30 és 16:30",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -6261,7 +6261,7 @@
     "id": "hu_HU/TestThreeTimesDaily/1",
     "locale": "hu_HU",
     "expression": "30 6,14,16 * * *",
-    "expected": " 06:30, 14:30 és  16:30",
+    "expected": " 06:30, 14:30 és 16:30",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
