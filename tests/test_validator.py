@@ -182,3 +182,20 @@ def test_step_of_zero_is_invalid(expression: str) -> None:
     with pytest.raises(FormatError, match="Accepted increment value range is 1~"):
         ExpressionValidator().validate(expression)
 
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["* * * jan *", "* * * Jan *", "* * * jan-mar *", "* * * Jan-MAR *", "* * * jan-mar,jun *"],
+)
+def test_month_names_in_any_case(expression: str) -> None:
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["* * * foo *", "* * * jan-foo *", "* * * mar-jan *", "* * * foo-mar *"],
+)
+def test_invalid_month_names_in_any_case(expression: str) -> None:
+    with pytest.raises(FormatError):
+        ExpressionValidator().validate(expression)
+

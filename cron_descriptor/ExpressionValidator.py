@@ -338,7 +338,7 @@ class ExpressionValidator:
             self.check_range(expr=expr, mi=mi, mx=mx, prefix=prefix)
 
         elif re.match(r"\D{3}$", expr):
-            matched_month = [m for m in self._cron_months.values() if expr == m]
+            matched_month = [m for m in self._cron_months.values() if expr.upper() == m]
             if len(matched_month) == 0:
                 msg = f"Invalid Month value '{expr}'"
                 raise FormatError(msg)
@@ -356,12 +356,11 @@ class ExpressionValidator:
             elif re.match(r"\D{3}-\D{3}$", expr):
                 parts = expr.split("-")
                 cron_months = {v: k for (k, v) in self._cron_months.items()}
-                st_not_exist = parts[0] not in cron_months
-                ed_not_exist = parts[1] not in cron_months
-                if st_not_exist or ed_not_exist:
+                start, end = parts[0].upper(), parts[1].upper()
+                if start not in cron_months or end not in cron_months:
                     msg = f"Invalid Month value '{expr}'"
                     raise FormatError(msg)
-                self.compare_range(st=cron_months[parts[0]], ed=cron_months[parts[1]], mi=mi, mx=mx, prefix=prefix)
+                self.compare_range(st=cron_months[start], ed=cron_months[end], mi=mi, mx=mx, prefix=prefix)
 
             elif re.match(r"\d{1,2}/\d{1,2}$", expr):
                 parts = expr.split("/")
