@@ -308,7 +308,7 @@ class ExpressionValidator:
                 msg = f"Illegal Expression Format '{expr}'"
                 raise FormatError(msg)
 
-        elif re.match(r"^([Ll])([Ww])?$", expr) or re.match(r"^([Ww])([Ll])?$", expr):
+        elif re.match(r"^([Ll])([Ww])?$", expr) or re.match(r"^[Ww][Ll]$", expr):
             pass
 
         elif re.match(r"^(\d{1,2})([wW])$", expr):
