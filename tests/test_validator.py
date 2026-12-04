@@ -199,3 +199,20 @@ def test_invalid_month_names_in_any_case(expression: str) -> None:
     with pytest.raises(FormatError):
         ExpressionValidator().validate(expression)
 
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["* * W * *", "* * w * *", "0 0 * * * W"],
+)
+def test_weekday_without_a_day_is_invalid(expression: str) -> None:
+    with pytest.raises(FormatError):
+        ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["* * LW * *", "* * WL * *", "* * wl * *", "* * 1W * *", "* * W21 * *"],
+)
+def test_weekday_of_the_month_is_valid(expression: str) -> None:
+    ExpressionValidator().validate(expression)
