@@ -396,6 +396,9 @@ class ExpressionValidator:
                     msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
                     raise FormatError(msg)
                 cron_months = {v: k for (k, v) in self._cron_months.items()}
+                if any(name.upper() not in cron_months for name in re.findall(r"[A-Za-z]{3}", expr)):
+                    msg = f"({prefix}) Invalid value '{expr}'"
+                    raise FormatError(msg)
                 for month in expr_ls:
                     if "-" in month:
                         parts = month.split("-")
@@ -490,6 +493,9 @@ class ExpressionValidator:
                 msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
                 raise FormatError(msg)
             cron_days = {v: k for (k, v) in self._cron_days.items()}
+            if any(name.upper() not in cron_days for name in re.findall(r"[A-Za-z]{3}", expr)):
+                msg = f"({prefix}) Invalid value '{expr}'"
+                raise FormatError(msg)
             for raw_day in expr_ls:
                 day = "6" if raw_day.upper() == "L" else raw_day
                 if "-" in day:
