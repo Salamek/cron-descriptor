@@ -216,3 +216,12 @@ def test_weekday_without_a_day_is_invalid(expression: str) -> None:
 )
 def test_weekday_of_the_month_is_valid(expression: str) -> None:
     ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["* * * * MON,XXX", "* * * * XXX-MON,TUE", "* * * FOO,JAN *", "* * * JAN-FOO,MAR *"],
+)
+def test_unknown_name_in_a_list_is_invalid(expression: str) -> None:
+    with pytest.raises(FormatError):
+        ExpressionValidator().validate(expression)
