@@ -427,7 +427,7 @@ class ExpressionDescriptor:
                 # long-standing "asterisk bug" (see crontab.guru/cron-bug.html): real cron
                 # implementations AND it with day-of-week instead of ORing it, so keep
                 # "only on" to match actual cron behavior, not the POSIX spec.
-                formatted = self.translate(", only on {0}")
+                formatted = self._after_step_format(s, ", on {0}", self.translate(", only on {0}"))
 
             return formatted
 
@@ -516,7 +516,7 @@ class ExpressionDescriptor:
             lambda s: self.get_text.month_name(int(s)),
             lambda s: self.translate(", every {0} months").format(s),
             lambda _: self.translate(", month {0} through month {1}") or self.translate(", {0} through {1}"),
-            lambda _: self.translate(", only in {0}"),
+            lambda s: self._after_step_format(s, ", in {0}", self.translate(", only in {0}")),
             lambda _: self.translate(", month {0} through month {1}") or self.translate(", {0} through {1}"),
         )
 
@@ -589,7 +589,9 @@ class ExpressionDescriptor:
             format_year,
             lambda s: self.translate(", every {0} years").format(s),
             lambda _: self.translate(", year {0} through year {1}") or self.translate(", {0} through {1}"),
-            lambda _: self.translate(", only in year {0}") or self.translate(", only in {0}"),
+            lambda s: self._after_step_format(
+                s, ", in {0}", self.translate(", only in year {0}") or self.translate(", only in {0}"),
+            ),
             lambda _: self.translate(", year {0} through year {1}") or self.translate(", {0} through {1}"),
         )
 
@@ -770,10 +772,10 @@ class ExpressionDescriptor:
             ) + description_content
 
         description_format = get_description_format(expression)
-        first_other = next((i for i, segment in enumerate(segments) if "/" not in segment), 0)
+        first_other = ExpressionDescriptor._leading_steps_end(segments)
         last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
         wrapped_length = item_starts[last_other + 1]
-        if first_other == 0 or any("/" in segment for segment in segments[first_other:last_other + 1]):
+        if first_other == 0:
             return description_format.format(
                 description_content[:wrapped_length],
             ) + description_content[wrapped_length:]
@@ -784,6 +786,30 @@ class ExpressionDescriptor:
         return separator + description_content[:wrapped_start] + description_format[len(separator):].format(
             description_content[wrapped_start:wrapped_length],
         ) + description_content[wrapped_length:]
+
+    @staticmethod
+    def _leading_steps_end(segments: list[str]) -> int:
+        """Returns where the items after the leading steps of a list start, or 0.
+
+        It is 0 when the list does not start with a step, or when a step comes again before
+        its last item that is not */N: such lists are wrapped in the field format as a whole.
+        """
+        first_other = next((i for i, segment in enumerate(segments) if "/" not in segment), 0)
+        last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
+        if any("/" in segment for segment in segments[first_other:last_other + 1]):
+            return 0
+        return first_other
+
+    def _after_step_format(self, expression: str, message: str, default: str) -> str:
+        """Returns the translated message for the items after a leading 1-5/2 or 2/3 step, else default.
+
+        After "every 2 months, January through May", "and only in October" would read as if
+        October excluded the earlier months, so "and in October" is used where translated.
+        """
+        segments = expression.split(",")
+        if len(segments) > 1 and not segments[0].startswith("*/") and self._leading_steps_end(segments):
+            return self.translate(message) or default
+        return default
 
     @staticmethod
     def _leading_separator(description: str) -> str:

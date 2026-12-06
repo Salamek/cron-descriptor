@@ -142,6 +142,10 @@ msgstr ", only on {0}"
 msgid ", or on {0}"
 msgstr ", or on {0}"
 
+#, python-brace-format
+msgid ", on {0}"
+msgstr ", on {0}"
+
 #: ExpressionDescriptor.py:260 ExpressionDescriptor.py:303
 #: ExpressionDescriptor.py:435
 msgid ", every day"
@@ -171,6 +175,10 @@ msgstr ", every {0} months"
 #, python-brace-format
 msgid ", only in {0}"
 msgstr ", only in {0}"
+
+#, python-brace-format
+msgid ", in {0}"
+msgstr ", in {0}"
 
 #: ExpressionDescriptor.py:288
 msgid ", on the last day of the month"

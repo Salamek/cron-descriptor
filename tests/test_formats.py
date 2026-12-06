@@ -472,13 +472,13 @@ def test_comma_with_step_in_days_of_month(options: Options) -> None:
 
 def test_comma_with_step_in_months(options: Options) -> None:
     assert get_description("0 0 1 1-5/2,10 *", options) == (
-        "At 12:00 AM, on day 1 of the month, every 2 months, January through May and only in October"
+        "At 12:00 AM, on day 1 of the month, every 2 months, January through May and in October"
     )
 
 
 def test_comma_with_step_in_days_of_week(options: Options) -> None:
     assert get_description("0 0 * * 1-3/2,5", options) == (
-        "At 12:00 AM, every 2 days of the week, Monday through Wednesday and only on Friday"
+        "At 12:00 AM, every 2 days of the week, Monday through Wednesday and on Friday"
     )
 
 
@@ -503,7 +503,7 @@ def test_comma_with_start_step_in_days_of_month(options: Options) -> None:
 
 def test_comma_with_start_step_in_months(options: Options) -> None:
     assert get_description("0 0 1 2/3,12 *", options) == (
-        "At 12:00 AM, on day 1 of the month, every 3 months, starting February and only in December"
+        "At 12:00 AM, on day 1 of the month, every 3 months, starting February and in December"
     )
 
 
@@ -524,7 +524,11 @@ def test_comma_with_leading_step(options: Options) -> None:
         "At 12:00 AM, on day 10 of the month, or on every 2 days of the week, Monday through Friday and Sunday"
     )
     assert get_description("0 0 * * 1-5/2,0", options) == (
-        "At 12:00 AM, every 2 days of the week, Monday through Friday and only on Sunday"
+        "At 12:00 AM, every 2 days of the week, Monday through Friday and on Sunday"
+    )
+    # "only in" after the step would read as if 2035 excluded the earlier years
+    assert get_description("0 0 0 1 1 ? 2020-2030/2,2035", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January, every 2 years, 2020 through 2030 and in 2035"
     )
 
 
