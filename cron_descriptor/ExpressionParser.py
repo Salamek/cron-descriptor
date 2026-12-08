@@ -26,6 +26,12 @@ from typing import ClassVar
 from .Exception import FormatError, MissingFieldError
 
 
+def _six_fields_have_year(parts: list[str]) -> bool:
+    """Detect a year from the last field or a question mark in a day field."""
+    year_item = r"(?:^|,)\d{4}(?:-\d{4})?(?:/\d+)?(?=,|$)"
+    return bool(re.search(year_item, parts[5])) or "?" in (parts[2], parts[4])
+
+
 class ExpressionParser:
     _expression = ""
 
@@ -92,12 +98,8 @@ class ExpressionParser:
             for i, expression_part_temp in enumerate(expression_parts_temp):
                 parsed[i + 1] = expression_part_temp
         elif expression_parts_temp_length == 6:
-            if self._six_field_expression_has_seconds is None:
-                # Detect the year from the last field or a "?" in the day fields.
-                year_regex = re.compile(r"\d{4}$")
-                is_year_with_no_seconds_part = bool(year_regex.search(expression_parts_temp[5])) or "?" in [expression_parts_temp[4], expression_parts_temp[2]]
-            else:
-                is_year_with_no_seconds_part = not self._six_field_expression_has_seconds
+            has_seconds = self._six_field_expression_has_seconds
+            is_year_with_no_seconds_part = _six_fields_have_year(expression_parts_temp) if has_seconds is None else not has_seconds
             for i, expression_part_temp in enumerate(expression_parts_temp):
                 if is_year_with_no_seconds_part:
                     # Shift parts over by one

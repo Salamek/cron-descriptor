@@ -29,11 +29,20 @@ def test_six_fields_without_seconds(expression: str, expected: str) -> None:
         ("* * * * * *", "Every second"),
         ("30 15 10 * * MON", "At 10:15:30 AM, only on Monday"),
         ("30 9 * * * 2026", "At 09:30 AM, only in 2026"),
+        ("5 7 1 * * 2016/4", "At 07:05 AM, on day 1 of the month, every 4 years, 2016 through 9999"),
+        ("23 12 * JAN-MAR * 2013-2021/2", "At 12:23 PM, January through March, every 2 years, 2013 through 2021"),
+        ("30 15 10 * * */2", "At 10:15:30 AM, every 2 days of the week"),
         ("30 9 ? * MON *", "At 09:30 AM, only on Monday"),
         ("30 9 * * ? *", "At 09:30 AM"),
     ],
 )
 def test_six_fields_default_detection(expression: str, expected: str, options: Options) -> None:
+    assert get_description(expression, options) == expected
+
+
+def test_six_fields_with_stepped_year_list(options: Options) -> None:
+    expression = "5 7 1 * * 2016,2020-2024/2"
+    expected = ExpressionDescriptor(expression, options, six_field_expression_has_seconds=False).get_description()
     assert get_description(expression, options) == expected
 
 

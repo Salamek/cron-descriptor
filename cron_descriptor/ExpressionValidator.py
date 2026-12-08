@@ -5,6 +5,8 @@ from typing import ClassVar
 
 from cron_descriptor import FormatError
 
+from .ExpressionParser import _six_fields_have_year
+
 
 class ExpressionValidator:
     _cron_days: ClassVar[dict[int, str]] = {
@@ -56,14 +58,7 @@ class ExpressionValidator:
             for i, expression_part_temp in enumerate(expression_parts_temp):
                 parsed[i + 1] = expression_part_temp
         elif expression_parts_temp_length == 6:
-            # We will detect if this 6 part expression has a year specified and if so we will shift the parts and treat the
-            # first part as a minute part rather than a second part.
-            # Ways we detect:
-            # 1. Last part is a literal year (i.e. 2020)
-            # 2. 3rd or 5th part is specified as "?" (DOM or DOW)
-            year_regex = re.compile(r"\d{4}$")
-            is_year_with_no_seconds_part = bool(year_regex.search(expression_parts_temp[5])) or "?" in [
-                expression_parts_temp[4], expression_parts_temp[2]]
+            is_year_with_no_seconds_part = _six_fields_have_year(expression_parts_temp)
             for i, expression_part_temp in enumerate(expression_parts_temp):
                 if is_year_with_no_seconds_part:
                     # Shift parts over by one
@@ -77,52 +72,16 @@ class ExpressionValidator:
             msg = f"Error: Expression has too many parts ({expression_parts_temp_length}).  Expression must not have more than 7 parts."
             raise FormatError(msg)
 
-        self._validate_expression(parsed, expression_parts_temp_length)
-
-    def _validate_expression(self, expression_parts: list[str], expr_length: int) -> None:
-        """Validation for each expression fields
-        Args:
-            expression_parts: expression list
-            expr_length: length of the list
-        """
-
-        """
-        Apply different index for varying length of the expression parts as it is mutated by parse().
-        Does not validate the case for having both DOW,DOM value because it is already causing exception.
-        """
-        if expr_length == 5:
-            self.second_minute(expression_parts[1], "Second and Minute")
-            self.hour(expression_parts[2], "Hour")
-            self.dayofmonth(expression_parts[3], "DayOfMonth")
-            self.month(expression_parts[4], "Month")
-            self.dayofweek(expression_parts[5], "DayOfWeek")
-        elif expr_length == 6:
-            year_regex = re.compile(r"\d{4}$")
-            if year_regex.search(expression_parts[6]) is None:
-                if expression_parts[0]:
-                    self.second_minute(expression_parts[0], "Second and Minute")
-                self.second_minute(expression_parts[1], "Second and Minute")
-                self.hour(expression_parts[2], "Hour")
-                self.dayofmonth(expression_parts[3], "DayOfMonth")
-                self.month(expression_parts[4], "Month")
-                self.dayofweek(expression_parts[5], "DayOfWeek")
-            else:
-                self.second_minute(expression_parts[1], "Second and Minute")
-                self.hour(expression_parts[2], "Hour")
-                self.dayofmonth(expression_parts[3], "DayOfMonth")
-                self.month(expression_parts[4], "Month")
-                self.dayofweek(expression_parts[5], "DayOfWeek")
-                self.year(expression_parts[6], "Year")
-        else:
-            if expression_parts[0]:
-                self.second_minute(expression_parts[0], "Second and Minute")
-            self.second_minute(expression_parts[1], "Second and Minute")
-            self.hour(expression_parts[2], "Hour")
-            self.dayofmonth(expression_parts[3], "DayOfMonth")
-            self.month(expression_parts[4], "Month")
-            self.dayofweek(expression_parts[5], "DayOfWeek")
-            if expression_parts[6]:
-                self.year(expression_parts[6], "Year")
+        # The layout above leaves the seconds or year slot empty when absent.
+        if parsed[0]:
+            self.second_minute(parsed[0], "Second and Minute")
+        self.second_minute(parsed[1], "Second and Minute")
+        self.hour(parsed[2], "Hour")
+        self.dayofmonth(parsed[3], "DayOfMonth")
+        self.month(parsed[4], "Month")
+        self.dayofweek(parsed[5], "DayOfWeek")
+        if parsed[6]:
+            self.year(parsed[6], "Year")
 
     def second_minute(self, expr: str, prefix: str) -> None:
         """ sec/min expressions (n : Number, s: String)
