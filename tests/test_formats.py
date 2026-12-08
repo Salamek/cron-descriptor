@@ -184,6 +184,23 @@ def test_last_day_offset(options: Options) -> None:
     ) == "At 12:00 AM, 5 days before the last day of the month"
 
 
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("days", "expected"),
+    [
+        ("L-3,1,15", "on day 1 and 15 of the month and 3 days before the last day of the month"),
+        ("1,L-3", "on day 1 of the month and 3 days before the last day of the month"),
+        ("1-5,L-2", "between day 1 and 5 of the month and 2 days before the last day of the month"),
+        ("L-1,L", "on the last day of the month and 1 days before the last day of the month"),
+        ("L-3,L-1", "3 days before the last day of the month and 1 days before the last day of the month"),
+        ("L,1,15", "on day 1 and 15 of the month and on the last day of the month"),
+        ("1,L", "on day 1 of the month and on the last day of the month"),
+        ("l-3,1,l,15", "on day 1 and 15 of the month and on the last day of the month and 3 days before the last day of the month"),
+    ],
+)
+def test_last_days_in_day_of_month_lists(days: str, expected: str, options: Options) -> None:
+    assert get_description(f"0 0 {days} * *", options) == f"At 12:00 AM, {expected}"
+
+
 def test_last_weekday_of_the_month(options: Options) -> None:
     assert get_description("* * LW * *", options) == "Every minute, on the last weekday of the month"
 
