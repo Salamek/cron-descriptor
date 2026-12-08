@@ -472,13 +472,13 @@ def test_comma_with_step_in_days_of_month(options: Options) -> None:
 
 def test_comma_with_step_in_months(options: Options) -> None:
     assert get_description("0 0 1 1-5/2,10 *", options) == (
-        "At 12:00 AM, on day 1 of the month, only in every 2 months, January through May and October"
+        "At 12:00 AM, on day 1 of the month, every 2 months, January through May and in October"
     )
 
 
 def test_comma_with_step_in_days_of_week(options: Options) -> None:
     assert get_description("0 0 * * 1-3/2,5", options) == (
-        "At 12:00 AM, only on every 2 days of the week, Monday through Wednesday and Friday"
+        "At 12:00 AM, every 2 days of the week, Monday through Wednesday and on Friday"
     )
 
 
@@ -503,7 +503,32 @@ def test_comma_with_start_step_in_days_of_month(options: Options) -> None:
 
 def test_comma_with_start_step_in_months(options: Options) -> None:
     assert get_description("0 0 1 2/3,12 *", options) == (
-        "At 12:00 AM, on day 1 of the month, only in every 3 months, starting February and December"
+        "At 12:00 AM, on day 1 of the month, every 3 months, starting February and in December"
+    )
+
+
+def test_comma_with_leading_step(options: Options) -> None:
+    # A step that comes first names its own unit, like a leading */N, so it is left out of the field format
+    assert get_description("0-30/10,45 * * * *", options) == "Every 10 minutes, 0 through 30 and at 45 minutes past the hour"
+    assert get_description("10/15,5 9 * * *", options) == (
+        "Every 15 minutes, starting 10 and at 5 minutes past the hour, between 09:00 AM and 09:59 AM"
+    )
+    assert get_description("0 6-23/2,1 * * *", options) == "Every 2 hours, 06:00 AM through 11:59 PM and at 01:00 AM"
+    assert get_description("0 0 1-5/2,20 * *", options) == "At 12:00 AM, every 2 days, 1 through 5 and on day 20 of the month"
+    assert get_description("0 0 5/7,20 * *", options) == "At 12:00 AM, every 7 days, starting 5 and on day 20 of the month"
+    assert get_description("0 0 2-10/3,*/4,20 * *", options) == (
+        "At 12:00 AM, every 3 days, 2 through 10, every 4 days, and on day 20 of the month"
+    )
+    # cron ORs this day-of-week list with the day of the month, so "or on" goes before the whole list
+    assert get_description("0 0 10 * 1-5/2,0", options) == (
+        "At 12:00 AM, on day 10 of the month, or on every 2 days of the week, Monday through Friday and Sunday"
+    )
+    assert get_description("0 0 * * 1-5/2,0", options) == (
+        "At 12:00 AM, every 2 days of the week, Monday through Friday and on Sunday"
+    )
+    # "only in" after the step would read as if 2035 excluded the earlier years
+    assert get_description("0 0 0 1 1 ? 2020-2030/2,2035", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January, every 2 years, 2020 through 2030 and in 2035"
     )
 
 

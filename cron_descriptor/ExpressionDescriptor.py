@@ -416,10 +416,10 @@ class ExpressionDescriptor:
             elif self._expression_parts[3] != "*" and not self._expression_parts[3].startswith("*"):
                 # When day-of-month is also restricted (e.g. "1,15"), cron fires on either
                 # match (OR), so prefer "or on"; locales lacking that translation keep
-                # their existing "only on" wording. The days after a leading */N item are only
-                # named, as "every 2 days of the week and or on Monday" would not read.
+                # their existing "only on" wording. The days after a leading step such as */N are
+                # only named, as "every 2 days of the week and or on Monday" would not read.
                 formatted = (
-                    ", {0}" if "," in s and s.startswith("*/")
+                    ", {0}" if "," in s and (s.startswith("*/") or self._starts_with_step_then_day(s))
                     else self.translate(", or on {0}") or self.translate(", only on {0}")
                 )
             else:
@@ -427,7 +427,7 @@ class ExpressionDescriptor:
                 # long-standing "asterisk bug" (see crontab.guru/cron-bug.html): real cron
                 # implementations AND it with day-of-week instead of ORing it, so keep
                 # "only on" to match actual cron behavior, not the POSIX spec.
-                formatted = self.translate(", only on {0}")
+                formatted = self._after_step_format(s, ", on {0}", self.translate(", only on {0}"))
 
             return formatted
 
@@ -477,13 +477,31 @@ class ExpressionDescriptor:
             get_format,
             lambda _: self.translate(", {0} through {1}"),
         )
+        return self._day_of_week_list_prefix(dow_expression, description)
+
+    def _day_of_week_list_prefix(self, dow_expression: str, description: str) -> str:
+        """Puts "only on" or "or on" before a day-of-week list that starts with a step.
+
+        Its days are only named in the list, so the word goes before the whole list.
+        """
+        if not description or self._expression_parts[3].startswith("*"):
+            return description
         # A day-of-week field starting with "*" (e.g. "*/2,4") makes cron AND it with a
         # restricted day-of-month, the same "asterisk bug" as above, so say "only on"
-        return (
-            self.translate(", only on {0}").format(description[len(self._leading_separator(description)):])
-            if description and dow_expression.startswith("*/") and not self._expression_parts[3].startswith("*")
-            else description
-        )
+        if dow_expression.startswith("*/"):
+            prefix = self.translate(", only on {0}")
+        # Another leading step followed by a day (e.g. "1-5/2,0") is ORed with it, so say "or on"
+        elif self._starts_with_step_then_day(dow_expression):
+            prefix = self.translate(", or on {0}") or self.translate(", only on {0}")
+        else:
+            return description
+        return prefix.format(description[len(self._leading_separator(description)):])
+
+    @staticmethod
+    def _starts_with_step_then_day(expression: str) -> bool:
+        """Whether a list starts with a step (1-5/2, 2/3) and has a plain item after it ("1-5/2,0")."""
+        items = expression.split(",")
+        return len(items) > 1 and "/" in items[0] and any("/" not in item for item in items)
 
     def get_month_description(self) -> str:
         """Generates a description for only the MONTH portion of the expression
@@ -498,7 +516,7 @@ class ExpressionDescriptor:
             lambda s: self.get_text.month_name(int(s)),
             lambda s: self.translate(", every {0} months").format(s),
             lambda _: self.translate(", month {0} through month {1}") or self.translate(", {0} through {1}"),
-            lambda _: self.translate(", only in {0}"),
+            lambda s: self._after_step_format(s, ", in {0}", self.translate(", only in {0}")),
             lambda _: self.translate(", month {0} through month {1}") or self.translate(", {0} through {1}"),
         )
 
@@ -571,7 +589,9 @@ class ExpressionDescriptor:
             format_year,
             lambda s: self.translate(", every {0} years").format(s),
             lambda _: self.translate(", year {0} through year {1}") or self.translate(", {0} through {1}"),
-            lambda _: self.translate(", only in year {0}") or self.translate(", only in {0}"),
+            lambda s: self._after_step_format(
+                s, ", in {0}", self.translate(", only in year {0}") or self.translate(", only in {0}"),
+            ),
             lambda _: self.translate(", year {0} through year {1}") or self.translate(", {0} through {1}"),
         )
 
@@ -739,7 +759,8 @@ class ExpressionDescriptor:
         """Wraps the described list items in the field format.
 
         Items like */10 already name their unit ("every 10 minutes"), so they are left out of
-        the field format ("at {0} minutes past the hour") when they come first or last.
+        the field format ("at {0} minutes past the hour") when they come first or last. So are
+        other steps (0-30/10, 10/15) that come first, as "at every 10 minutes" would not read.
         item_starts holds where each item starts with its separator, text_starts where its text starts.
         """
         if all(segment.startswith("*/") for segment in segments):
@@ -751,10 +772,10 @@ class ExpressionDescriptor:
             ) + description_content
 
         description_format = get_description_format(expression)
-        first_other = next(i for i, segment in enumerate(segments) if not segment.startswith("*/"))
+        first_other = ExpressionDescriptor._leading_steps_end(segments)
         last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
         wrapped_length = item_starts[last_other + 1]
-        if first_other == 0 or any("/" in segment for segment in segments[first_other:last_other + 1]):
+        if first_other == 0:
             return description_format.format(
                 description_content[:wrapped_length],
             ) + description_content[wrapped_length:]
@@ -765,6 +786,30 @@ class ExpressionDescriptor:
         return separator + description_content[:wrapped_start] + description_format[len(separator):].format(
             description_content[wrapped_start:wrapped_length],
         ) + description_content[wrapped_length:]
+
+    @staticmethod
+    def _leading_steps_end(segments: list[str]) -> int:
+        """Returns where the items after the leading steps of a list start, or 0.
+
+        It is 0 when the list does not start with a step, or when a step comes again before
+        its last item that is not */N: such lists are wrapped in the field format as a whole.
+        """
+        first_other = next((i for i, segment in enumerate(segments) if "/" not in segment), 0)
+        last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
+        if any("/" in segment for segment in segments[first_other:last_other + 1]):
+            return 0
+        return first_other
+
+    def _after_step_format(self, expression: str, message: str, default: str) -> str:
+        """Returns the translated message for the items after a leading 1-5/2 or 2/3 step, else default.
+
+        After "every 2 months, January through May", "and only in October" would read as if
+        October excluded the earlier months, so "and in October" is used where translated.
+        """
+        segments = expression.split(",")
+        if len(segments) > 1 and not segments[0].startswith("*/") and self._leading_steps_end(segments):
+            return self.translate(message) or default
+        return default
 
     @staticmethod
     def _leading_separator(description: str) -> str:
