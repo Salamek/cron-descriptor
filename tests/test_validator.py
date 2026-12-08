@@ -225,3 +225,20 @@ def test_weekday_of_the_month_is_valid(expression: str) -> None:
 def test_unknown_name_in_a_list_is_invalid(expression: str) -> None:
     with pytest.raises(FormatError):
         ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["0 0 1-5,10-15 * *", "0 0 1,10-15 * *", "0 0 1-5,10 * *", "0 0 1-5,10-15,20 * *"],
+)
+def test_ranges_in_a_day_of_month_list_are_valid(expression: str) -> None:
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["0 0 1-5,10-32 * *", "0 0 0-5,10-15 * *", "0 0 1-5,15-10 * *", "0 0 5-1,10 * *"],
+)
+def test_invalid_ranges_in_a_day_of_month_list_are_invalid(expression: str) -> None:
+    with pytest.raises(FormatError):
+        ExpressionValidator().validate(expression)

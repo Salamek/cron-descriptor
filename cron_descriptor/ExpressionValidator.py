@@ -293,14 +293,20 @@ class ExpressionValidator:
                 parts = expr.split("/")
                 self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
-            elif re.match(r"^\d{1,2}(,\d{1,2})+$", expr):
+            elif re.match(r"^(\d{1,2}|\d{1,2}-\d{1,2})(,\d{1,2}|,\d{1,2}-\d{1,2})+$", expr):
                 limit = 31
                 expr_ls = expr.split(",")
                 if len(expr_ls) > 31:
                     msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
                     raise FormatError(msg)
                 for dayofmonth in expr_ls:
-                    self.check_range(expr=dayofmonth, mi=mi, mx=mx, prefix=prefix)
+                    if "-" in dayofmonth:
+                        parts = dayofmonth.split("-")
+                        self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
+                        self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
+                        self.compare_range(st=parts[0], ed=parts[1], mi=mi, mx=mx, prefix=prefix)
+                    else:
+                        self.check_range(expr=dayofmonth, mi=mi, mx=mx, prefix=prefix)
             elif re.match(r"^([Ll])-(\d{1,2})$", expr):
                 parts = expr.split("-")
                 self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
