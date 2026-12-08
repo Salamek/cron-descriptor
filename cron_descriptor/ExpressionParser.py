@@ -182,8 +182,8 @@ class ExpressionParser:
 
         # Resolve this first: a "/" left in the list would change how the next time part is read
         covers_every_day = either_day_field_matches and any(
-            self._is_list_with_step_of_one(expression_parts[i]) for i in (3, 5))
-        expression_parts[:] = [self._normalize_step_of_one_in_list(part) for part in expression_parts]
+            self._list_covers_all_values(expression_parts[i]) for i in (3, 5))
+        expression_parts[:] = [self._normalize_list(part) for part in expression_parts]
         if covers_every_day:
             expression_parts[3] = expression_parts[5] = "*"
 
@@ -227,14 +227,14 @@ class ExpressionParser:
                     parts = expression_parts[i].split("/")
                     expression_parts[i] = f"{parts[0]}-{step_range_through}/{parts[1]}"
 
-    def _is_list_with_step_of_one(self, expression: str) -> bool:
-        """Tells if the expression is a list with a "*/1" item."""
+    def _list_covers_all_values(self, expression: str) -> bool:
+        """Check for a list item that matches every value in the field."""
         items = expression.split(",")
-        return len(items) > 1 and "*/1" in items
+        return len(items) > 1 and ("*" in items or "*/1" in items)
 
-    def _normalize_step_of_one_in_list(self, expression: str) -> str:
-        """In a list, "*/1" covers every value and "1-3/1" is the range "1-3"."""
-        if self._is_list_with_step_of_one(expression):
+    def _normalize_list(self, expression: str) -> str:
+        """Collapse lists with "*" or "*/1", and simplify ranges with a step of one."""
+        if self._list_covers_all_values(expression):
             return "*"
         items = expression.split(",")
         if len(items) == 1:

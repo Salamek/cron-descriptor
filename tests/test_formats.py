@@ -705,3 +705,23 @@ def test_step_of_one_in_list(options: Options) -> None:
 ])
 def test_step_of_one_in_day_list(options: Options, expression: str, expected: str) -> None:
     assert get_description(expression, options) == expected
+
+
+@pytest.mark.parametrize(("expression", "expected"), [  # type: ignore[untyped-decorator]
+    ("*,5 * * * * *", "Every second"),
+    ("*,5 * * * *", "Every minute"),
+    ("0 *,5 * * *", "Every hour"),
+    ("*/5 9,* * * *", "Every 5 minutes"),
+    ("0 0 *,15 * *", "At 12:00 AM"),
+    ("0 0 * *,3 *", "At 12:00 AM"),
+    ("0 0 * * MON,*", "At 12:00 AM"),
+    ("0 0 12 ? * * 2030,*", "At 12:00 PM"),
+    # A leading wildcard makes both day fields required.
+    ("0 0 *,5 * MON", "At 12:00 AM, only on Monday"),
+    ("0 0 5 * *,MON", "At 12:00 AM, on day 5 of the month"),
+    # With neither day field starting with "*", either field can match.
+    ("0 0 5,* * MON", "At 12:00 AM"),
+    ("0 0 5 * MON,*", "At 12:00 AM"),
+])
+def test_wildcard_item_in_list(options: Options, expression: str, expected: str) -> None:
+    assert get_description(expression, options) == expected
