@@ -617,6 +617,18 @@ def test_comma_with_only_every_steps_keeps_locale_separator_once() -> None:
     assert get_description("0 0 */2,*/3 * *", fa) == "در 00:00، هر 2 روز و هر 3 روز"
 
 
+def test_ranges_in_a_list_drop_the_locale_separator() -> None:
+    # Range formats start with "、" in ja_JP and "، " in fa_IR; inside a list it was left in
+    # after the step or the "and" ("2 日ごと, 、1 から 5 まで")
+    ja = Options(locale_code="ja_JP")
+    assert get_description("0 0 1-5/2,20 * *", ja) == "次において実施 00:00、2 日ごと, 1 から 5 まで と 月の 20 日目"
+    assert get_description("0 0,6-23/2 * * *", ja) == "次において実施 00:00 と 2 時間ごと, 06:00 から 23:59 まで"
+    assert get_description("0 0 * * 0,1-3", ja) == "次において実施 00:00、日曜日 と 月曜日 から 水曜日 まで にのみ"
+    fa = Options(locale_code="fa_IR")
+    assert get_description("0 0 1-5/2,20 * *", fa) == "در 00:00، هر 2 روز, از 1 تا 5 و در روز 20 ماه"
+    assert get_description("0 0 1,12-14 * *", fa) == "در 00:00، در روز 1 و از 12 تا 14 ماه"
+
+
 def test_day_of_week_nth_list_same_day(options: Options) -> None:
     assert get_description("0 0 9 * * 1#2,1#4", options) == "At 09:00 AM, on the second and fourth Monday of the month"
     assert get_description("0 45 7 * * 5#1,5#3,5#5", options) == (
