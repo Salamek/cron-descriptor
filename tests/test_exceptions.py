@@ -78,6 +78,17 @@ def test_out_of_range_weekday_tokens(weekday: str, *, one_based: bool) -> None:
         ExpressionDescriptor(f"0 0 * * {weekday}", locale_code="en_US", day_of_week_start_index_zero=not one_based)
 
 
+@pytest.mark.parametrize("weekday", ["1#0", "1#6", "1#9", "MON#0", "5#7", "1#", "1#a", "1#-1", "1#2,3#0", "1#10"])  # type: ignore[untyped-decorator]
+def test_out_of_range_weekday_occurrence(weekday: str) -> None:
+    with pytest.raises(FormatError, match=r"Weekday occurrence '.*' is out of range"):
+        ExpressionDescriptor(f"0 0 * * {weekday}", locale_code="en_US")
+
+
+@pytest.mark.parametrize(("weekday", "expected"), [("1#1", "first"), ("MON#2", "second"), ("1#5", "fifth"), ("1#3,2#4", "third"), ("1#02", "second")])  # type: ignore[untyped-decorator]
+def test_weekday_occurrence_one_to_five(weekday: str, expected: str) -> None:
+    assert expected in ExpressionDescriptor(f"0 0 * * {weekday}", locale_code="en_US").get_description()
+
+
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     ("expression", "description_type", "cause"),
     [
