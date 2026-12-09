@@ -692,7 +692,9 @@ class ExpressionDescriptor:
                         get_single_item_description,
                     )
 
-                    between_segment_description = between_segment_description.replace(", ", "")
+                    between_segment_description = between_segment_description.removeprefix(
+                        self._leading_separator(between_segment_description),
+                    )
 
                     description_content += between_segment_description
                 else:
@@ -861,7 +863,7 @@ class ExpressionDescriptor:
             between_desc = self.generate_between_segment_description(
                 sub_segments[0], get_range_format, get_single_item_description,
             )
-            between_desc = between_desc.replace(", ", "")
+            between_desc = between_desc.removeprefix(self._leading_separator(between_desc))
             step_description += ", " + between_desc
         elif sub_segments[0] != "*":
             range_item = get_single_item_description(sub_segments[0])
