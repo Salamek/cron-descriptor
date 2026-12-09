@@ -156,6 +156,8 @@ class ExpressionParser:
         if expression_parts[6].startswith("1/"):
             expression_parts[6] = expression_parts[6].replace("1/", "*/", 1)  # Years
 
+        self._check_day_of_week_occurrences(expression_parts[5])
+
         # Resolve step bounds before Sunday aliases and one-based digits are adjusted.
         expression_parts[5] = self._normalize_day_of_week_steps(expression_parts[5])
         expression_parts[5] = self._normalize_day_of_week_full_week_range(expression_parts[5])
@@ -293,6 +295,14 @@ class ExpressionParser:
             if re.fullmatch(r"(?:0+|SUN)-0*7", segment, flags=re.IGNORECASE):
                 segments[i] = "0-6"
         return ",".join(segments)
+
+    @staticmethod
+    def _check_day_of_week_occurrences(expression: str) -> None:
+        """The weekday of the month is the first to the fifth, as in "1#2" (the second Monday)."""
+        for occurrence in re.findall(r"#([^,]*)", expression):
+            if not (occurrence.isdecimal() and 1 <= int(occurrence) <= 5):
+                msg = f"Error: Weekday occurrence '{occurrence}' is out of range.  Expected values are 1-5."
+                raise FormatError(msg)
 
     def _adjust_day_of_week_digit(self, match: re.Match[str]) -> str:
         """Adjusts a single day-of-week digit based on the dayOfWeekStartIndexZero option."""
