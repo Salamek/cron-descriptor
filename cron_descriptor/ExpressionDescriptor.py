@@ -450,7 +450,7 @@ class ExpressionDescriptor:
             special = [s for s in segments if re.fullmatch(r"\d+(#0*[1-5]|L)", s)]
             plain = [s for s in segments if "#" not in s and "L" not in s]
             if special and (plain or "#" in dow_expression) and len(special) + len(plain) == len(segments):
-                description = self.get_segment_description(
+                description = self._day_of_week_list_prefix(",".join(plain), self.get_segment_description(
                     ",".join(plain),
                     self.translate(", every day"),
                     get_day_name,
@@ -458,7 +458,7 @@ class ExpressionDescriptor:
                     lambda _: self.translate(", {0} through {1}"),
                     get_format,
                     lambda _: self.translate(", {0} through {1}"),
-                )
+                ))
                 groups = [description] if description else []
                 for s in special:
                     _, separator, ordinal = s.partition("#")
@@ -481,7 +481,7 @@ class ExpressionDescriptor:
         return self._day_of_week_list_prefix(dow_expression, description)
 
     def _day_of_week_list_prefix(self, dow_expression: str, description: str) -> str:
-        """Puts "only on" or "or on" before a day-of-week list that starts with a step.
+        """Puts "only on" or "or on" before a day-of-week list that starts with a step, or a lone range or step.
 
         Its days are only named in the list, so the word goes before the whole list.
         """
@@ -494,6 +494,10 @@ class ExpressionDescriptor:
         # Another leading step followed by a day (e.g. "1-5/2,0") is ORed with it, so say "or on"
         elif self._starts_with_step_then_day(dow_expression):
             prefix = self.translate(", or on {0}") or self.translate(", only on {0}")
+        # So is a lone range or step (e.g. "1-5", "1-5/2"); without an "or on" translation keep it as is,
+        # since "only on" would read even more like both fields had to match
+        elif re.fullmatch(r"\d+(-\d+)?/\d+|\d+-\d+", dow_expression) and self.translate(", or on {0}"):
+            prefix = self.translate(", or on {0}")
         else:
             return description
         return prefix.format(description[len(self._leading_separator(description)):])
