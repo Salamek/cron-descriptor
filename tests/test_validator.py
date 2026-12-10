@@ -259,3 +259,37 @@ def test_six_fields_accept_stepped_years(expression: str) -> None:
 def test_six_fields_validate_the_detected_year(expression: str) -> None:
     with pytest.raises(FormatError, match=r"\(Year\) Accepted increment value range"):
         ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0,6-23/2 * * *",
+        "0 8-21/3,21 * * *",
+        "0 */2,5 * * *",
+        "0 9/4,1 * * *",
+        "*/5,7 * * * *",
+        "0-30/5,45 * * * *",
+        "5,10/15 * * * *",
+        "*/10,5 0 * * * *",
+    ],
+)
+def test_steps_in_a_time_list_are_valid(expression: str) -> None:
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0,6-24/2 * * *",
+        "0 0,23-6/2 * * *",
+        "0 0,6-23/0 * * *",
+        "*/5,60 * * * *",
+        "0-30/5,45-40 * * * *",
+        "*/60,5 0 * * * *",
+        "0 0,6-23/ * * *",
+    ],
+)
+def test_invalid_steps_in_a_time_list_are_invalid(expression: str) -> None:
+    with pytest.raises(FormatError):
+        ExpressionValidator().validate(expression)

@@ -124,20 +124,15 @@ class ExpressionValidator:
                 parts = expr.split("/")
                 self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
-            elif re.match(r"^(\d{1,2}|\d{1,2}-\d{1,2})(,\d{1,2}|,\d{1,2}-\d{1,2})+$", expr):
+            elif "," in expr:
                 limit = 60
                 expr_ls = expr.split(",")
                 if len(expr_ls) > limit:
                     msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
                     raise FormatError(msg)
+                # Each item can be anything the field allows on its own, like 6-23/2 in 0,6-23/2
                 for n in expr_ls:
-                    if "-" in n:
-                        parts = n.split("-")
-                        self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                        self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
-                        self.compare_range(st=parts[0], ed=parts[1], mi=mi, mx=mx, prefix=prefix)
-                    else:
-                        self.check_range(expr=n, mi=mi, mx=mx, prefix=prefix)
+                    self.second_minute(n, prefix)
             else:
                 msg = f"({prefix}) Illegal Expression Format '{expr}'"
                 raise FormatError(msg)
@@ -187,20 +182,15 @@ class ExpressionValidator:
                 parts = expr.split("/")
                 self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
-            elif re.match(r"^(\d{1,2}|\d{1,2}-\d{1,2})(,\d{1,2}|,\d{1,2}-\d{1,2})+$", expr):
+            elif "," in expr:
                 limit = 24
                 expr_ls = expr.split(",")
                 if len(expr_ls) > limit:
                     msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
                     raise FormatError(msg)
+                # Each item can be anything the field allows on its own, like 6-23/2 in 0,6-23/2
                 for n in expr_ls:
-                    if "-" in n:
-                        parts = n.split("-")
-                        self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                        self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
-                        self.compare_range(st=parts[0], ed=parts[1], mi=mi, mx=mx, prefix=prefix)
-                    else:
-                        self.check_range(expr=n, mi=mi, mx=mx, prefix=prefix)
+                    self.hour(n, prefix)
             else:
                 msg = f"({prefix}) Illegal Expression Format '{expr}'"
                 raise FormatError(msg)
