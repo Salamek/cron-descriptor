@@ -629,6 +629,19 @@ def test_ranges_in_a_list_drop_the_locale_separator() -> None:
     assert get_description("0 0 1,12-14 * *", fa) == "در 00:00، در روز 1 و از 12 تا 14 ماه"
 
 
+def test_stepped_range_and_step_start_keep_one_locale_separator() -> None:
+    # Outside a list, a stepped range or a step start got ", " added in front of the "、" or "، "
+    # its format already starts with ("2 日ごと, 、月の 1 日から 10 日の間")
+    ja = Options(locale_code="ja_JP", use_24hour_time_format=True)
+    assert get_description("0 0 1-10/2 * *", ja) == "次において実施 00:00、2 日ごと、月の 1 日から 10 日の間"
+    assert get_description("0 0 * 1-6/2 *", ja) == "次において実施 00:00、2 か月ごと、1月 から 6月 まで"
+    assert get_description("0 0 * * 1-5/2", ja) == "次において実施 00:00、週のうち 2 日ごと、月曜日 から 金曜日 まで"
+    assert get_description("0 0 6/15 * *", ja) == "次において実施 00:00、15 日ごと、月の 6 日目 に開始"
+    fa = Options(locale_code="fa_IR", use_24hour_time_format=True)
+    assert get_description("0 0 1-10/2 * *", fa) == "در 00:00، هر 2 روز، بین روز 1 و 10 از ماه"
+    assert get_description("0 0 6/15 * *", fa) == "در 00:00، هر 15 روز، در حال شروع در روز 6 ماه"
+
+
 def test_day_of_week_nth_list_same_day(options: Options) -> None:
     assert get_description("0 0 9 * * 1#2,1#4", options) == "At 09:00 AM, on the second and fourth Monday of the month"
     assert get_description("0 45 7 * * 5#1,5#3,5#5", options) == (

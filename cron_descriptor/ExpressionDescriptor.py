@@ -722,7 +722,7 @@ class ExpressionDescriptor:
                     get_between_description_format,
                     get_single_item_description,
                 )
-                if not between_segment_description.startswith(", "):
+                if not self._leading_separator(between_segment_description):
                     description += ", "
 
                 description += between_segment_description
@@ -730,7 +730,7 @@ class ExpressionDescriptor:
                 range_item_description = get_description_format(segments[0]).format(
                     get_single_item_description(segments[0]),
                 )
-                range_item_description = range_item_description.replace(", ", "")
+                range_item_description = range_item_description.removeprefix(self._leading_separator(range_item_description))
 
                 description += self.translate(", starting {0}").format(range_item_description)
             return description
