@@ -24,7 +24,6 @@ msgid ""
 msgstr "เกิดข้อผิดพลาดเมื่อสร้างคําอธิบายนิพจน์ ตรวจสอบไวยากรณ์นิพจน์ cron"
 
 #: ExpressionDescriptor.py:151
-#, fuzzy
 msgid "At "
 msgstr "ตอน"
 
@@ -34,7 +33,6 @@ msgid "Every minute between {0} and {1}"
 msgstr "ทุกนาทีระหว่างเวลา {0} ถึง {1}"
 
 #: ExpressionDescriptor.py:165
-#, fuzzy
 msgid "At"
 msgstr "ตอน"
 
@@ -57,7 +55,7 @@ msgid "seconds {0} through {1} past the minute"
 msgstr "วินาที {0} ถึง {1} ผ่านไป"
 
 #: ExpressionDescriptor.py:201
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "at {0} seconds past the minute"
 msgstr "ที่ {0} วินาทีผ่านไป"
 
@@ -71,12 +69,12 @@ msgid "every {0} minutes"
 msgstr "ทุก {0} นาที"
 
 #: ExpressionDescriptor.py:209
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "minutes {0} through {1} past the hour"
 msgstr "นาที {0} ถึง {1} ผ่านไป"
 
 #: ExpressionDescriptor.py:209
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "at {0} minutes past the hour"
 msgstr "เวลา {0} นาทีผ่านไป"
 
@@ -90,12 +88,12 @@ msgid "every {0} hours"
 msgstr "ทุก {0} ชั่วโมง"
 
 #: ExpressionDescriptor.py:218
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "between {0} and {1}"
 msgstr "ระหว่างเวลา {0} ถึง {1}"
 
 #: ExpressionDescriptor.py:218
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "at {0}"
 msgstr "ตอน{0}"
 
@@ -120,22 +118,21 @@ msgid "fifth"
 msgstr "ที่ห้า"
 
 #: ExpressionDescriptor.py:251
-#, fuzzy
 msgid ", on the "
 msgstr "ใน"
 
 #: ExpressionDescriptor.py:252
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid " {0} of the month"
 msgstr " {0} ของเดือน"
 
 #: ExpressionDescriptor.py:254
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ", on the last {0} of the month"
 msgstr "ใน{0}สุดท้ายของเดือน"
 
 #: ExpressionDescriptor.py:256
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ", only on {0}"
 msgstr "เฉพาะ {0}"
 
@@ -149,7 +146,7 @@ msgid ", every day"
 msgstr ", ทุกวัน"
 
 #: ExpressionDescriptor.py:260
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ", every {0} days of the week"
 msgstr ", ทุก {0} วันในสัปดาห์"
 
@@ -169,16 +166,19 @@ msgid ", every {0} months"
 msgstr ", ทุก {0} เดือน"
 
 #: ExpressionDescriptor.py:275 ExpressionDescriptor.py:319
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ", only in {0}"
 msgstr "เฉพาะเดือน{0}"
+
+#, python-brace-format
+msgid ", only in year {0}"
+msgstr "เฉพาะปี {0}"
 
 #: ExpressionDescriptor.py:288
 msgid ", on the last day of the month"
 msgstr "ในวันสุดท้ายของเดือน"
 
 #: ExpressionDescriptor.py:290
-#, fuzzy
 msgid ", on the last weekday of the month"
 msgstr "ในวันธรรมดาสุดท้ายของเดือน"
 
@@ -187,7 +187,7 @@ msgid "first weekday"
 msgstr "วันธรรมดาแรก"
 
 #: ExpressionDescriptor.py:297
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "weekday nearest day {0}"
 msgstr "วันธรรมดาที่ใกล้ที่สุดวันที่{0}"
 
@@ -202,12 +202,12 @@ msgid ", every {0} days"
 msgstr ", ทุก {0} วัน"
 
 #: ExpressionDescriptor.py:304
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ", between day {0} and {1} of the month"
 msgstr "ระหว่างวันที่ {0} และ {1} ของเดือน"
 
 #: ExpressionDescriptor.py:304
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ", on day {0} of the month"
 msgstr "ในวันที่ {0} ของเดือน"
 
@@ -229,17 +229,14 @@ msgid ", every hour"
 msgstr ", ทุกชั่วโมง"
 
 #: ExpressionDescriptor.py:564
-#, fuzzy
 msgid "AM"
 msgstr "AM"
 
 #: ExpressionDescriptor.py:564
-#, fuzzy
 msgid "PM"
 msgstr "PM"
 
 #: ExpressionDescriptor.py:483
-#, fuzzy
 msgid ", starting {0}"
 msgstr "เริ่มต้น{0}"
 
@@ -249,7 +246,6 @@ msgid ", {0} days before the last day of the month"
 msgstr " {0} วันก่อนวันสุดท้ายของเดือน"
 
 #: ExpressionDescriptor.py:231
-#, fuzzy
 msgid "at {0} seconds past the minute [grThen20]"
 msgstr "เวลา {0} วินาทีผ่านไป"
 
@@ -266,7 +262,6 @@ msgid ", minute {0} through minute {1}"
 msgstr "นาที {0} ถึงนาที {1}"
 
 #: ExpressionDescriptor.py:291
-#, fuzzy
 msgid ", hour {0} through hour {1}"
 msgstr "ตั้งแต่ {0} น. ถึง {1} น."
 
