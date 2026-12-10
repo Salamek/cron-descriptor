@@ -171,13 +171,7 @@ def test_days_before_the_last_day_of_the_month_in_every_locale(catalog: Path) ->
     assert "5" in descriptor.get_description()
 
 
-def _catalogs_with_th_th_expected_to_fail() -> list[object]:
-    # Most th_TH entries are still marked fuzzy, so they are left out of th_TH.mo
-    fuzzy = pytest.mark.xfail(strict=True, reason="th_TH entries are fuzzy and not compiled")
-    return [pytest.param(path, marks=fuzzy) if path.stem == "th_TH" else path for path in _catalogs()]
-
-
-@pytest.mark.parametrize("catalog", _catalogs_with_th_th_expected_to_fail(), ids=lambda path: path.stem)  # type: ignore[untyped-decorator]
+@pytest.mark.parametrize("catalog", _catalogs(), ids=lambda path: path.stem)  # type: ignore[untyped-decorator]
 @pytest.mark.parametrize("expression", ["7/10 * * * *", "0 0 7/3 * *"])  # type: ignore[untyped-decorator]
 def test_the_start_of_a_step_in_every_locale(catalog: Path, expression: str) -> None:
     descriptor = ExpressionDescriptor(expression, locale_code=catalog.stem, use_24hour_time_format=True)
@@ -193,7 +187,31 @@ def test_thai_every_minute_is_described_instead_of_raising() -> None:
 
 def test_thai_every_second_day_keeps_the_time_of_day() -> None:
     descriptor = ExpressionDescriptor("0 0 */2 * *", locale_code="th_TH", use_24hour_time_format=True)
-    assert descriptor.get_description() == "00:00, ทุก 2 วัน"
+    assert descriptor.get_description() == "ตอน00:00, ทุก 2 วัน"
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
+        # These used to drop the field ("00:00"), describe another schedule ("every hour") or raise
+        ("0 0 1 * *", "ตอน00:00ในวันที่ 1 ของเดือน"),
+        ("0 0 * * 1", "ตอน00:00เฉพาะ วันจันทร์"),
+        ("5 * * * *", "เวลา 5 นาทีผ่านไป"),
+        ("0-30/5 * * * *", "ทุก 5 นาที, นาที 0 ถึง 30 ผ่านไป"),
+        ("0 9-17 * * *", "เวลา 0 นาทีผ่านไป, ระหว่างเวลา 09:00 ถึง 17:59"),
+        # ", only in {0}" names the month, so a year gets its own message
+        ("0 0 1 1 * 2025", "ตอน00:00ในวันที่ 1 ของเดือนเฉพาะเดือนมกราคมเฉพาะปี 2025"),
+    ],
+)
+def test_thai_catalog_has_no_fuzzy_entries_left_out_of_the_description(expression: str, expected: str) -> None:
+    descriptor = ExpressionDescriptor(expression, locale_code="th_TH", use_24hour_time_format=True)
+    assert descriptor.get_description() == expected
+
+
+def test_no_catalog_has_fuzzy_entries() -> None:
+    # Fuzzy entries are left out of the compiled .mo file, so their text would be missing from descriptions
+    for catalog in _catalogs():
+        assert not [entry.msgid for entry in polib.pofile(str(catalog.with_suffix(".po"))) if entry.fuzzy], catalog.stem
 
 
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
