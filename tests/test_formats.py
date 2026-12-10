@@ -634,7 +634,6 @@ def test_stepped_range_and_step_start_keep_one_locale_separator() -> None:
     # its format already starts with ("2 日ごと, 、月の 1 日から 10 日の間")
     ja = Options(locale_code="ja_JP", use_24hour_time_format=True)
     assert get_description("0 0 1-10/2 * *", ja) == "次において実施 00:00、2 日ごと、月の 1 日から 10 日の間"
-    assert get_description("0 0 * 1-6/2 *", ja) == "次において実施 00:00、2 か月ごと、1月 から 6月 まで"
     assert get_description("0 0 * * 1-5/2", ja) == "次において実施 00:00、週のうち 2 日ごと、月曜日 から 金曜日 まで"
     assert get_description("0 0 6/15 * *", ja) == "次において実施 00:00、15 日ごと、月の 6 日目 に開始"
     fa = Options(locale_code="fa_IR", use_24hour_time_format=True)

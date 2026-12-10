@@ -93,6 +93,11 @@ def test_calendar_names_use_explicit_locale() -> None:
     assert describe_in_c_locale("0 10 * * 1", "es_ES") == "A las 10:00, sólo el lunes"
 
 
+def test_japanese_stepped_month_range_keeps_one_separator() -> None:
+    # Babel 2.18 can leak Japanese month names into other locales in the same process.
+    assert describe_in_c_locale("0 0 * 1-6/2 *", "ja_JP") == "次において実施 00:00、2 か月ごと、1月 から 6月 まで"
+
+
 @pytest.mark.parametrize("locale_code", ["xx_XX", "invalid-locale", "de_AT"])  # type: ignore[untyped-decorator]
 def test_description_generation_with_locale_unknown_to_babel(locale_code: str) -> None:
     assert describe_in_c_locale("0 0 * 1 1", locale_code) == "At 00:00, only on Monday, only in January"
