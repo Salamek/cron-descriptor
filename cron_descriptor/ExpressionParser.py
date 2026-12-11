@@ -129,7 +129,6 @@ class ExpressionParser:
         # (DOM is upper-cased too: l/w mean L/W, as the validator allows)
         expression_parts[3] = expression_parts[3].replace("?", "*").upper()
         expression_parts[5] = expression_parts[5].replace("?", "*")
-        self._check_day_of_month_specials(expression_parts[3])
 
         # As in Cronie: if neither day field starts with "*", a day that matches either of them is enough.
         # Check this before the "1/" start values below are rewritten.
@@ -296,18 +295,6 @@ class ExpressionParser:
             if re.fullmatch(r"(?:0+|SUN)-0*7", segment, flags=re.IGNORECASE):
                 segments[i] = "0-6"
         return ",".join(segments)
-
-    @staticmethod
-    def _check_day_of_month_specials(expression: str) -> None:
-        """The day of the month items with L or W are LW, L-n, nW and Wn, with n from 1 to 31."""
-        for item in expression.split(","):
-            if "W" not in item and not item.startswith("L-"):
-                continue
-            match = re.fullmatch(r"LW|WL|L-(\d{1,2})|(\d{1,2})W|W(\d{1,2})", item)
-            numbers = [int(group) for group in match.groups() if group] if match else []
-            if match is None or any(not 1 <= number <= 31 for number in numbers):
-                msg = f"Error: Day of month '{item}' is not valid.  Expected LW, L-n, nW or Wn, with n from 1 to 31."
-                raise FormatError(msg)
 
     @staticmethod
     def _check_day_of_week_occurrences(expression: str) -> None:
