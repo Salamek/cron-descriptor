@@ -55,6 +55,7 @@ class ExpressionDescriptor:
 
     _special_characters = ("/", "-", ",", "*")
     _last_day_offset = re.compile(r"L-(\d{1,2})")
+    _nearest_weekday = re.compile(r"(\d{1,2})W|W(\d{1,2})")
 
     _twelve_hour_locales = (
          "en_US",  # United States
@@ -211,6 +212,8 @@ class ExpressionDescriptor:
 
             description = self.transform_verbosity(description, use_verbose_format=self._verbose)
             description = ExpressionDescriptor.transform_case(description, self._casing_type)
+        except FormatError:
+            raise
         except Exception as e:
             raise FormatError(self._get_format_error_message()) from e
 
@@ -529,30 +532,58 @@ class ExpressionDescriptor:
 
         """
         expression = self._expression_parts[3]
+        items = expression.split(",")
+        for item in items:
+            self._check_day_of_month_item(item)
         if "," not in expression:
             return self._describe_day_of_month(expression)
 
-        # Keep ordinary days together and describe each month-end item separately.
+        # Keep ordinary days together and describe each month-end or weekday item separately.
         ordinary_days = []
         last_days = []
         offsets = []
-        for item in expression.split(","):
+        weekdays = []
+        for item in items:
             if item == "L":
                 last_days.append(item)
             elif self._last_day_offset.fullmatch(item):
                 offsets.append(item)
+            elif item in ("LW", "WL") or self._nearest_weekday.fullmatch(item):
+                weekdays.append(item)
             else:
                 ordinary_days.append(item)
 
-        if not (last_days or offsets):
+        if not (last_days or offsets or weekdays):
             return self._describe_day_of_month(expression)
 
-        groups = ([",".join(ordinary_days)] if ordinary_days else []) + last_days + offsets
+        groups = ([",".join(ordinary_days)] if ordinary_days else []) + last_days + offsets + weekdays
         descriptions = [description for group in groups if (description := self._describe_day_of_month(group))]
         if not descriptions:
             return ""
         first, *rest = descriptions
         return self.translate(" and ").join([first, *(part.removeprefix(self._leading_separator(part)) for part in rest)])
+
+    def _check_day_of_month_item(self, item: str) -> None:
+        """Raise FormatError for an L or W item that is not LW, WL, L-n, nW or Wn.
+
+        W refers to a day number, from 1 to 31. The offset of L-n is from 0 (L-0 is the last
+        day of the month, as in Quartz) to 30.
+        """
+        if "W" not in item and not item.startswith("L-"):
+            return
+        if item in ("LW", "WL"):
+            return
+        offset = self._last_day_offset.fullmatch(item)
+        if offset and int(offset[1]) <= 30:
+            return
+        weekday = self._nearest_weekday.fullmatch(item)
+        if weekday and 1 <= int(weekday[1] or weekday[2]) <= 31:
+            return
+        msg = (
+            f"Error: Day of month '{item}' is not valid.  "
+            "Expected LW, L-n with n from 0 to 30, nW or Wn with n from 1 to 31."
+        )
+        raise FormatError(msg)
 
     def _describe_day_of_month(self, expression: str) -> str:
         if expression == "L":
@@ -560,9 +591,9 @@ class ExpressionDescriptor:
         if expression in ("LW", "WL"):
             return self.translate(", on the last weekday of the month")
 
-        weekday = re.match(r"(\d{1,2}W)|(W\d{1,2})", expression)
+        weekday = self._nearest_weekday.fullmatch(expression)
         if weekday:
-            day_number = int(weekday.group().replace("W", ""))
+            day_number = int(weekday[1] or weekday[2])
             day_string = self.translate("first weekday") if day_number == 1 else self.translate("weekday nearest day {0}").format(day_number)
             return self.translate(", on the {0} of the month").format(day_string)
 
@@ -572,6 +603,8 @@ class ExpressionDescriptor:
 
         offset = self._last_day_offset.fullmatch(expression)
         if offset:
+            if int(offset[1]) == 0:
+                return self.translate(", on the last day of the month")
             return self.translate(", {0} days before the last day of the month").format(offset[1])
 
         return self.get_segment_description(
