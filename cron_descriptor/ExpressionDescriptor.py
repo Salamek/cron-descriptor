@@ -450,7 +450,7 @@ class ExpressionDescriptor:
             special = [s for s in segments if re.fullmatch(r"\d+(#0*[1-5]|L)", s)]
             plain = [s for s in segments if "#" not in s and "L" not in s]
             if special and (plain or "#" in dow_expression) and len(special) + len(plain) == len(segments):
-                description = self._day_of_week_list_prefix(",".join(plain), self.get_segment_description(
+                description = self._day_of_week_list_prefix(",".join(plain), dow_expression, self.get_segment_description(
                     ",".join(plain),
                     self.translate(", every day"),
                     get_day_name,
@@ -478,21 +478,24 @@ class ExpressionDescriptor:
             get_format,
             lambda _: self.translate(", {0} through {1}"),
         )
-        return self._day_of_week_list_prefix(dow_expression, description)
+        return self._day_of_week_list_prefix(dow_expression, dow_expression, description)
 
-    def _day_of_week_list_prefix(self, dow_expression: str, description: str) -> str:
+    def _day_of_week_list_prefix(self, dow_expression: str, dow_field: str, description: str) -> str:
         """Puts "only on" or "or on" before a day-of-week list that starts with a step, or a lone range or step.
 
         Its days are only named in the list, so the word goes before the whole list.
+        dow_expression is the part being described, dow_field the whole day-of-week field:
+        cron decides between AND and OR by the first character of the whole field.
         """
         if not description or self._expression_parts[3].startswith("*"):
             return description
         # A day-of-week field starting with "*" (e.g. "*/2,4") makes cron AND it with a
         # restricted day-of-month, the same "asterisk bug" as above, so say "only on"
-        if dow_expression.startswith("*/"):
+        if dow_expression.startswith("*/") and dow_field.startswith("*"):
             prefix = self.translate(", only on {0}")
-        # Another leading step followed by a day (e.g. "1-5/2,0") is ORed with it, so say "or on"
-        elif self._starts_with_step_then_day(dow_expression):
+        # The same step after a leading "5L" or "1#2" (e.g. "5L,*/2") is ORed, and so is
+        # another leading step followed by a day (e.g. "1-5/2,0"), so say "or on"
+        elif dow_expression.startswith("*/") or self._starts_with_step_then_day(dow_expression):
             prefix = self.translate(", or on {0}") or self.translate(", only on {0}")
         # So is a lone range or step (e.g. "1-5", "1-5/2"); without an "or on" translation keep it as is,
         # since "only on" would read even more like both fields had to match
