@@ -127,6 +127,43 @@ def test_day_of_month_list_and_day_of_week_uses_or(options: Options) -> None:
     assert get_description("30 4 1,15 * FRI", options) == \
         "At 04:30 AM, on day 1 and 15 of the month, or on Friday"
 
+
+def test_day_of_month_and_day_of_week_range_or_step_uses_or(options: Options) -> None:
+    # cron ORs a lone range or step with the day of the month just like a lone day,
+    # e.g. "0 0 1 * 1-5" also runs on the 1st when it is a Sunday
+    assert get_description("0 0 1 * 1-5", options) == "At 12:00 AM, on day 1 of the month, or on Monday through Friday"
+    assert get_description("0 0 1,15 * MON-FRI", options) == (
+        "At 12:00 AM, on day 1 and 15 of the month, or on Monday through Friday"
+    )
+    assert get_description("0 0 1 * 1-5/2", options) == (
+        "At 12:00 AM, on day 1 of the month, or on every 2 days of the week, Monday through Friday"
+    )
+    assert get_description("0 0 1 * 1-3,5L", options) == (
+        "At 12:00 AM, on day 1 of the month, or on Monday through Wednesday and on the last Friday of the month"
+    )
+    # A day of the month starting with "*" is still ANDed (cron's asterisk bug)
+    assert get_description("0 0 */2 * 1-5", options) == "At 12:00 AM, every 2 days, Monday through Friday"
+    assert get_description("0 0 * * 1-5", options) == "At 12:00 AM, Monday through Friday"
+
+
+def test_day_of_week_step_after_last_or_nth_weekday_uses_or(options: Options) -> None:
+    # cron decides between AND and OR by the first character of the whole field: "5L,*/2"
+    # does not start with "*", so it is ORed with the day of the month
+    assert get_description("0 0 1 * 5L,*/2", options) == (
+        "At 12:00 AM, on day 1 of the month, or on every 2 days of the week and on the last Friday of the month"
+    )
+    assert get_description("0 0 1 * 1#2,*/2", options) == (
+        "At 12:00 AM, on day 1 of the month, or on every 2 days of the week and on the second Monday of the month"
+    )
+    # "*/2,5L" starts with "*", so it is ANDed (cron's asterisk bug)
+    assert get_description("0 0 1 * */2,5L", options) == (
+        "At 12:00 AM, on day 1 of the month, only on every 2 days of the week and on the last Friday of the month"
+    )
+    assert get_description("0 0 1 * */2,1#2", options) == (
+        "At 12:00 AM, on day 1 of the month, only on every 2 days of the week and on the second Monday of the month"
+    )
+
+
 def test_weekday_step_includes_sunday(options: Options) -> None:
     assert get_description("0 0 12 ? * FRI/2", options) == "At 12:00 PM, every 2 days of the week, Friday through Sunday"
 
