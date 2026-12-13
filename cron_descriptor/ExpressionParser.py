@@ -184,6 +184,9 @@ class ExpressionParser:
         if expression_parts[0] == "0":
             expression_parts[0] = ""
 
+        for part in expression_parts:
+            self._check_steps(part)
+
         # Resolve this first: a "/" left in the list would change how the next time part is read
         covers_every_day = either_day_field_matches and any(
             self._list_covers_all_values(expression_parts[i]) for i in (3, 5))
@@ -295,6 +298,17 @@ class ExpressionParser:
             if re.fullmatch(r"(?:0+|SUN)-0*7", segment, flags=re.IGNORECASE):
                 segments[i] = "0-6"
         return ",".join(segments)
+
+    @staticmethod
+    def _check_steps(expression: str) -> None:
+        """A step is a start and a positive number, as in "*/5" (every 5 minutes)."""
+        for item in expression.split(","):
+            if "/" not in item:
+                continue
+            start, _, step = item.partition("/")
+            if not (start and step.isdecimal() and int(step) > 0):
+                msg = f"Error: Step '{item}' is not valid.  Expected a value such as */5 or 0/15."
+                raise FormatError(msg)
 
     @staticmethod
     def _check_day_of_week_occurrences(expression: str) -> None:
