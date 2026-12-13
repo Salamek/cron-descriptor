@@ -129,7 +129,7 @@ def test_valid_day_of_month_special_tokens(day: str, expected: str) -> None:
     ["*/0 * * * *", "* */0 * * *", "*/ * * * *", "/5 * * * *", "5/ * * * *", "1//2 * * * *", "*/x * * * *", "0 0 * */0 *", "1,*/0 * * * *"],
 )
 def test_invalid_step(expression: str) -> None:
-    with pytest.raises(FormatError, match="^Error: Step "):
+    with pytest.raises(FormatError, match=r"^Error: Step "):
         ExpressionDescriptor(expression).get_description()
 
 

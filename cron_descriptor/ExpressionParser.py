@@ -184,8 +184,7 @@ class ExpressionParser:
         if expression_parts[0] == "0":
             expression_parts[0] = ""
 
-        for part in expression_parts:
-            self._check_steps(part)
+        self._check_steps(expression_parts)
 
         # Resolve this first: a "/" left in the list would change how the next time part is read
         covers_every_day = either_day_field_matches and any(
@@ -300,11 +299,9 @@ class ExpressionParser:
         return ",".join(segments)
 
     @staticmethod
-    def _check_steps(expression: str) -> None:
+    def _check_steps(expression_parts: list[str]) -> None:
         """A step is a start and a positive number, as in "*/5" (every 5 minutes)."""
-        for item in expression.split(","):
-            if "/" not in item:
-                continue
+        for item in (item for part in expression_parts for item in part.split(",") if "/" in item):
             start, _, step = item.partition("/")
             if not (start and step.isdecimal() and int(step) > 0):
                 msg = f"Error: Step '{item}' is not valid.  Expected a value such as */5 or 0/15."
