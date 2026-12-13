@@ -52,7 +52,7 @@ msgstr "každých {0} sekund"
 #: ExpressionDescriptor.py:201
 #, python-brace-format
 msgid "seconds {0} through {1} past the minute"
-msgstr "{0} až {1}  sekund"
+msgstr "{0} až {1} sekund"
 
 #: ExpressionDescriptor.py:201
 #, python-brace-format

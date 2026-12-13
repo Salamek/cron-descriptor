@@ -215,7 +215,7 @@ msgstr ", bắt đầu lúc {0}"
 
 #: ExpressionDescriptor.py:462
 msgid " and "
-msgstr " và  "
+msgstr " và "
 
 #: ExpressionDescriptor.py:552
 msgid ", every minute"

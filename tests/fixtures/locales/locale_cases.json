@@ -16429,7 +16429,7 @@
     "id": "zh_CN/TestLastDayOfTheWeekOfTheMonth/1",
     "locale": "zh_CN",
     "expression": "* * * * 4L",
-    "expected": "每分钟, 每月的最后一个 星期四 ",
+    "expected": "每分钟, 每月的最后一个 星期四",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16473,7 +16473,7 @@
     "id": "zh_CN/TestFirstWeekdayOfTheMonth/1",
     "locale": "zh_CN",
     "expression": "* * 1W * *",
-    "expected": "每分钟, 每月的 第一个平日 ",
+    "expected": "每分钟, 每月的 第一个平日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16484,7 +16484,7 @@
     "id": "zh_CN/TestFirstWeekdayOfTheMonth2/1",
     "locale": "zh_CN",
     "expression": "* * W1 * *",
-    "expected": "每分钟, 每月的 第一个平日 ",
+    "expected": "每分钟, 每月的 第一个平日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16495,7 +16495,7 @@
     "id": "zh_CN/TestParticularWeekdayOfTheMonth/1",
     "locale": "zh_CN",
     "expression": "* * 5W * *",
-    "expected": "每分钟, 每月的 最接近 5 号的平日 ",
+    "expected": "每分钟, 每月的 最接近 5 号的平日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16506,7 +16506,7 @@
     "id": "zh_CN/TestParticularWeekdayOfTheMonth2/1",
     "locale": "zh_CN",
     "expression": "* * W5 * *",
-    "expected": "每分钟, 每月的 最接近 5 号的平日 ",
+    "expected": "每分钟, 每月的 最接近 5 号的平日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17101,7 +17101,7 @@
     "id": "zh_TW/TestLastDayOfTheWeekOfTheMonth/1",
     "locale": "zh_TW",
     "expression": "* * * * 4L",
-    "expected": "每分鐘, 每月的最後一個 星期四 ",
+    "expected": "每分鐘, 每月的最後一個 星期四",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17145,7 +17145,7 @@
     "id": "zh_TW/TestFirstWeekdayOfTheMonth/1",
     "locale": "zh_TW",
     "expression": "* * 1W * *",
-    "expected": "每分鐘, 每月的 第一個平日 ",
+    "expected": "每分鐘, 每月的 第一個平日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17156,7 +17156,7 @@
     "id": "zh_TW/TestFirstWeekdayOfTheMonth2/1",
     "locale": "zh_TW",
     "expression": "* * W1 * *",
-    "expected": "每分鐘, 每月的 第一個平日 ",
+    "expected": "每分鐘, 每月的 第一個平日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17167,7 +17167,7 @@
     "id": "zh_TW/TestParticularWeekdayOfTheMonth/1",
     "locale": "zh_TW",
     "expression": "* * 5W * *",
-    "expected": "每分鐘, 每月的 最接近 5 號的平日 ",
+    "expected": "每分鐘, 每月的 最接近 5 號的平日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17178,7 +17178,7 @@
     "id": "zh_TW/TestParticularWeekdayOfTheMonth2/1",
     "locale": "zh_TW",
     "expression": "* * W5 * *",
-    "expected": "每分鐘, 每月的 最接近 5 號的平日 ",
+    "expected": "每分鐘, 每月的 最接近 5 號的平日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {

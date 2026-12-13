@@ -237,3 +237,32 @@ def test_separator_translations_keep_the_whitespace_of_the_msgid(locale_code: st
 def test_hungarian_hour_list_has_no_double_space() -> None:
     descriptor = ExpressionDescriptor("30 6,14,16 * * *", locale_code="hu_HU", use_24hour_time_format=True)
     assert "14:30 és 16:30" in descriptor.get_description()
+
+
+def test_no_translation_adds_a_double_space() -> None:
+    for catalog in _catalogs():
+        doubled = [
+            entry.msgid
+            for entry in polib.pofile(str(catalog.with_suffix(".po")))
+            if "  " in entry.msgstr and "  " not in entry.msgid
+        ]
+        assert not doubled, catalog.stem
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("locale_code", "expression", "expected"),
+    [
+        ("vi_VN", "0 30 8 * * MON,WED", "Thứ Hai và Thứ Tư"),
+        ("cs_CZ", "10-20 * * * * *", "10 až 20 sekund"),
+        ("fa_IR", "5 * * * *", "در 5 دقیقه از ساعت گذشته"),
+        ("zh_CN", "0 0 15W 2 *", "最接近 15 号的平日, 仅在 二月"),
+        ("zh_CN", "0 0 * 3 5L", "每月的最后一个 星期五, 仅在 三月"),
+        ("zh_TW", "0 0 15W 2 *", "最接近 15 號的平日, 僅在 2月"),
+        ("zh_TW", "0 0 * 3 5L", "每月的最後一個 星期五, 僅在 3月"),
+    ],
+)
+def test_translations_add_no_stray_space(locale_code: str, expression: str, expected: str) -> None:
+    descriptor = ExpressionDescriptor(expression, locale_code=locale_code, use_24hour_time_format=True)
+    description = descriptor.get_description()
+    assert expected in description
+    assert description == description.strip()

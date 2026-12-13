@@ -124,7 +124,7 @@ msgstr "{0} 每月"
 
 #. ComaOnTheLastX0OfTheMonth
 msgid ", on the last {0} of the month"
-msgstr ", 每月的最後一個 {0} "
+msgstr ", 每月的最後一個 {0}"
 
 #. ComaOnlyOnX0
 msgid ", only on {0}"
@@ -160,7 +160,7 @@ msgstr "最接近 {0} 號的平日"
 
 #. ComaOnTheX0OfTheMonth
 msgid ", on the {0} of the month"
-msgstr ", 每月的 {0} "
+msgstr ", 每月的 {0}"
 
 #. ComaEveryX0Days
 msgid ", every {0} days"
