@@ -128,7 +128,7 @@ msgstr "{0} 每月"
 #: ExpressionDescriptor.py:254
 #, python-brace-format
 msgid ", on the last {0} of the month"
-msgstr ", 每月的最后一个 {0} "
+msgstr ", 每月的最后一个 {0}"
 
 #: ExpressionDescriptor.py:256
 #, python-brace-format
@@ -185,7 +185,7 @@ msgstr "最接近 {0} 号的平日"
 #: ExpressionDescriptor.py:299
 #, python-brace-format
 msgid ", on the {0} of the month"
-msgstr ", 每月的 {0} "
+msgstr ", 每月的 {0}"
 
 #: ExpressionDescriptor.py:303
 #, python-brace-format
