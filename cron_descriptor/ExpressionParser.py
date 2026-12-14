@@ -125,6 +125,9 @@ class ExpressionParser:
             None
 
         """
+        # Before any rewriting, so that names such as JAN are still names and errors quote the input
+        self._check_steps(expression_parts)
+
         # convert ? to * only for DOM and DOW
         # (DOM is upper-cased too: l/w mean L/W, as the validator allows)
         expression_parts[3] = expression_parts[3].replace("?", "*").upper()
@@ -183,8 +186,6 @@ class ExpressionParser:
         # convert 0 second to (empty)
         if expression_parts[0] == "0":
             expression_parts[0] = ""
-
-        self._check_steps(expression_parts)
 
         # Resolve this first: a "/" left in the list would change how the next time part is read
         covers_every_day = either_day_field_matches and any(
