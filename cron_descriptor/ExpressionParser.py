@@ -125,6 +125,9 @@ class ExpressionParser:
             None
 
         """
+        # Before any rewriting, so that names such as JAN are still names and errors quote the input
+        self._check_steps(expression_parts)
+
         # convert ? to * only for DOM and DOW
         # (DOM is upper-cased too: l/w mean L/W, as the validator allows)
         expression_parts[3] = expression_parts[3].replace("?", "*").upper()
@@ -295,6 +298,15 @@ class ExpressionParser:
             if re.fullmatch(r"(?:0+|SUN)-0*7", segment, flags=re.IGNORECASE):
                 segments[i] = "0-6"
         return ",".join(segments)
+
+    @staticmethod
+    def _check_steps(expression_parts: list[str]) -> None:
+        """A step is a start and a positive number, as in "*/5" (every 5 minutes)."""
+        for item in (item for part in expression_parts for item in part.split(",") if "/" in item):
+            start, _, step = item.partition("/")
+            if not (start and step.isdecimal() and int(step) > 0):
+                msg = f"Error: Step '{item}' is not valid.  Expected a value such as */5 or 0/15."
+                raise FormatError(msg)
 
     @staticmethod
     def _check_day_of_week_occurrences(expression: str) -> None:

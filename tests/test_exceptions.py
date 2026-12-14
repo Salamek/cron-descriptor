@@ -125,6 +125,15 @@ def test_valid_day_of_month_special_tokens(day: str, expected: str) -> None:
 
 
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["*/0 * * * *", "* */0 * * *", "*/ * * * *", "/5 * * * *", "5/ * * * *", "1//2 * * * *", "*/x * * * *", "0 0 * */0 *", "1,*/0 * * * *", "0 0 * */JAN *", "0 0 * * */MON"],
+)
+def test_invalid_step(expression: str) -> None:
+    with pytest.raises(FormatError, match=r"^Error: Step "):
+        ExpressionDescriptor(expression).get_description()
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     ("expression", "description_type", "cause"),
     [
         ("* $ * * *", DescriptionTypeEnum.HOURS, ValueError),
