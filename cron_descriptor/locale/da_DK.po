@@ -200,5 +200,5 @@ msgid ", {0} days before the last day of the month"
 msgstr ", {0} dage før den sidste dag i måneden"
 
 #. ComaOnlyInYearX0
-msgid ", only in {0}"
+msgid ", only in year {0}"
 msgstr ", kun i {0}"
