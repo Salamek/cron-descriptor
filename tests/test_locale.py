@@ -219,6 +219,25 @@ def test_no_catalog_has_fuzzy_entries() -> None:
         assert not [entry.msgid for entry in polib.pofile(str(catalog.with_suffix(".po"))) if entry.fuzzy], catalog.stem
 
 
+def test_no_catalog_defines_a_message_twice() -> None:
+    # GNU msgfmt rejects a duplicate message definition, so the .po could not be compiled as the README describes
+    for catalog in _catalogs():
+        keys = [(entry.msgctxt, entry.msgid) for entry in polib.pofile(str(catalog.with_suffix(".po")))]
+        assert not [key for key in set(keys) if keys.count(key) > 1], catalog.stem
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("locale_code", "expression", "expected"),
+    [
+        ("da_DK", "0 0 1 1 * 2025", "kun i januar, kun i 2025"),
+        ("zh_TW", "0 0 1 1 * 2025", "僅在 1月, 僅在 2025"),
+    ],
+)
+def test_year_is_still_described_with_its_own_message(locale_code: str, expression: str, expected: str) -> None:
+    descriptor = ExpressionDescriptor(expression, locale_code=locale_code, use_24hour_time_format=True)
+    assert descriptor.get_description().endswith(expected)
+
+
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     ("locale_code", "expression", "expected"),
     [
