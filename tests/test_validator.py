@@ -293,3 +293,47 @@ def test_steps_in_a_time_list_are_valid(expression: str) -> None:
 def test_invalid_steps_in_a_time_list_are_invalid(expression: str) -> None:
     with pytest.raises(FormatError):
         ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0 1-10/2,15 * *",
+        "0 0 */5,31 * *",
+        "0 0 15,1/10 * *",
+        "0 0 * 1-6/2,12 *",
+        "0 0 * */3,DEC *",
+        "0 0 * JAN-MAR,8/2 *",
+        "0 0 * * 1-5/2,0",
+        "0 0 * * */2,SUN",
+        "0 0 * * MON-WED,0/3",
+        "0 0 0 1 1 ? 2020-2030/2,2040",
+        "0 0 0 1 1 ? */4,2030",
+        "0 0 0 1 1 ? 2040,2020/4",
+    ],
+)
+def test_steps_in_a_date_list_are_valid(expression: str) -> None:
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0 1-32/2,15 * *",
+        "0 0 10-1/2,15 * *",
+        "0 0 1-10/0,15 * *",
+        "0 0 1-10/,15 * *",
+        "0 0 * 1-13/2,12 *",
+        "0 0 * 6-1/2,12 *",
+        "0 0 * */13,12 *",
+        "0 0 * * 1-8/2,0",
+        "0 0 * * 5-1/2,0",
+        "0 0 * * */0,1",
+        "0 0 0 1 1 ? 2020-2100/2,2040",
+        "0 0 0 1 1 ? 2030-2020/2,2040",
+        "0 0 0 1 1 ? */130,2030",
+    ],
+)
+def test_invalid_steps_in_a_date_list_are_invalid(expression: str) -> None:
+    with pytest.raises(FormatError):
+        ExpressionValidator().validate(expression)
