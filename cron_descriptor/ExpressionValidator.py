@@ -242,20 +242,16 @@ class ExpressionValidator:
                 parts = expr.split("/")
                 self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
-            elif re.match(r"^(\d{1,2}|\d{1,2}-\d{1,2})(,\d{1,2}|,\d{1,2}-\d{1,2})+$", expr):
+            elif re.fullmatch(r"(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2})"
+                              r"(?:,(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}))+", expr):
                 limit = 31
                 expr_ls = expr.split(",")
                 if len(expr_ls) > 31:
                     msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
                     raise FormatError(msg)
+                # Each item gets the same checks as on its own, like 1-10/2 in 1-10/2,15
                 for dayofmonth in expr_ls:
-                    if "-" in dayofmonth:
-                        parts = dayofmonth.split("-")
-                        self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                        self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
-                        self.compare_range(st=parts[0], ed=parts[1], mi=mi, mx=mx, prefix=prefix)
-                    else:
-                        self.check_range(expr=dayofmonth, mi=mi, mx=mx, prefix=prefix)
+                    self.dayofmonth(dayofmonth, prefix)
             elif re.match(r"^([Ll])-(\d{1,2})$", expr):
                 parts = expr.split("-")
                 self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
@@ -349,8 +345,8 @@ class ExpressionValidator:
                 for month in expr_ls:
                     self.check_range(expr=month, mi=mi, mx=mx, prefix=prefix)
 
-            elif re.fullmatch(r"(?:\d{1,2}(?:-\d{1,2})?|[A-Za-z]{3}(?:-[A-Za-z]{3})?)"
-                              r"(?:,(?:\d{1,2}(?:-\d{1,2})?|[A-Za-z]{3}(?:-[A-Za-z]{3})?))*", expr):
+            elif re.fullmatch(r"(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[A-Za-z]{3}(?:-[A-Za-z]{3})?)"
+                              r"(?:,(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[A-Za-z]{3}(?:-[A-Za-z]{3})?))*", expr):
                 limit = 12
                 expr_ls = expr.split(",")
                 if len(expr_ls) > limit:
@@ -359,18 +355,13 @@ class ExpressionValidator:
                 cron_months = {v: k for (k, v) in self._cron_months.items()}
                 self._check_names(expr, cron_months, prefix)
                 for month in expr_ls:
-                    if "-" in month:
+                    if re.fullmatch(r"[A-Za-z]{3}-[A-Za-z]{3}", month):
                         parts = month.split("-")
-                        if len(parts[0]) == 3:
-                            self.check_range(expr=cron_months[parts[0].upper()], mi=mi, mx=mx, prefix=prefix)
-                            self.check_range(expr=cron_months[parts[1].upper()], mi=mi, mx=mx, prefix=prefix)
-                        else:
-                            self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                            self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
-                            self.compare_range(st=parts[0], ed=parts[1], mi=mi, mx=mx, prefix=prefix)
+                        self.check_range(expr=cron_months[parts[0].upper()], mi=mi, mx=mx, prefix=prefix)
+                        self.check_range(expr=cron_months[parts[1].upper()], mi=mi, mx=mx, prefix=prefix)
                     else:
-                        cron_month = cron_months[month.upper()] if len(month) == 3 else month
-                        self.check_range(expr=cron_month, mi=mi, mx=mx, prefix=prefix)
+                        # Any other item gets the same checks as on its own, like 1-6/2 in 1-6/2,12
+                        self.month(month, prefix)
             else:
                 msg = f"({prefix}) Illegal Expression Format '{expr}'"
                 raise FormatError(msg)
@@ -444,8 +435,8 @@ class ExpressionValidator:
                 raise FormatError(msg) from e
             self.compare_range(st=st_day, ed=ed_day, mi=mi, mx=mx, prefix=prefix, type_="dow")
 
-        elif re.fullmatch(r"(?:\d(?:-\d)?|[A-Za-z]{3}(?:-[A-Za-z]{3})?|[lL])"
-                          r"(?:,(?:\d(?:-\d)?|[A-Za-z]{3}(?:-[A-Za-z]{3})?|[lL]))*", expr):
+        elif re.fullmatch(r"(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?|[lL])"
+                          r"(?:,(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?|[lL]))*", expr):
             limit = 7
             expr_ls = expr.split(",")
             if len(expr_ls) > limit:
@@ -453,21 +444,14 @@ class ExpressionValidator:
                 raise FormatError(msg)
             cron_days = {v: k for (k, v) in self._cron_days.items()}
             self._check_names(expr, cron_days, prefix)
-            for raw_day in expr_ls:
-                day = "6" if raw_day.upper() == "L" else raw_day
-                if "-" in day:
+            for day in expr_ls:
+                if re.fullmatch(r"[A-Za-z]{3}-[A-Za-z]{3}", day):
                     parts = day.split("-")
-                    if len(parts[0]) == 3:
-                        self.check_range(expr=cron_days[parts[0].upper()], mi=mi, mx=mx, prefix=prefix)
-                        self.check_range(expr=cron_days[parts[1].upper()], mi=mi, mx=mx, prefix=prefix)
-                    else:
-                        self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                        self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
-                        self.compare_range(st=parts[0], ed=parts[1], mi=mi, mx=mx, prefix=prefix)
+                    self.check_range(expr=cron_days[parts[0].upper()], mi=mi, mx=mx, prefix=prefix)
+                    self.check_range(expr=cron_days[parts[1].upper()], mi=mi, mx=mx, prefix=prefix)
                 else:
-                    # synchronize by add 1 to cron_days index
-                    cron_day = cron_days[day.upper()] + 1 if len(day) == 3 else day
-                    self.check_range(expr=cron_day, mi=mi, mx=mx, prefix=prefix)
+                    # Any other item gets the same checks as on its own, like 1-5/2 in 1-5/2,0
+                    self.dayofweek(day, prefix)
 
         elif re.match(r"\d{1}([lL])$", expr):
             parts = expr.upper().split("L")
@@ -536,20 +520,16 @@ class ExpressionValidator:
                 self.check_range(expr=parts[0], mi=0, mx=129, prefix=prefix)
                 self.check_range(type_="interval", expr=parts[1], mi=1, mx=129, prefix=prefix)
 
-            elif re.match(r"^(\d{4}|\d{4}-\d{4})(,\d{4}|,\d{4}-\d{4})+$", expr):
+            elif re.fullmatch(r"(?:\d{4}(?:-\d{4})?(?:/\d{1,3})?|\d/\d{1,3}|\*/\d{1,3})"
+                              r"(?:,(?:\d{4}(?:-\d{4})?(?:/\d{1,3})?|\d/\d{1,3}|\*/\d{1,3}))+", expr):
                 limit = 84
                 expr_ls = expr.split(",")
                 if len(expr_ls) > limit:
                     msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
                     raise FormatError(msg)
+                # Each item gets the same checks as on its own, like 2020-2030/2 in 2020-2030/2,2040
                 for year in expr_ls:
-                    if "-" in year:
-                        parts = year.split("-")
-                        self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
-                        self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
-                        self.compare_range(st=parts[0], ed=parts[1], mi=mi, mx=mx, prefix=prefix)
-                    else:
-                        self.check_range(expr=year, mi=mi, mx=mx, prefix=prefix)
+                    self.year(year, prefix)
             else:
                 msg = f"({prefix}) Illegal Expression Format '{expr}'"
                 raise FormatError(msg)
