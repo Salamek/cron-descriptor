@@ -607,10 +607,34 @@ def test_comma_with_only_steps(options: Options) -> None:
         "At 12:00 AM, on day 1 of the month, every 2 months, January through June and every 4 months, March through December"
     )
     assert get_description("0 0 * * 1-5/2,0-6/3", options) == (
-        "At 12:00 AM, every 2 days of the week, Monday through Friday and every 3 days of the week, Sunday through Saturday"
+        "At 12:00 AM, only on every 2 days of the week, Monday through Friday and every 3 days of the week, Sunday through Saturday"
     )
     assert get_description("0 0 0 1 1 ? 2020-2030/2,2040/5", options) == (
         "At 12:00 AM, on day 1 of the month, only in January, every 2 years, 2020 through 2030 and every 5 years, 2040 through 9999"
+    )
+
+
+def test_day_of_week_list_of_only_steps_keeps_and_or(options: Options) -> None:
+    # The whole day-of-week field decides between AND and OR, as for other lists
+    assert get_description("0 0 1 * 1-5/2,*/3", options) == (
+        "At 12:00 AM, on day 1 of the month, or on every 2 days of the week, Monday through Friday and every 3 days of the week"
+    )
+    assert get_description("0 0 1 * */3,1-5/2", options) == (
+        "At 12:00 AM, on day 1 of the month, only on every 3 days of the week and every 2 days of the week, Monday through Friday"
+    )
+    assert get_description("0 0 * * 1-5/2,*/3", options) == (
+        "At 12:00 AM, only on every 2 days of the week, Monday through Friday and every 3 days of the week"
+    )
+
+
+def test_list_of_only_steps_keeps_a_step_of_one(options: Options) -> None:
+    # Non-verbose output strips "every day", which here would drop the item's frequency
+    assert get_description("0 0 5/1,10/2 * *", options) == (
+        "At 12:00 AM, every day, starting on day 5 of the month and every 2 days, starting on day 10 of the month"
+    )
+    assert get_description("0 0 10/2,5/1,20/3 * *", options) == (
+        "At 12:00 AM, every 2 days, starting on day 10 of the month, every day, starting on day 5 of the month, "
+        "and every 3 days, starting on day 20 of the month"
     )
 
 
