@@ -214,25 +214,27 @@ class ExpressionParser:
             if expression_parts[i] == "*/1":
                 expression_parts[i] = "*"
 
-            """
-            Convert Month,Year step values with a starting value (i.e. not '*') to between expressions.
-            This allows us to reuse the between expression handling for step values.
+            expression_parts[i] = self._step_starts_to_ranges(i, expression_parts[i])
 
-            For Example:
-            - month part '3/2' will be converted to '3-12/2' (every 2 months between March and December)
-            """
+    @staticmethod
+    def _step_starts_to_ranges(index: int, expression: str) -> str:
+        """Convert Month,Year step values with a starting value (i.e. not '*') to between expressions.
 
-            if "/" in expression_parts[i] and not any(exp in expression_parts[i] for exp in ["*", "-", ","]):
-                choices = {
-                    4: "12",
-                    6: "9999",
-                }
+        This allows us to reuse the between expression handling for step values.
+        Each item of a list of steps ("1-6/2,3/4") is converted too, as such lists are described item by item.
 
-                step_range_through = choices.get(i)
-
-                if step_range_through is not None:
-                    parts = expression_parts[i].split("/")
-                    expression_parts[i] = f"{parts[0]}-{step_range_through}/{parts[1]}"
+        For Example:
+        - month part '3/2' will be converted to '3-12/2' (every 2 months between March and December)
+        """
+        step_range_through = {4: "12", 6: "9999"}.get(index)
+        items = expression.split(",")
+        if step_range_through is None or not all("/" in item for item in items):
+            return expression
+        for i, item in enumerate(items):
+            if not any(exp in item for exp in ["*", "-"]):
+                start, step = item.split("/")
+                items[i] = f"{start}-{step_range_through}/{step}"
+        return ",".join(items)
 
     def _list_covers_all_values(self, expression: str) -> bool:
         """Check for a list item that matches every value in the field."""

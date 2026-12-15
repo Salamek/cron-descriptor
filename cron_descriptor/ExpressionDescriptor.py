@@ -702,48 +702,15 @@ class ExpressionDescriptor:
             return get_description_format(expression).format(get_single_item_description(expression))
 
         if "," in expression:
-            segments = expression.split(",")
-
-            description_content = ""
-            item_starts = []
-            text_starts = []
-            for i, segment in enumerate(segments):
-                item_starts.append(len(description_content))
-
-                if i > 0 and len(segments) > 2:
-                    description_content += ","
-
-                    if i < len(segments) - 1:
-                        description_content += " "
-
-                if i > 0 and len(segments) > 1 and (i == len(segments) - 1 or len(segments) == 2):
-                    description_content += self.translate(" and ")
-
-                text_starts.append(len(description_content))
-
-                if "/" in segment:
-                    description_content += self._describe_step_in_comma(
-                        segment, get_interval_description_format, get_range_format, get_single_item_description,
-                    )
-                elif "-" in segment:
-                    between_segment_description = self.generate_between_segment_description(
-                        segment,
-                        get_range_format,
-                        get_single_item_description,
-                    )
-
-                    between_segment_description = between_segment_description.removeprefix(
-                        self._leading_separator(between_segment_description),
-                    )
-
-                    description_content += between_segment_description
-                else:
-                    description_content += (get_list_item_description or get_single_item_description)(segment)
-
-            item_starts.append(len(description_content))
-            return self._wrap_list_description(
-                expression, segments, description_content, item_starts, text_starts,
-                get_interval_description_format, get_description_format,
+            return self._get_list_segment_description(
+                expression,
+                all_description,
+                get_single_item_description,
+                get_interval_description_format,
+                get_between_description_format,
+                get_description_format,
+                get_range_format,
+                get_list_item_description,
             )
 
         if "/" in expression:
@@ -783,6 +750,78 @@ class ExpressionDescriptor:
             )
 
         return "?"
+
+    def _get_list_segment_description(
+        self,
+        expression: str,
+        all_description: str,
+        get_single_item_description: Callable[[str], str],
+        get_interval_description_format: Callable[[str], str],
+        get_between_description_format: Callable[[str], str],
+        get_description_format: Callable[[str], str],
+        get_range_format: Callable[[str], str],
+        get_list_item_description: Callable[[str], str] | None,
+    ) -> str:
+        """Returns the description of a comma-separated list, see get_segment_description"""
+        segments = expression.split(",")
+        if all("/" in segment for segment in segments) and not all(segment.startswith("*/") for segment in segments):
+            # Only steps, like 0-30/10,40-59/5: describe each as on its own, since the field
+            # format would read "at every 10 minutes, 0 through 30 and ... minutes past the hour"
+            first, *rest = (
+                self.get_segment_description(
+                    segment,
+                    all_description,
+                    get_single_item_description,
+                    get_interval_description_format,
+                    get_between_description_format,
+                    get_description_format,
+                    get_range_format,
+                )
+                for segment in segments
+            )
+            return self.get_list_description([first, *(part.removeprefix(self._leading_separator(part)) for part in rest)])
+
+        description_content = ""
+        item_starts = []
+        text_starts = []
+        for i, segment in enumerate(segments):
+            item_starts.append(len(description_content))
+
+            if i > 0 and len(segments) > 2:
+                description_content += ","
+
+                if i < len(segments) - 1:
+                    description_content += " "
+
+            if i > 0 and len(segments) > 1 and (i == len(segments) - 1 or len(segments) == 2):
+                description_content += self.translate(" and ")
+
+            text_starts.append(len(description_content))
+
+            if "/" in segment:
+                description_content += self._describe_step_in_comma(
+                    segment, get_interval_description_format, get_range_format, get_single_item_description,
+                )
+            elif "-" in segment:
+                between_segment_description = self.generate_between_segment_description(
+                    segment,
+                    get_range_format,
+                    get_single_item_description,
+                )
+
+                between_segment_description = between_segment_description.removeprefix(
+                    self._leading_separator(between_segment_description),
+                )
+
+                description_content += between_segment_description
+            else:
+                description_content += (get_list_item_description or get_single_item_description)(segment)
+
+        item_starts.append(len(description_content))
+        return self._wrap_list_description(
+            expression, segments, description_content, item_starts, text_starts,
+            get_interval_description_format, get_description_format,
+        )
 
     def generate_between_segment_description(
             self,
