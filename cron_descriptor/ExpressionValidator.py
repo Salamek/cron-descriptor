@@ -520,8 +520,8 @@ class ExpressionValidator:
                 self.check_range(expr=parts[0], mi=0, mx=129, prefix=prefix)
                 self.check_range(type_="interval", expr=parts[1], mi=1, mx=129, prefix=prefix)
 
-            elif re.fullmatch(r"(?:\d{4}(?:-\d{4})?(?:/\d{1,3})?|\*/\d{1,3})"
-                              r"(?:,(?:\d{4}(?:-\d{4})?(?:/\d{1,3})?|\*/\d{1,3}))+", expr):
+            elif re.fullmatch(r"(?:\d{4}(?:-\d{4})?(?:/\d{1,3})?|\d/\d{1,3}|\*/\d{1,3})"
+                              r"(?:,(?:\d{4}(?:-\d{4})?(?:/\d{1,3})?|\d/\d{1,3}|\*/\d{1,3}))+", expr):
                 limit = 84
                 expr_ls = expr.split(",")
                 if len(expr_ls) > limit:

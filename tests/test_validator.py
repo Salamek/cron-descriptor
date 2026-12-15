@@ -310,6 +310,8 @@ def test_invalid_steps_in_a_time_list_are_invalid(expression: str) -> None:
         "0 0 0 1 1 ? 2020-2030/2,2040",
         "0 0 0 1 1 ? */4,2030",
         "0 0 0 1 1 ? 2040,2020/4",
+        "0 0 0 1 1 ? 1/4,2040",
+        "0 0 0 1 1 ? 2040,0/4",
     ],
 )
 def test_steps_in_a_date_list_are_valid(expression: str) -> None:
@@ -332,6 +334,9 @@ def test_steps_in_a_date_list_are_valid(expression: str) -> None:
         "0 0 0 1 1 ? 2020-2100/2,2040",
         "0 0 0 1 1 ? 2030-2020/2,2040",
         "0 0 0 1 1 ? */130,2030",
+        "0 0 0 1 1 ? 1/130,2040",
+        "0 0 0 1 1 ? 1/0,2040",
+        "0 0 0 1 1 ? 12/4,2040",
     ],
 )
 def test_invalid_steps_in_a_date_list_are_invalid(expression: str) -> None:
