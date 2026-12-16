@@ -123,7 +123,7 @@ class ExpressionDescriptor:
             day_of_week_start_index_zero = options.day_of_week_start_index_zero if options is not None else True
 
         self._verbose = verbose
-        self._kept_verbose_items: list[str] = []
+        self._kept_verbose_items: dict[str, None] = {}
         self._casing_type = casing_type
 
         if not locale_code:
@@ -805,7 +805,8 @@ class ExpressionDescriptor:
                 # A step of one (5/1) reads "every day, starting on day 5": keep its "every day"
                 # in the non-verbose format, or the item would lose its frequency
                 if segment.endswith("/1") and part != all_description:
-                    self._kept_verbose_items.append(part.removeprefix(self._leading_separator(part)))
+                    item = part.removeprefix(self._leading_separator(part))
+                    self._kept_verbose_items[item] = None
             first, *rest = parts
             return self.get_list_description([first, *(part.removeprefix(self._leading_separator(part)) for part in rest)])
 
@@ -1025,7 +1026,7 @@ class ExpressionDescriptor:
         """
         if not use_verbose_format:
             # Items of a list of steps with a step of one keep their "every day" (see _get_list_segment_description)
-            kept = {f"\x00{i}\x00": item for i, item in enumerate(dict.fromkeys(self._kept_verbose_items))}
+            kept = {f"\x00{i}\x00": item for i, item in enumerate(self._kept_verbose_items)}
             for placeholder, item in kept.items():
                 description = description.replace(item, placeholder)
             description = description.replace(self.translate(", every minute"), "")

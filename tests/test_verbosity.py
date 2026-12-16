@@ -20,7 +20,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-from cron_descriptor import Options, get_description
+from cron_descriptor import ExpressionDescriptor, Options, get_description
 
 """
 Tests verbosity
@@ -38,3 +38,11 @@ def test_every_minute_simple_expression(options: Options) -> None:
 def test_single_day_of_the_week(options: Options) -> None:
     options.verbose = True
     assert get_description("0 9 * * 2", options) == "At 09:00 AM, only on Tuesday"
+
+
+def test_repeated_descriptions_do_not_accumulate_step_items(options: Options) -> None:
+    descriptor = ExpressionDescriptor("0 0 5/1,10/2 * *", options)
+    expected = descriptor.get_description()
+    assert "every day, starting on day 5" in expected
+    assert descriptor.get_description() == expected
+    assert len(descriptor._kept_verbose_items) == 1  # noqa: SLF001 - duplicate entries do not affect the output
