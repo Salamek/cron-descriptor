@@ -586,6 +586,58 @@ def test_comma_with_leading_step(options: Options) -> None:
     )
 
 
+def test_comma_with_only_steps(options: Options) -> None:
+    # Each step is described as on its own, not wrapped in the field format ("at every 10 minutes")
+    assert get_description("0-30/10,40-59/5 * * * *", options) == (
+        "Every 10 minutes, minutes 0 through 30 past the hour and every 5 minutes, minutes 40 through 59 past the hour"
+    )
+    assert get_description("*/15,5/30 * * * *", options) == (
+        "Every 15 minutes and every 30 minutes, starting at 5 minutes past the hour"
+    )
+    assert get_description("0 0-6/2,18-23/3 * * *", options) == (
+        "Every 2 hours, between 12:00 AM and 06:59 AM and every 3 hours, between 06:00 PM and 11:59 PM"
+    )
+    assert get_description("0 0 1-10/2,20-30/5 * *", options) == (
+        "At 12:00 AM, every 2 days, between day 1 and 10 of the month and every 5 days, between day 20 and 30 of the month"
+    )
+    assert get_description("0 0 */4,5/7 * *", options) == (
+        "At 12:00 AM, every 4 days and every 7 days, starting on day 5 of the month"
+    )
+    assert get_description("0 0 1 1-6/2,3/4 *", options) == (
+        "At 12:00 AM, on day 1 of the month, every 2 months, January through June and every 4 months, March through December"
+    )
+    assert get_description("0 0 * * 1-5/2,0-6/3", options) == (
+        "At 12:00 AM, only on every 2 days of the week, Monday through Friday and every 3 days of the week, Sunday through Saturday"
+    )
+    assert get_description("0 0 0 1 1 ? 2020-2030/2,2040/5", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January, every 2 years, 2020 through 2030 and every 5 years, 2040 through 9999"
+    )
+
+
+def test_day_of_week_list_of_only_steps_keeps_and_or(options: Options) -> None:
+    # The whole day-of-week field decides between AND and OR, as for other lists
+    assert get_description("0 0 1 * 1-5/2,*/3", options) == (
+        "At 12:00 AM, on day 1 of the month, or on every 2 days of the week, Monday through Friday and every 3 days of the week"
+    )
+    assert get_description("0 0 1 * */3,1-5/2", options) == (
+        "At 12:00 AM, on day 1 of the month, only on every 3 days of the week and every 2 days of the week, Monday through Friday"
+    )
+    assert get_description("0 0 * * 1-5/2,*/3", options) == (
+        "At 12:00 AM, only on every 2 days of the week, Monday through Friday and every 3 days of the week"
+    )
+
+
+def test_list_of_only_steps_keeps_a_step_of_one(options: Options) -> None:
+    # Non-verbose output strips "every day", which here would drop the item's frequency
+    assert get_description("0 0 5/1,10/2 * *", options) == (
+        "At 12:00 AM, every day, starting on day 5 of the month and every 2 days, starting on day 10 of the month"
+    )
+    assert get_description("0 0 10/2,5/1,20/3 * *", options) == (
+        "At 12:00 AM, every 2 days, starting on day 10 of the month, every day, starting on day 5 of the month, "
+        "and every 3 days, starting on day 20 of the month"
+    )
+
+
 def test_comma_with_trailing_every_step(options: Options) -> None:
     assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
     assert get_description("5,15,*/10 * * * *", options) == "At 5, 15 minutes past the hour, and every 10 minutes"
@@ -728,13 +780,13 @@ def test_day_of_week_list_mixing_plain_and_last_days(options: Options) -> None:
 def test_list_starting_with_zero_or_one_step(options: Options) -> None:
     # Only the leading 0/ or 1/ becomes */, not the same text inside a later item
     assert get_description("0/20,10/20 * * * *", options) == (
-        "At every 20 minutes and every 20 minutes, starting 10 minutes past the hour"
+        "Every 20 minutes and every 20 minutes, starting at 10 minutes past the hour"
     )
     assert get_description("0 0 1/7,11/7 * *", options) == (
-        "At 12:00 AM, on day every 7 days and every 7 days, starting 11 of the month"
+        "At 12:00 AM, every 7 days and every 7 days, starting on day 11 of the month"
     )
     assert get_description("0 0 1 1/6,11/6 *", options) == (
-        "At 12:00 AM, on day 1 of the month, only in every 6 months and every 6 months, starting November"
+        "At 12:00 AM, on day 1 of the month, every 6 months and every 6 months, November through December"
     )
 
 
