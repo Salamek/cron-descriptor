@@ -84,7 +84,7 @@ def test_validator_expression() -> None:
         ExpressionValidator().validate(expression)
 
 
-@pytest.mark.parametrize(("field", "token"), [(3, "1"), (3, "JAN"), (4, "1"), (4, "MON")])  # type: ignore[untyped-decorator]
+@pytest.mark.parametrize(("field", "token"), [(2, "L-3"), (2, "15W"), (3, "1"), (3, "JAN"), (4, "1"), (4, "MON")])  # type: ignore[untyped-decorator]
 def test_malformed_lists_finish_validation(field: int, token: str) -> None:
     code = """
 import sys
@@ -276,6 +276,44 @@ def test_ranges_in_a_day_of_month_list_are_valid(expression: str) -> None:
 )
 def test_invalid_ranges_in_a_day_of_month_list_are_invalid(expression: str) -> None:
     with pytest.raises(FormatError):
+        ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0 L,15 * *",
+        "0 0 1,l * *",
+        "0 0 L-2,15 * *",
+        "0 0 1,L-3 * *",
+        "0 0 L-0,L-30 * *",
+        "0 0 1-5,L * *",
+        "0 0 LW,15 * *",
+        "0 0 1,WL * *",
+        "0 0 15W,20 * *",
+        "0 0 1,W15 * *",
+        "0 0 1W,15W,L * *",
+    ],
+)
+def test_last_day_and_weekday_items_in_a_day_of_month_list_are_valid(expression: str) -> None:
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "message"),
+    [
+        ("0 0 L-31,15 * *", "Accepted last day offset value is 0~30"),
+        ("0 0 1,L-99 * *", "Accepted last day offset value is 0~30"),
+        ("0 0 32W,1 * *", "values must be between 1 and 31"),
+        ("0 0 1,W0 * *", "values must be between 1 and 31"),
+        ("0 0 L,W * *", "Illegal Expression Format"),
+        ("0 0 1,LL * *", "Illegal Expression Format"),
+        ("0 0 L-,1 * *", "Illegal Expression Format"),
+        ("0 0 L/2,1 * *", "Illegal Expression Format"),
+    ],
+)
+def test_invalid_last_day_and_weekday_items_in_a_day_of_month_list_are_invalid(expression: str, message: str) -> None:
+    with pytest.raises(FormatError, match=message):
         ExpressionValidator().validate(expression)
 
 

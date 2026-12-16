@@ -242,14 +242,14 @@ class ExpressionValidator:
                 parts = expr.split("/")
                 self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
-            elif re.fullmatch(r"(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2})"
-                              r"(?:,(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}))+", expr):
+            elif re.fullmatch(r"(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[Ll](?:-\d{1,2}|[Ww])?|[Ww][Ll]|\d{1,2}[Ww]|[Ww]\d{1,2})"
+                              r"(?:,(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[Ll](?:-\d{1,2}|[Ww])?|[Ww][Ll]|\d{1,2}[Ww]|[Ww]\d{1,2}))+", expr):
                 limit = 31
                 expr_ls = expr.split(",")
                 if len(expr_ls) > 31:
                     msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
                     raise FormatError(msg)
-                # Each item gets the same checks as on its own, like 1-10/2 in 1-10/2,15
+                # Each item gets the same checks as on its own, like 1-10/2 in 1-10/2,15 or L-3 in 1,L-3
                 for dayofmonth in expr_ls:
                     self.dayofmonth(dayofmonth, prefix)
             elif re.match(r"^([Ll])-(\d{1,2})$", expr):
