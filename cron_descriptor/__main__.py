@@ -12,7 +12,8 @@ def main() -> None:
                         default="Sentence")
     parser.add_argument("-v", "--verbose", action="store_true")
     parser.add_argument("-W", "--one-indexed-week", action="store_true")
-    parser.add_argument("-H", "--use-24-hour-time-format", action="store_true")
+    # Without -H the locale picks the time format, as in get_description()
+    parser.add_argument("-H", "--use-24-hour-time-format", action="store_true", default=None)
 
     args = parser.parse_args()
 
