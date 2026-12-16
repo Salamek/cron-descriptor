@@ -225,18 +225,23 @@ class ExpressionParser:
 
         This allows us to reuse the between expression handling for step values.
         Each item of a list of steps ("1-6/2,3/4") is converted too, as such lists are described item by item.
+        In a list with other values, a start with a step of one is the range it covers ("1,3/1" is "1,3-12").
 
         For Example:
         - month part '3/2' will be converted to '3-12/2' (every 2 months between March and December)
         """
         step_range_through = {4: "12", 6: "9999"}.get(index)
-        items = expression.split(",")
-        if step_range_through is None or not all("/" in item for item in items):
+        if step_range_through is None:
             return expression
+        items = expression.split(",")
+        only_steps = all("/" in item for item in items)
         for i, item in enumerate(items):
-            if not any(exp in item for exp in ["*", "-"]):
+            if "/" in item and not any(exp in item for exp in ["*", "-"]):
                 start, step = item.split("/")
-                items[i] = f"{start}-{step_range_through}/{step}"
+                if only_steps:
+                    items[i] = f"{start}-{step_range_through}/{step}"
+                elif step == "1":
+                    items[i] = f"{start}-{step_range_through}"
         return ",".join(items)
 
     def _list_covers_all_values(self, expression: str) -> bool:
