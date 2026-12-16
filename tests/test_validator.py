@@ -420,3 +420,40 @@ def test_steps_after_names_are_valid(expression: str) -> None:
 def test_invalid_steps_after_names_are_invalid(expression: str, message: str) -> None:
     with pytest.raises(FormatError, match=message):
         ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0 * JAN-JUN,DEC *",
+        "0 0 * 1,JAN-DEC *",
+        "0 0 * jan-mar,oct-dec *",
+        "0 0 * * 1,MON-FRI",
+        "0 0 * * mon-wed,fri-sun",
+        "0 0 * * 1,SAT-SUN",
+        "0 0 * * SAT-SUN,1",
+        "0 0 * * 1,MON-FRI/2",
+        "0 0 * * 1,FRI-SUN/2",
+    ],
+)
+def test_name_ranges_in_a_list_are_valid(expression: str) -> None:
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0 * 1,JUN-JAN *",
+        "0 0 1 1,DEC-JAN *",
+        "0 0 * dec-jan,1 *",
+        "0 0 * DEC-JAN/2,1 *",
+        "0 0 * * 1,SAT-MON",
+        "0 0 * * 1,FRI-MON",
+        "0 0 * * sat-mon,1",
+        "0 0 * * 1,SAT-MON/2",
+    ],
+)
+def test_reversed_name_ranges_in_a_list_are_invalid(expression: str) -> None:
+    # A list item is checked as on its own, so 1,SAT-MON fails like SAT-MON
+    with pytest.raises(FormatError, match="Invalid range"):
+        ExpressionValidator().validate(expression)

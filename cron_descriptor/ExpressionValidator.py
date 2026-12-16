@@ -363,14 +363,9 @@ class ExpressionValidator:
                     raise FormatError(msg)
                 cron_months = {v: k for (k, v) in self._cron_months.items()}
                 self._check_names(expr, cron_months, prefix)
+                # Each item gets the same checks as on its own, like DEC-JAN in 1,DEC-JAN or 1-6/2 in 1-6/2,12
                 for month in expr_ls:
-                    if re.fullmatch(r"[A-Za-z]{3}-[A-Za-z]{3}", month):
-                        parts = month.split("-")
-                        self.check_range(expr=cron_months[parts[0].upper()], mi=mi, mx=mx, prefix=prefix)
-                        self.check_range(expr=cron_months[parts[1].upper()], mi=mi, mx=mx, prefix=prefix)
-                    else:
-                        # Any other item gets the same checks as on its own, like 1-6/2 in 1-6/2,12
-                        self.month(month, prefix)
+                    self.month(month, prefix)
             else:
                 msg = f"({prefix}) Illegal Expression Format '{expr}'"
                 raise FormatError(msg)
@@ -461,14 +456,9 @@ class ExpressionValidator:
                 raise FormatError(msg)
             cron_days = {v: k for (k, v) in self._cron_days.items()}
             self._check_names(expr, cron_days, prefix)
+            # Each item gets the same checks as on its own, like SAT-MON in 1,SAT-MON or 1-5/2 in 1-5/2,0
             for day in expr_ls:
-                if re.fullmatch(r"[A-Za-z]{3}-[A-Za-z]{3}", day):
-                    parts = day.split("-")
-                    self.check_range(expr=cron_days[parts[0].upper()], mi=mi, mx=mx, prefix=prefix)
-                    self.check_range(expr=cron_days[parts[1].upper()], mi=mi, mx=mx, prefix=prefix)
-                else:
-                    # Any other item gets the same checks as on its own, like 1-5/2 in 1-5/2,0
-                    self.dayofweek(day, prefix)
+                self.dayofweek(day, prefix)
 
         elif re.match(r"\d{1}([lL])$", expr):
             parts = expr.upper().split("L")
