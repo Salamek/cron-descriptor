@@ -411,7 +411,7 @@ class ExpressionValidator:
             fst_parts = parts[0].split("-")
             self.check_range(expr=fst_parts[0], mi=mi, mx=mx, prefix=prefix)
             self.check_range(expr=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
-            self.compare_range(st=fst_parts[0], ed=fst_parts[1], mi=mi, mx=mx, prefix=prefix)
+            self.compare_range(st=fst_parts[0], ed=self._day_of_week_range_end(fst_parts[0], fst_parts[1]), mi=mi, mx=mx, prefix=prefix)
             self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
         elif re.match(r"[*]/\d{1}$", expr):
@@ -422,7 +422,7 @@ class ExpressionValidator:
             parts = expr.split("-")
             self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
             self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
-            self.compare_range(st=parts[0], ed=parts[1], mi=mi, mx=mx, prefix=prefix)
+            self.compare_range(st=parts[0], ed=self._day_of_week_range_end(parts[0], parts[1]), mi=mi, mx=mx, prefix=prefix)
 
         elif re.match(r"\D{3}-\D{3}$", expr):
             parts = expr.split("-")
@@ -433,7 +433,7 @@ class ExpressionValidator:
             except KeyError as e:
                 msg = f"({prefix}) Invalid value '{expr}'"
                 raise FormatError(msg) from e
-            self.compare_range(st=st_day, ed=ed_day, mi=mi, mx=mx, prefix=prefix, type_="dow")
+            self.compare_range(st=st_day, ed=self._day_of_week_range_end(st_day, ed_day), mi=mi, mx=mx, prefix=prefix, type_="dow")
 
         elif re.fullmatch(r"(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?|[lL])"
                           r"(?:,(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?|[lL]))*", expr):
@@ -473,6 +473,11 @@ class ExpressionValidator:
         else:
             msg = f"({prefix}) Illegal Expression Format '{expr}'"
             raise FormatError(msg)
+
+    @staticmethod
+    def _day_of_week_range_end(st: str | int, ed: str | int) -> int:
+        """Sunday ends a range as 7, as in cron, so SAT-SUN (6-0) is 6-7."""
+        return 7 if int(ed) == 0 and int(st) > 0 else int(ed)
 
     def year(self, expr: str, prefix: str) -> None:
         """ Year - valid expression (n : Number)
