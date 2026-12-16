@@ -208,7 +208,7 @@ class ExpressionValidator:
         nn-nn/nn
         */nn
         nn,nn,nn (Maximum 31 elements)
-        L-nn
+        L-nn (0~30)
         LW
         nW
         """
@@ -254,7 +254,8 @@ class ExpressionValidator:
                     self.dayofmonth(dayofmonth, prefix)
             elif re.match(r"^([Ll])-(\d{1,2})$", expr):
                 parts = expr.split("-")
-                self.check_range(expr=parts[1], mi=mi, mx=mx, prefix=prefix)
+                # n counts days back from the last day: 0 (L-0 is L) to 30, as in Quartz
+                self.check_range(type_="offset", expr=parts[1], mi=0, mx=30, prefix=prefix)
             else:
                 msg = f"Illegal Expression Format '{expr}'"
                 raise FormatError(msg)
@@ -569,6 +570,8 @@ class ExpressionValidator:
                 msg = f"({prefix}) Accepted increment value range is {mi}~{mx} but '{expr}' is provided"
             elif type_ == "dow":
                 msg = f"({prefix}) Accepted week value is {mi}~{mx} but '{expr}' is provided"
+            elif type_ == "offset":
+                msg = f"({prefix}) Accepted last day offset value is {mi}~{mx} but '{expr}' is provided"
             else:
                 msg  = ""
             raise FormatError(msg)
