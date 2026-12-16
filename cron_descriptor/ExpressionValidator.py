@@ -279,6 +279,11 @@ class ExpressionValidator:
             msg = f"({prefix}) Invalid value '{expr}'"
             raise FormatError(msg)
 
+    @staticmethod
+    def _names_to_numbers(expr: str, names: dict[str, int]) -> str:
+        """Replace each three letter name with its number, so 1-MAR is 1-3."""
+        return re.sub(r"[A-Za-z]{3}", lambda match: str(names[match[0].upper()]), expr)
+
     def month(self, expr: str, prefix: str) -> None:
         """ month expressions (n : Number, s: String)
         *
@@ -286,6 +291,7 @@ class ExpressionValidator:
         sss (JAN~DEC)
         nn-nn
         sss-sss
+        nn-sss, sss-nn, nn-sss/nn, sss-nn/nn
         nn/nn
         nn-nn/nn
         sss/nn
@@ -354,8 +360,14 @@ class ExpressionValidator:
                 for month in expr_ls:
                     self.check_range(expr=month, mi=mi, mx=mx, prefix=prefix)
 
-            elif re.fullmatch(r"(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[A-Za-z]{3}(?:-[A-Za-z]{3})?(?:/\d{1,2})?)"
-                              r"(?:,(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[A-Za-z]{3}(?:-[A-Za-z]{3})?(?:/\d{1,2})?))*", expr):
+            elif re.match(r"(\d{1,2}-[A-Za-z]{3}|[A-Za-z]{3}-\d{1,2})(/\d{1,2})?$", expr):
+                # A range can mix a name and a number, so 1-MAR/2 is checked like 1-3/2
+                cron_months = {v: k for (k, v) in self._cron_months.items()}
+                self._check_names(expr, cron_months, prefix)
+                self.month(self._names_to_numbers(expr, cron_months), prefix)
+
+            elif re.fullmatch(r"(?:(?:\d{1,2}|[A-Za-z]{3})(?:-(?:\d{1,2}|[A-Za-z]{3}))?(?:/\d{1,2})?|\*/\d{1,2})"
+                              r"(?:,(?:(?:\d{1,2}|[A-Za-z]{3})(?:-(?:\d{1,2}|[A-Za-z]{3}))?(?:/\d{1,2})?|\*/\d{1,2}))*", expr):
                 limit = 12
                 expr_ls = expr.split(",")
                 if len(expr_ls) > limit:
@@ -384,6 +396,7 @@ class ExpressionValidator:
         */n
         n-n
         sss-sss
+        n-sss, sss-n, n-sss/n, sss-n/n
         sss/n
         sss-sss/n
         n|sss,n|sss,n|sss,n-n,sss-sss (maximum 7 elements)
@@ -447,8 +460,14 @@ class ExpressionValidator:
                 raise FormatError(msg) from e
             self.compare_range(st=st_day, ed=self._day_of_week_range_end(st_day, ed_day), mi=mi, mx=mx, prefix=prefix, type_="dow")
 
-        elif re.fullmatch(r"(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?(?:/\d)?|[lL])"
-                          r"(?:,(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?(?:/\d)?|[lL]))*", expr):
+        elif re.match(r"(\d-[A-Za-z]{3}|[A-Za-z]{3}-\d)(/\d)?$", expr):
+            # A range can mix a name and a number, so 1-FRI/2 is checked like 1-5/2
+            cron_days = {v: k for (k, v) in self._cron_days.items()}
+            self._check_names(expr, cron_days, prefix)
+            self.dayofweek(self._names_to_numbers(expr, cron_days), prefix)
+
+        elif re.fullmatch(r"(?:(?:\d|[A-Za-z]{3})(?:-(?:\d|[A-Za-z]{3}))?(?:/\d)?|\*/\d|[lL])"
+                          r"(?:,(?:(?:\d|[A-Za-z]{3})(?:-(?:\d|[A-Za-z]{3}))?(?:/\d)?|\*/\d|[lL]))*", expr):
             limit = 7
             expr_ls = expr.split(",")
             if len(expr_ls) > limit:
