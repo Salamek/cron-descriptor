@@ -662,6 +662,17 @@ def test_list_of_only_steps_keeps_a_step_of_one(options: Options) -> None:
     )
 
 
+def test_mixed_list_keeps_a_step_of_one(options: Options) -> None:
+    # Same as above when the list also has values
+    assert get_description("0 0 15/1,2,4-8/2 * *", options) == (
+        "At 12:00 AM, every day, starting 15, on day 2, and every 2 days, 4 through 8 of the month"
+    )
+    assert get_description("0 0 15/1,2 * *", options) == "At 12:00 AM, every day, starting 15 and on day 2 of the month"
+    assert get_description("0 0 2,15/1,20 * *", options) == (
+        "At 12:00 AM, on day 2, every day, starting 15, and 20 of the month"
+    )
+
+
 def test_comma_with_trailing_every_step(options: Options) -> None:
     assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
     assert get_description("5,15,*/10 * * * *", options) == "At 5, 15 minutes past the hour, and every 10 minutes"
