@@ -342,3 +342,46 @@ def test_steps_in_a_date_list_are_valid(expression: str) -> None:
 def test_invalid_steps_in_a_date_list_are_invalid(expression: str) -> None:
     with pytest.raises(FormatError):
         ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0 * JAN-JUN/2 *",
+        "0 0 * jan-jun/2 *",
+        "0 0 * JAN/2 *",
+        "0 0 * JAN-DEC/12 *",
+        "0 0 * 1,JAN-JUN/2 *",
+        "0 0 * JAN-JUN/2,DEC *",
+        "0 0 * * MON-FRI/2",
+        "0 0 * * mon-fri/2",
+        "0 0 * * MON/2",
+        "0 0 * * SUN/2",
+        "0 0 * * SUN-SAT/7",
+        "0 0 * * 0,MON-FRI/2",
+        "0 0 * * MON-FRI/2,SUN",
+    ],
+)
+def test_steps_after_names_are_valid(expression: str) -> None:
+    # A name takes a step like its number, so JAN-JUN/2 is checked like 1-6/2
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "message"),
+    [
+        ("0 0 * JUN-JAN/2 *", "Invalid range"),
+        ("0 0 * 1,JUN-JAN/2 *", "Invalid range"),
+        ("0 0 * * FRI-MON/2", "Invalid range"),
+        ("0 0 * * 0,FRI-MON/2", "Invalid range"),
+        ("0 0 * JAN-JUN/0 *", "Accepted increment value range"),
+        ("0 0 * JAN/13 *", "Accepted increment value range"),
+        ("0 0 * * MON-FRI/0", "Accepted increment value range"),
+        ("0 0 * * MON/8", "Accepted increment value range"),
+        ("0 0 * JAN-FOO/2 *", "Invalid Month value"),
+        ("0 0 * * FOO/2", "Invalid value"),
+    ],
+)
+def test_invalid_steps_after_names_are_invalid(expression: str, message: str) -> None:
+    with pytest.raises(FormatError, match=message):
+        ExpressionValidator().validate(expression)

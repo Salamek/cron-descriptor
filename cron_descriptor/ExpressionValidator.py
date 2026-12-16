@@ -287,6 +287,8 @@ class ExpressionValidator:
         sss-sss
         nn/nn
         nn-nn/nn
+        sss/nn
+        sss-sss/nn
         */nn
         nn,nn,nn,nn-nn,sss-sss (Maximum 12 elements)
         """
@@ -299,6 +301,12 @@ class ExpressionValidator:
             if len(matched_month) == 0:
                 msg = f"Invalid Month value '{expr}'"
                 raise FormatError(msg)
+
+        elif re.match(r"[A-Za-z]{3}(-[A-Za-z]{3})?/\d{1,2}$", expr):
+            # A name takes a step like its number, so JAN-JUN/2 is checked like 1-6/2
+            parts = expr.split("/")
+            self.month(parts[0], prefix)
+            self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
         elif re.search(r"[-*,/]", expr):
             if expr == "*":
@@ -345,8 +353,8 @@ class ExpressionValidator:
                 for month in expr_ls:
                     self.check_range(expr=month, mi=mi, mx=mx, prefix=prefix)
 
-            elif re.fullmatch(r"(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[A-Za-z]{3}(?:-[A-Za-z]{3})?)"
-                              r"(?:,(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[A-Za-z]{3}(?:-[A-Za-z]{3})?))*", expr):
+            elif re.fullmatch(r"(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[A-Za-z]{3}(?:-[A-Za-z]{3})?(?:/\d{1,2})?)"
+                              r"(?:,(?:\d{1,2}(?:-\d{1,2})?(?:/\d{1,2})?|\*/\d{1,2}|[A-Za-z]{3}(?:-[A-Za-z]{3})?(?:/\d{1,2})?))*", expr):
                 limit = 12
                 expr_ls = expr.split(",")
                 if len(expr_ls) > limit:
@@ -380,6 +388,8 @@ class ExpressionValidator:
         */n
         n-n
         sss-sss
+        sss/n
+        sss-sss/n
         n|sss,n|sss,n|sss,n-n,sss-sss (maximum 7 elements)
         nL
         L (last day of the week, Saturday)
@@ -400,6 +410,12 @@ class ExpressionValidator:
             else:
                 msg = f"Invalid value '{expr}'"
                 raise FormatError(msg)
+
+        elif re.match(r"[A-Za-z]{3}(-[A-Za-z]{3})?/\d$", expr):
+            # A name takes a step like its number, so MON-FRI/2 is checked like 1-5/2
+            parts = expr.split("/")
+            self.dayofweek(parts[0], prefix)
+            self.check_range(type_="interval", expr=parts[1], mi=1, mx=mx, prefix=prefix)
 
         elif re.match(r"\d{1}/\d{1}$", expr):
             parts = expr.split("/")
@@ -435,8 +451,8 @@ class ExpressionValidator:
                 raise FormatError(msg) from e
             self.compare_range(st=st_day, ed=ed_day, mi=mi, mx=mx, prefix=prefix, type_="dow")
 
-        elif re.fullmatch(r"(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?|[lL])"
-                          r"(?:,(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?|[lL]))*", expr):
+        elif re.fullmatch(r"(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?(?:/\d)?|[lL])"
+                          r"(?:,(?:\d(?:-\d)?(?:/\d)?|\*/\d|[A-Za-z]{3}(?:-[A-Za-z]{3})?(?:/\d)?|[lL]))*", expr):
             limit = 7
             expr_ls = expr.split(",")
             if len(expr_ls) > limit:
