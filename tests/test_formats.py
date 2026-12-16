@@ -608,6 +608,30 @@ def test_comma_with_leading_step(options: Options) -> None:
     )
 
 
+def test_comma_with_leading_step_and_later_steps(options: Options) -> None:
+    # Another step after a value does not pull the leading step into the field format ("on day every 3 days")
+    assert get_description("0-30/10,45,10/15 * * * *", options) == (
+        "Every 10 minutes, 0 through 30, at 45, and every 15 minutes, starting 10 minutes past the hour"
+    )
+    assert get_description("0 6-20/2,22,12/4 * * *", options) == (
+        "Every 2 hours, 06:00 AM through 08:59 PM, at 10:00 PM, and every 4 hours, starting 12:00 PM"
+    )
+    assert get_description("0 0 2-10/3,20,5/7 * *", options) == (
+        "At 12:00 AM, every 3 days, 2 through 10, on day 20, and every 7 days, starting 5 of the month"
+    )
+    assert get_description("0 0 */4,1,2-10/3 * *", options) == (
+        "At 12:00 AM, every 4 days, on day 1, and every 3 days, 2 through 10 of the month"
+    )
+    assert get_description("0 0 1 2-8/2,12,3/4 *", options) == (
+        "At 12:00 AM, on day 1 of the month, every 2 months, February through August, in December, "
+        "and every 4 months, starting March"
+    )
+    assert get_description("0 0 * * 1-5/2,6,2/3", options) == (
+        "At 12:00 AM, every 2 days of the week, Monday through Friday, on Saturday, "
+        "and every 3 days of the week, Tuesday through Sunday"
+    )
+
+
 def test_comma_with_only_steps(options: Options) -> None:
     # Each step is described as on its own, not wrapped in the field format ("at every 10 minutes")
     assert get_description("0-30/10,40-59/5 * * * *", options) == (
@@ -657,6 +681,17 @@ def test_list_of_only_steps_keeps_a_step_of_one(options: Options) -> None:
     assert get_description("0 0 10/2,5/1,20/3 * *", options) == (
         "At 12:00 AM, every 2 days, starting on day 10 of the month, every day, starting on day 5 of the month, "
         "and every 3 days, starting on day 20 of the month"
+    )
+
+
+def test_mixed_list_keeps_a_step_of_one(options: Options) -> None:
+    # Same as above when the list also has values
+    assert get_description("0 0 15/1,2,4-8/2 * *", options) == (
+        "At 12:00 AM, every day, starting 15, on day 2, and every 2 days, 4 through 8 of the month"
+    )
+    assert get_description("0 0 15/1,2 * *", options) == "At 12:00 AM, every day, starting 15 and on day 2 of the month"
+    assert get_description("0 0 2,15/1,20 * *", options) == (
+        "At 12:00 AM, on day 2, every day, starting 15, and 20 of the month"
     )
 
 
