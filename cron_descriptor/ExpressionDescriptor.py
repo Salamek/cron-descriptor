@@ -920,14 +920,10 @@ class ExpressionDescriptor:
     def _leading_steps_end(segments: list[str]) -> int:
         """Returns where the items after the leading steps of a list start, or 0.
 
-        It is 0 when the list does not start with a step, or when a step comes again before
-        its last item that is not */N: such lists are wrapped in the field format as a whole.
+        It is 0 when the list does not start with a step. Steps after that item (1-5/2,10,20-25/2)
+        are wrapped in the field format with it, as in lists that start with a value.
         """
-        first_other = next((i for i, segment in enumerate(segments) if "/" not in segment), 0)
-        last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
-        if any("/" in segment for segment in segments[first_other:last_other + 1]):
-            return 0
-        return first_other
+        return next((i for i, segment in enumerate(segments) if "/" not in segment), 0)
 
     def _after_step_format(self, expression: str, message: str, default: str) -> str:
         """Returns the translated message for the items after a leading 1-5/2 or 2/3 step, else default.
