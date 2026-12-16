@@ -238,6 +238,23 @@ def test_weekday_of_the_month_is_valid(expression: str) -> None:
 
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     "expression",
+    ["0 0 L-0 * *", "0 0 l-0 * *", "0 0 L-1 * *", "0 0 L-15 * *", "0 0 L-30 * *"],
+)
+def test_last_day_offset_from_zero_to_thirty_is_valid(expression: str) -> None:
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["0 0 L-31 * *", "0 0 l-31 * *", "0 0 L-32 * *", "0 0 L-99 * *"],
+)
+def test_last_day_offset_past_thirty_is_invalid(expression: str) -> None:
+    with pytest.raises(FormatError, match="Accepted last day offset value is 0~30"):
+        ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
     ["* * * * MON,XXX", "* * * * XXX-MON,TUE", "* * * FOO,JAN *", "* * * JAN-FOO,MAR *"],
 )
 def test_unknown_name_in_a_list_is_invalid(expression: str) -> None:
