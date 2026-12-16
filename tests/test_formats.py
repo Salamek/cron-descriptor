@@ -716,6 +716,32 @@ def test_mixed_list_with_a_start_and_a_step_of_one(options: Options) -> None:
     )
 
 
+def test_zero_padded_step_of_one(options: Options) -> None:
+    # 5/01 is 5/1: "every hour", not "every 01 hours"
+    assert get_description("0 1,5/01 * * *", options) == "At 01:00 AM and every hour, starting 05:00 AM"
+    assert get_description("0 5/01 * * *", options) == "Every hour, starting at 05:00 AM"
+    assert get_description("10,15/001 * * * *", options) == (
+        "At 10 and every minute, starting 15 minutes past the hour"
+    )
+    assert get_description("0 0 1 1,3/01 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January and March through December"
+    )
+
+
+def test_step_starting_at_the_last_month_or_year(options: Options) -> None:
+    # Starting at the last month or year, only that one is matched: not "December through December"
+    assert get_description("0 0 1 1,12/1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January and December"
+    )
+    assert get_description("0 0 1 12/1,1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in December and January"
+    )
+    assert get_description("0 0 1 12/1 *", options) == "At 12:00 AM, on day 1 of the month, only in December"
+    assert get_description("0 0 0 1 1 * 2020,9999/1", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January, only in 2020 and 9999"
+    )
+
+
 def test_comma_with_trailing_every_step(options: Options) -> None:
     assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
     assert get_description("5,15,*/10 * * * *", options) == "At 5, 15 minutes past the hour, and every 10 minutes"
