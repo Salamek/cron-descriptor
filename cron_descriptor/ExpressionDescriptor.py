@@ -103,6 +103,7 @@ class ExpressionDescriptor:
         """
         self._expression = expression
         self._expression_parts = []
+        self._either_day_field_matches = False
 
         # Resolve omitted arguments before passing configuration to other components.
         # None explicitly requests autodetection (or the default locale location).
@@ -154,6 +155,7 @@ class ExpressionDescriptor:
         )
         try:
             self._expression_parts = parser.parse()
+            self._either_day_field_matches = parser.either_day_field_matches
         except (ValueError, IndexError, KeyError, OverflowError) as e:
             raise FormatError(self._get_format_error_message()) from e
 
@@ -417,7 +419,7 @@ class ExpressionDescriptor:
                 formatted = "{}{}{}".format(self.translate(", on the "), day_of_week_of_month_description, self.translate(" {0} of the month"))
             elif "L" in s:
                 formatted = self.translate(", on the last {0} of the month")
-            elif self._expression_parts[3] != "*" and not self._expression_parts[3].startswith("*"):
+            elif self._expression_parts[3] != "*" and not self._day_field_starts_with_asterisk(self._expression_parts[3]):
                 # When day-of-month is also restricted (e.g. "1,15"), cron fires on either
                 # match (OR), so prefer "or on"; locales lacking that translation keep
                 # their existing "only on" wording. The days after a leading step such as */N are
@@ -490,11 +492,11 @@ class ExpressionDescriptor:
         dow_expression is the part being described, dow_field the whole day-of-week field:
         cron decides between AND and OR by the first character of the whole field.
         """
-        if not description or self._expression_parts[3].startswith("*"):
+        if not description or self._day_field_starts_with_asterisk(self._expression_parts[3]):
             return description
         # A day-of-week field starting with "*" (e.g. "*/2,4") makes cron AND it with a
         # restricted day-of-month, the same "asterisk bug" as above, so say "only on"
-        if dow_expression.startswith("*/") and dow_field.startswith("*"):
+        if dow_expression.startswith("*/") and self._day_field_starts_with_asterisk(dow_field):
             prefix = self.translate(", only on {0}")
         # The same step after a leading "5L" or "1#2" (e.g. "5L,*/2") is ORed, and so is
         # another leading step followed by a day (e.g. "1-5/2,0"), so say "or on"
@@ -507,6 +509,14 @@ class ExpressionDescriptor:
         else:
             return description
         return prefix.format(description[len(self._leading_separator(description)):])
+
+    def _day_field_starts_with_asterisk(self, expression: str) -> bool:
+        """Whether a day field starts with "*", so that cron ANDs it with the other day field.
+
+        The parser rewrites a leading "1/" to "*/" ("1/2" to "*/2"), but cron still reads "1/2" as
+        not starting with "*", and ORs the two day fields when neither of them did.
+        """
+        return expression.startswith("*") and not self._either_day_field_matches
 
     @staticmethod
     def _starts_with_step_then_day(expression: str) -> bool:

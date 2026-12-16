@@ -146,6 +146,28 @@ def test_day_of_month_and_day_of_week_range_or_step_uses_or(options: Options) ->
     assert get_description("0 0 * * 1-5", options) == "At 12:00 AM, Monday through Friday"
 
 
+def test_day_of_month_step_starting_on_day_one_and_day_of_week_uses_or(options: Options) -> None:
+    # "1/2" is described like "*/2", but it does not start with "*", so cron ORs it with the
+    # day of the week, like "1-31/2" or "2/2"
+    assert get_description("0 0 1/2 * MON", options) == "At 12:00 AM, every 2 days, or on Monday"
+    assert get_description("0 0 1/2 * 1-5", options) == "At 12:00 AM, every 2 days, or on Monday through Friday"
+    assert get_description("0 0 1/2,15 * MON", options) == (
+        "At 12:00 AM, every 2 days and on day 15 of the month, or on Monday"
+    )
+    # "1/1" matches every day, so either field matching is every day
+    assert get_description("0 0 1/1 * MON", options) == "At 12:00 AM"
+    # Without a restricted day of the week, there is nothing to OR it with
+    assert get_description("0 0 1/2 * *", options) == "At 12:00 AM, every 2 days"
+
+
+def test_day_of_week_step_starting_on_sunday_one_indexed_and_day_of_month_uses_or(options: Options) -> None:
+    # With one-based weekdays, "1/2" is also described like "*/2" but is ORed with the day of the month
+    options.day_of_week_start_index_zero = False
+    assert get_description("0 0 1 * 1/2", options) == "At 12:00 AM, on day 1 of the month, or on every 2 days of the week"
+    assert get_description("0 0 1 * 1/1", options) == "At 12:00 AM"
+    assert get_description("0 0 1 * */2", options) == "At 12:00 AM, on day 1 of the month, only on every 2 days of the week"
+
+
 def test_day_of_week_step_after_last_or_nth_weekday_uses_or(options: Options) -> None:
     # cron decides between AND and OR by the first character of the whole field: "5L,*/2"
     # does not start with "*", so it is ORed with the day of the month
