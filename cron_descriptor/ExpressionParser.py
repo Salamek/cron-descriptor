@@ -70,6 +70,8 @@ class ExpressionParser:
         self._expression = expression
         self._six_field_expression_has_seconds = six_field_expression_has_seconds
         self._day_of_week_start_index_zero = day_of_week_start_index_zero
+        # Set by normalize_expression, before a leading "1/" is rewritten to "*/"
+        self.either_day_field_matches = False
 
     def parse(self) -> list[str]:
         """Parses the cron expression string
@@ -135,7 +137,7 @@ class ExpressionParser:
 
         # As in Cronie: if neither day field starts with "*", a day that matches either of them is enough.
         # Check this before the "1/" start values below are rewritten.
-        either_day_field_matches = not any(expression_parts[i].startswith("*") for i in (3, 5))
+        self.either_day_field_matches = not any(expression_parts[i].startswith("*") for i in (3, 5))
 
         # convert 0/, 1/ to */
         if expression_parts[0].startswith("0/"):
@@ -187,9 +189,10 @@ class ExpressionParser:
         if expression_parts[0] == "0":
             expression_parts[0] = ""
 
-        # Resolve this first: a "/" left in the list would change how the next time part is read
-        covers_every_day = either_day_field_matches and any(
-            self._list_covers_all_values(expression_parts[i]) for i in (3, 5))
+        # Resolve this first: a "/" left in the list would change how the next time part is read.
+        # A lone "1/1", rewritten to "*/1" above, matches every day too.
+        covers_every_day = self.either_day_field_matches and any(
+            expression_parts[i] == "*/1" or self._list_covers_all_values(expression_parts[i]) for i in (3, 5))
         expression_parts[:] = [self._normalize_list(part) for part in expression_parts]
         if covers_every_day:
             expression_parts[3] = expression_parts[5] = "*"
