@@ -166,6 +166,24 @@ def test_weekday_occurrence_starts_at_one(expression: str) -> None:
 
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     "expression",
+    ["* * * * SAT-SUN", "* * * * sat-sun", "* * * * MON-SUN", "* * * * 6-0", "* * * * 7-0", "* * * * 5-0/2", "* * * * 1,6-0"],
+)
+def test_weekday_range_can_end_on_sunday(expression: str) -> None:
+    # Sunday is 0 or 7, so a range that ends on 0 ends at 7, as in cron
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["* * * * SAT-MON", "* * * * 6-1", "* * * * 7-1", "* * * * 5-1/2"],
+)
+def test_weekday_range_past_sunday_is_invalid(expression: str) -> None:
+    with pytest.raises(FormatError, match="Invalid range"):
+        ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
     [
         "*/0 * * * *",
         "1/0 * * * *",
