@@ -237,14 +237,18 @@ class ExpressionParser:
         if step_range_through is None:
             return expression
         items = expression.split(",")
+        for i, item in enumerate(items):
+            if "/" in item and not any(exp in item for exp in ["*", "-"]):
+                start = item.split("/")[0]
+                if start.isdigit() and int(start) == int(step_range_through):
+                    # Starting at the last value, only that value is matched: "12/1" is "12".
+                    # Done first, so "3/1,12/1" is a list with a value, as "3/1,12" is
+                    items[i] = str(int(start))
         only_steps = all("/" in item for item in items)
         for i, item in enumerate(items):
             if "/" in item and not any(exp in item for exp in ["*", "-"]):
                 start, step = item.split("/")
-                if start.isdigit() and int(start) == int(step_range_through):
-                    # Starting at the last value, only that value is matched: "12/1" is "12"
-                    items[i] = str(int(start))
-                elif only_steps:
+                if only_steps:
                     items[i] = f"{start}-{step_range_through}/{step}"
                 elif step == "1":
                     items[i] = f"{start}-{step_range_through}"

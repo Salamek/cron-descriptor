@@ -737,6 +737,17 @@ def test_step_starting_at_the_last_month_or_year(options: Options) -> None:
         "At 12:00 AM, on day 1 of the month, only in December and January"
     )
     assert get_description("0 0 1 12/1 *", options) == "At 12:00 AM, on day 1 of the month, only in December"
+    # Simplified before the list is checked for steps only: 3/1,12/1 is the list 3/1,12
+    assert get_description("0 0 1 3/1,12/1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in March through December and December"
+    )
+    assert get_description("0 0 1 12/1,3/1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in December and March through December"
+    )
+    assert get_description("0 0 1 3/1,12/1 *", options) == get_description("0 0 1 3/1,12 *", options)
+    assert get_description("0 0 0 1 1 * 2020/1,9999/1", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January, only in 2020 through 9999 and 9999"
+    )
     assert get_description("0 0 0 1 1 * 2020,9999/1", options) == (
         "At 12:00 AM, on day 1 of the month, only in January, only in 2020 and 9999"
     )
