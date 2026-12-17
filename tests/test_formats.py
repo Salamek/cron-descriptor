@@ -695,6 +695,64 @@ def test_mixed_list_keeps_a_step_of_one(options: Options) -> None:
     )
 
 
+def test_mixed_list_with_a_start_and_a_step_of_one(options: Options) -> None:
+    # As outside a list, a step of 1 is not "every 1 hours"
+    assert get_description("0 1,5/1 * * *", options) == "At 01:00 AM and every hour, starting 05:00 AM"
+    assert get_description("0 5/1,1 * * *", options) == "Every hour, starting 05:00 AM and at 01:00 AM"
+    assert get_description("10,15/1 * * * *", options) == "At 10 and every minute, starting 15 minutes past the hour"
+    assert get_description("5,15/1 * * * * *", options) == (
+        "At 5 and every second, starting 15 seconds past the minute"
+    )
+    # A month or year start with a step of 1 is the range it covers, as when it is on its own
+    assert get_description("0 0 1 1,3/1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January and March through December"
+    )
+    assert get_description("0 0 1 2/3,10,11/1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, every 3 months, starting February, in October, "
+        "and November through December"
+    )
+    assert get_description("0 0 0 1 1 * 2020,2030/1", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January, only in 2020 and 2030 through 9999"
+    )
+
+
+def test_zero_padded_step_of_one(options: Options) -> None:
+    # 5/01 is 5/1: "every hour", not "every 01 hours"
+    assert get_description("0 1,5/01 * * *", options) == "At 01:00 AM and every hour, starting 05:00 AM"
+    assert get_description("0 5/01 * * *", options) == "Every hour, starting at 05:00 AM"
+    assert get_description("10,15/001 * * * *", options) == (
+        "At 10 and every minute, starting 15 minutes past the hour"
+    )
+    assert get_description("0 0 1 1,3/01 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January and March through December"
+    )
+
+
+def test_step_starting_at_the_last_month_or_year(options: Options) -> None:
+    # Starting at the last month or year, only that one is matched: not "December through December"
+    assert get_description("0 0 1 1,12/1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January and December"
+    )
+    assert get_description("0 0 1 12/1,1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in December and January"
+    )
+    assert get_description("0 0 1 12/1 *", options) == "At 12:00 AM, on day 1 of the month, only in December"
+    # Simplified before the list is checked for steps only: 3/1,12/1 is the list 3/1,12
+    assert get_description("0 0 1 3/1,12/1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in March through December and December"
+    )
+    assert get_description("0 0 1 12/1,3/1 *", options) == (
+        "At 12:00 AM, on day 1 of the month, only in December and March through December"
+    )
+    assert get_description("0 0 1 3/1,12/1 *", options) == get_description("0 0 1 3/1,12 *", options)
+    assert get_description("0 0 0 1 1 * 2020/1,9999/1", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January, only in 2020 through 9999 and 9999"
+    )
+    assert get_description("0 0 0 1 1 * 2020,9999/1", options) == (
+        "At 12:00 AM, on day 1 of the month, only in January, only in 2020 and 9999"
+    )
+
+
 def test_comma_with_trailing_every_step(options: Options) -> None:
     assert get_description("5,*/10 * * * *", options) == "At 5 minutes past the hour and every 10 minutes"
     assert get_description("5,15,*/10 * * * *", options) == "At 5, 15 minutes past the hour, and every 10 minutes"
