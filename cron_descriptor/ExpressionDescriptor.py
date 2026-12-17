@@ -325,7 +325,9 @@ class ExpressionDescriptor:
         """
         seconds_expression = self._expression_parts[0]
         hour_expression = self._expression_parts[2]
-        is_hour_range = "-" in hour_expression and not any(char in hour_expression for char in ("/", ","))
+        # A range of hours (9-17), also as a list item (9-11,13-17), reads as a whole time window,
+        # so minute 0 is kept. A stepped range (9-17/2) already reads "every 2 hours".
+        is_hour_range = any("-" in item and "/" not in item for item in hour_expression.split(","))
 
         def get_description_format(s: str) -> str:
             if s == "0" and seconds_expression == "" and not is_hour_range:

@@ -21,11 +21,26 @@ def test_zero_minutes_with_hour_ranges(expression: str, expected: str, options: 
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     ("expression", "expected"),
     [
+        ("0 0,6-13 * * *", "At 0 minutes past the hour, at 12:00 AM and 06:00 AM through 01:59 PM"),
+        ("0 0-3,6-13 * * *", "At 0 minutes past the hour, at 12:00 AM through 03:59 AM and 06:00 AM through 01:59 PM"),
+        ("0 9-11,13-17 * * 1-5", "At 0 minutes past the hour, at 09:00 AM through 11:59 AM and 01:00 PM through 05:59 PM, Monday through Friday"),
+        ("0 0 9-11,13-17 * * *", "At 0 minutes past the hour, at 09:00 AM through 11:59 AM and 01:00 PM through 05:59 PM"),
+        ("0 0 9-11,13-17 ? * * 2027", "At 0 minutes past the hour, at 09:00 AM through 11:59 AM and 01:00 PM through 05:59 PM, only in 2027"),
+        ("0 */2,9-17 * * *", "At 0 minutes past the hour, every 2 hours and at 09:00 AM through 05:59 PM"),
+        ("0 0-13/2,20-23 * * *", "At 0 minutes past the hour, every 2 hours, 12:00 AM through 01:59 PM and at 08:00 PM through 11:59 PM"),
+    ],
+)
+def test_zero_minutes_with_hour_ranges_in_list(expression: str, expected: str, options: Options) -> None:
+    # As for a lone range, minute 0 is kept, or "at 12:00 AM through 03:59 AM" would read as every minute
+    assert get_description(expression, options) == expected
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
         ("0 * * * *", "Every hour"),
         ("0 */2 * * *", "Every 2 hours"),
         ("0 0-13/2 * * *", "Every 2 hours, between 12:00 AM and 01:59 PM"),
-        ("0 0,6-13 * * *", "At 12:00 AM and 06:00 AM through 01:59 PM"),
-        ("0 0-3,6-13 * * *", "At 12:00 AM through 03:59 AM and 06:00 AM through 01:59 PM"),
         ("0 0,6-13/2 * * *", "At 12:00 AM and every 2 hours, 06:00 AM through 01:59 PM"),
         ("0 6 * * *", "At 06:00 AM"),
         ("0 6,14 * * *", "At 06:00 AM and 02:00 PM"),
