@@ -171,16 +171,16 @@ msgstr ", no último dia do mês"
 
 #: ExpressionDescriptor.py:290
 msgid ", on the last weekday of the month"
-msgstr ", no último dia da semana do mês"
+msgstr ", no último dia útil do mês"
 
 #: ExpressionDescriptor.py:297
 msgid "first weekday"
-msgstr "primeiro dia da semana"
+msgstr "primeiro dia útil"
 
 #: ExpressionDescriptor.py:297
 #, python-brace-format
 msgid "weekday nearest day {0}"
-msgstr "dia da semana mais próximo do dia {0}"
+msgstr "dia útil mais próximo do dia {0}"
 
 #: ExpressionDescriptor.py:299
 #, python-brace-format
