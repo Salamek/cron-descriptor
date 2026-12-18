@@ -152,11 +152,11 @@ msgstr ", în ultima zi lucrătoare a lunii"
 
 #. FirstWeekday
 msgid "first weekday"
-msgstr "prima zi a săptămânii"
+msgstr "prima zi lucrătoare"
 
 #. WeekdayNearestDayX0
 msgid "weekday nearest day {0}"
-msgstr "cea mai apropiată zi a săptămânii de ziua {0}"
+msgstr "cea mai apropiată zi lucrătoare de ziua {0}"
 
 #. ComaOnTheX0OfTheMonth
 msgid ", on the {0} of the month"

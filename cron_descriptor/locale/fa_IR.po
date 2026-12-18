@@ -172,16 +172,16 @@ msgstr "، در آخرین روز ماه"
 
 #: ExpressionDescriptor.py:352
 msgid ", on the last weekday of the month"
-msgstr "، در آخرین روز هفته ماه"
+msgstr "، در آخرین روز کاری ماه"
 
 #: ExpressionDescriptor.py:359
 msgid "first weekday"
-msgstr "اولین روز هفته"
+msgstr "اولین روز کاری"
 
 #: ExpressionDescriptor.py:359
 #, python-brace-format
 msgid "weekday nearest day {0}"
-msgstr "روز هفته نزدیک به روز {0}"
+msgstr "روز کاری نزدیک به روز {0}"
 
 #: ExpressionDescriptor.py:361
 #, python-brace-format
