@@ -325,7 +325,9 @@ class ExpressionDescriptor:
         """
         seconds_expression = self._expression_parts[0]
         hour_expression = self._expression_parts[2]
-        is_hour_range = "-" in hour_expression and not any(char in hour_expression for char in ("/", ","))
+        # A range of hours (9-17), also as a list item (9-11,13-17), reads as a whole time window,
+        # so minute 0 is kept. A stepped range (9-17/2) already reads "every 2 hours".
+        is_hour_range = any("-" in item and "/" not in item for item in hour_expression.split(","))
 
         def get_description_format(s: str) -> str:
             if s == "0" and seconds_expression == "" and not is_hour_range:
@@ -839,7 +841,8 @@ class ExpressionDescriptor:
 
             if "/" in segment:
                 step_description = self._describe_step_in_comma(
-                    segment, get_interval_description_format, get_range_format, get_single_item_description,
+                    segment, all_description, get_interval_description_format, get_range_format,
+                    get_single_item_description,
                 )
                 # As in a list of steps, 15/1 keeps its "every day" in the non-verbose format
                 if segment.endswith("/1") and not segment.startswith("*/"):
@@ -963,6 +966,7 @@ class ExpressionDescriptor:
     def _describe_step_in_comma(
         self,
         segment: str,
+        all_description: str,
         get_interval_description_format: Callable[[str], str],
         get_range_format: Callable[[str], str],
         get_single_item_description: Callable[[str], str],
@@ -973,7 +977,12 @@ class ExpressionDescriptor:
         "every 2 hours, 06:00 AM through 11:59 PM".
         """
         sub_segments = segment.split("/")
-        step_description = get_interval_description_format(sub_segments[1]).format(sub_segments[1])
+        # As outside a list, a step of 1 reads "every hour", not "every 1 hours"
+        step_description = (
+            all_description
+            if sub_segments[1] == "1" and all_description
+            else get_interval_description_format(sub_segments[1]).format(sub_segments[1])
+        )
         # Some fields' interval formats start with a separator (", every 2 days"), which would
         # leave a dangling separator once the list is wrapped in the field's format
         step_description = step_description.removeprefix(self._leading_separator(step_description))
