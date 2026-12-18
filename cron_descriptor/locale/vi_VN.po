@@ -172,16 +172,16 @@ msgstr ", vào ngày cuối của tháng"
 
 #: ExpressionDescriptor.py:352
 msgid ", on the last weekday of the month"
-msgstr ", vào tuần cuối của tháng"
+msgstr ", vào ngày làm việc cuối cùng của tháng"
 
 #: ExpressionDescriptor.py:359
 msgid "first weekday"
-msgstr "ngày đầu tiên của tuần"
+msgstr "ngày làm việc đầu tiên"
 
 #: ExpressionDescriptor.py:359
 #, python-brace-format
 msgid "weekday nearest day {0}"
-msgstr "ngày trong tuần gần ngày {0}"
+msgstr "ngày làm việc gần ngày {0} nhất"
 
 #: ExpressionDescriptor.py:361
 #, python-brace-format

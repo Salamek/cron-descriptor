@@ -3640,7 +3640,7 @@
     "id": "es_ES/TestLastWeekdayOfTheMonth/1",
     "locale": "es_ES",
     "expression": "* * LW * *",
-    "expected": "Cada minuto, en el último día de la semana del mes",
+    "expected": "Cada minuto, en el último día hábil del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3651,7 +3651,7 @@
     "id": "es_ES/TestLastWeekdayOfTheMonth2/1",
     "locale": "es_ES",
     "expression": "* * WL * *",
-    "expected": "Cada minuto, en el último día de la semana del mes",
+    "expected": "Cada minuto, en el último día hábil del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3662,7 +3662,7 @@
     "id": "es_ES/TestFirstWeekdayOfTheMonth/1",
     "locale": "es_ES",
     "expression": "* * 1W * *",
-    "expected": "Cada minuto, en el primer día de la semana del mes",
+    "expected": "Cada minuto, en el primer día hábil del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3673,7 +3673,7 @@
     "id": "es_ES/TestFirstWeekdayOfTheMonth2/1",
     "locale": "es_ES",
     "expression": "* * W1 * *",
-    "expected": "Cada minuto, en el primer día de la semana del mes",
+    "expected": "Cada minuto, en el primer día hábil del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3684,7 +3684,7 @@
     "id": "es_ES/TestParticularWeekdayOfTheMonth/1",
     "locale": "es_ES",
     "expression": "* * 5W * *",
-    "expected": "Cada minuto, en el día de la semana más próximo al 5 del mes",
+    "expected": "Cada minuto, en el día hábil más próximo al 5 del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3695,7 +3695,7 @@
     "id": "es_ES/TestParticularWeekdayOfTheMonth2/1",
     "locale": "es_ES",
     "expression": "* * W5 * *",
-    "expected": "Cada minuto, en el día de la semana más próximo al 5 del mes",
+    "expected": "Cada minuto, en el día hábil más próximo al 5 del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7375,7 +7375,7 @@
     "id": "it_IT/TestLastWeekdayOfTheMonth/1",
     "locale": "it_IT",
     "expression": "* * LW * *",
-    "expected": "Ogni minuto, nell'ultima settimana del mese",
+    "expected": "Ogni minuto, l'ultimo giorno lavorativo del mese",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7386,7 +7386,7 @@
     "id": "it_IT/TestLastWeekdayOfTheMonth2/1",
     "locale": "it_IT",
     "expression": "* * WL * *",
-    "expected": "Ogni minuto, nell'ultima settimana del mese",
+    "expected": "Ogni minuto, l'ultimo giorno lavorativo del mese",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7397,7 +7397,7 @@
     "id": "it_IT/TestFirstWeekdayOfTheMonth/1",
     "locale": "it_IT",
     "expression": "* * 1W * *",
-    "expected": "Ogni minuto, il primo giorno della settimana del mese",
+    "expected": "Ogni minuto, il primo giorno lavorativo del mese",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7408,7 +7408,7 @@
     "id": "it_IT/TestFirstWeekdayOfTheMonth2/1",
     "locale": "it_IT",
     "expression": "* * W1 * *",
-    "expected": "Ogni minuto, il primo giorno della settimana del mese",
+    "expected": "Ogni minuto, il primo giorno lavorativo del mese",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7419,7 +7419,7 @@
     "id": "it_IT/TestParticularWeekdayOfTheMonth/1",
     "locale": "it_IT",
     "expression": "* * 5W * *",
-    "expected": "Ogni minuto, il giorno della settimana più vicino al 5 del mese",
+    "expected": "Ogni minuto, il giorno lavorativo più vicino al 5 del mese",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7430,7 +7430,7 @@
     "id": "it_IT/TestParticularWeekdayOfTheMonth2/1",
     "locale": "it_IT",
     "expression": "* * W5 * *",
-    "expected": "Ogni minuto, il giorno della settimana più vicino al 5 del mese",
+    "expected": "Ogni minuto, il giorno lavorativo più vicino al 5 del mese",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -11836,7 +11836,7 @@
     "id": "ro_RO/TestFirstWeekdayOfTheMonth/h1-verbose-False",
     "locale": "ro_RO",
     "expression": "* * 1W * *",
-    "expected": "În fiecare minut, în prima zi a săptămânii a lunii",
+    "expected": "În fiecare minut, în prima zi lucrătoare a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11847,7 +11847,7 @@
     "id": "ro_RO/TestFirstWeekdayOfTheMonth/h1-verbose-True",
     "locale": "ro_RO",
     "expression": "* * 1W * *",
-    "expected": "În fiecare minut, în fiecare oră, în prima zi a săptămânii a lunii",
+    "expected": "În fiecare minut, în fiecare oră, în prima zi lucrătoare a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11858,7 +11858,7 @@
     "id": "ro_RO/TestThirteenthWeekdayOfTheMonth/h1-verbose-False",
     "locale": "ro_RO",
     "expression": "* * 13W * *",
-    "expected": "În fiecare minut, în cea mai apropiată zi a săptămânii de ziua 13 a lunii",
+    "expected": "În fiecare minut, în cea mai apropiată zi lucrătoare de ziua 13 a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11869,7 +11869,7 @@
     "id": "ro_RO/TestThirteenthWeekdayOfTheMonth/h1-verbose-True",
     "locale": "ro_RO",
     "expression": "* * 13W * *",
-    "expected": "În fiecare minut, în fiecare oră, în cea mai apropiată zi a săptămânii de ziua 13 a lunii",
+    "expected": "În fiecare minut, în fiecare oră, în cea mai apropiată zi lucrătoare de ziua 13 a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11880,7 +11880,7 @@
     "id": "ro_RO/TestFirstWeekdayOfTheMonth2/h1-verbose-False",
     "locale": "ro_RO",
     "expression": "* * W1 * *",
-    "expected": "În fiecare minut, în prima zi a săptămânii a lunii",
+    "expected": "În fiecare minut, în prima zi lucrătoare a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11891,7 +11891,7 @@
     "id": "ro_RO/TestFirstWeekdayOfTheMonth2/h1-verbose-True",
     "locale": "ro_RO",
     "expression": "* * W1 * *",
-    "expected": "În fiecare minut, în fiecare oră, în prima zi a săptămânii a lunii",
+    "expected": "În fiecare minut, în fiecare oră, în prima zi lucrătoare a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11902,7 +11902,7 @@
     "id": "ro_RO/TestParticularWeekdayOfTheMonth/h1-verbose-False",
     "locale": "ro_RO",
     "expression": "* * 5W * *",
-    "expected": "În fiecare minut, în cea mai apropiată zi a săptămânii de ziua 5 a lunii",
+    "expected": "În fiecare minut, în cea mai apropiată zi lucrătoare de ziua 5 a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11913,7 +11913,7 @@
     "id": "ro_RO/TestParticularWeekdayOfTheMonth/h1-verbose-True",
     "locale": "ro_RO",
     "expression": "* * 5W * *",
-    "expected": "În fiecare minut, în fiecare oră, în cea mai apropiată zi a săptămânii de ziua 5 a lunii",
+    "expected": "În fiecare minut, în fiecare oră, în cea mai apropiată zi lucrătoare de ziua 5 a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11924,7 +11924,7 @@
     "id": "ro_RO/TestParticularWeekdayOfTheMonth2/h1-verbose-False",
     "locale": "ro_RO",
     "expression": "* * W5 * *",
-    "expected": "În fiecare minut, în cea mai apropiată zi a săptămânii de ziua 5 a lunii",
+    "expected": "În fiecare minut, în cea mai apropiată zi lucrătoare de ziua 5 a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,
@@ -11935,7 +11935,7 @@
     "id": "ro_RO/TestParticularWeekdayOfTheMonth2/h1-verbose-True",
     "locale": "ro_RO",
     "expression": "* * W5 * *",
-    "expected": "În fiecare minut, în fiecare oră, în cea mai apropiată zi a săptămânii de ziua 5 a lunii",
+    "expected": "În fiecare minut, în fiecare oră, în cea mai apropiată zi lucrătoare de ziua 5 a lunii",
     "comparison": "equal",
     "options": {
       "use_24hour_time_format": true,

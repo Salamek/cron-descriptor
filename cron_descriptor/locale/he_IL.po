@@ -154,15 +154,15 @@ msgstr ", ביום העבודה האחרון בחודש"
 
 #. FirstWeekday
 msgid "first weekday"
-msgstr "יום הראשון בשבוע"
+msgstr "יום העבודה הראשון"
 
 #. WeekdayNearestDayX0
 msgid "weekday nearest day {0}"
-msgstr "יום בשבוע הקרוב ל-{0}"
+msgstr "יום העבודה הקרוב ל-{0}"
 
 #. ComaOnTheX0OfTheMonth
 msgid ", on the {0} of the month"
-msgstr ", ביום {0} של החודש"
+msgstr ", ב{0} של החודש"
 
 #. ComaEveryX0Days
 msgid ", every {0} days"

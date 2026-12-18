@@ -176,7 +176,7 @@ msgstr ", v poslední všední den v měsíci"
 
 #: ExpressionDescriptor.py:297
 msgid "first weekday"
-msgstr "první víkendový den"
+msgstr "první všední den"
 
 #: ExpressionDescriptor.py:297
 #, python-brace-format

@@ -285,3 +285,26 @@ def test_translations_add_no_stray_space(locale_code: str, expression: str, expe
     description = descriptor.get_description()
     assert expected in description
     assert description == description.strip()
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("locale_code", "expression", "expected"),
+    [
+        ("pt_PT", "0 9 LW * *", "no último dia útil do mês"),
+        ("pt_PT", "0 9 1W * *", "no primeiro dia útil do mês"),
+        ("pt_PT", "0 9 15W * *", "no dia útil mais próximo do dia 15 do mês"),
+        ("fa_IR", "0 9 LW * *", "در آخرین روز کاری ماه"),
+        ("fa_IR", "0 9 1W * *", "در اولین روز کاری ماه"),
+        ("fa_IR", "0 9 15W * *", "در روز کاری نزدیک به روز 15 ماه"),
+        ("he_IL", "0 9 1W * *", "ביום העבודה הראשון של החודש"),
+        ("he_IL", "0 9 15W * *", "ביום העבודה הקרוב ל-15 של החודש"),
+        ("cs_CZ", "0 9 1W * *", "v první všední den měsíce"),
+        ("vi_VN", "0 9 LW * *", "vào ngày làm việc cuối cùng của tháng"),
+        ("vi_VN", "0 9 1W * *", "vào ngày làm việc đầu tiên của tháng"),
+        ("vi_VN", "0 9 15W * *", "vào ngày làm việc gần ngày 15 nhất của tháng"),
+    ],
+)
+def test_w_is_a_working_day(locale_code: str, expression: str, expected: str) -> None:
+    # W is the nearest Monday to Friday, not a day of the week in general.
+    descriptor = ExpressionDescriptor(expression, locale_code=locale_code, use_24hour_time_format=True)
+    assert expected in descriptor.get_description()

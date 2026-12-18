@@ -181,16 +181,16 @@ msgstr ", l'ultimo giorno del mese"
 
 #: ExpressionDescriptor.py:290
 msgid ", on the last weekday of the month"
-msgstr ", nell'ultima settimana del mese"
+msgstr ", l'ultimo giorno lavorativo del mese"
 
 #: ExpressionDescriptor.py:297
 msgid "first weekday"
-msgstr "primo giorno della settimana"
+msgstr "primo giorno lavorativo"
 
 #: ExpressionDescriptor.py:297
 #, python-brace-format
 msgid "weekday nearest day {0}"
-msgstr "giorno della settimana più vicino al {0}"
+msgstr "giorno lavorativo più vicino al {0}"
 
 #: ExpressionDescriptor.py:299
 #, python-brace-format
