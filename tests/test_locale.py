@@ -308,3 +308,24 @@ def test_w_is_a_working_day(locale_code: str, expression: str, expected: str) ->
     # W is the nearest Monday to Friday, not a day of the week in general.
     descriptor = ExpressionDescriptor(expression, locale_code=locale_code, use_24hour_time_format=True)
     assert expected in descriptor.get_description()
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("locale_code", "expression", "expected"),
+    [
+        ("zh_CN", "5/10 * * * *", "每 10 分钟, 在每小时的 5 分 开始"),
+        ("zh_CN", "0 5/3 * * *", "每 3 小时, 在 05:00 开始"),
+        ("zh_CN", "0 0 5/7 * *", "每 7 天, 每月的 5 号 开始"),
+        ("zh_CN", "0 0 * * 5#2", "在 00:00, 每月的第二个星期五"),
+        ("zh_CN", "0 0 * */4 *", "在 00:00, 每 4 个月"),
+        ("zh_TW", "5/10 * * * *", "每 10 分鐘, 在每小時的 5 分 開始"),
+        ("zh_TW", "0 5/3 * * *", "每 3 小時, 在 05:00 開始"),
+        ("zh_TW", "0 0 5/7 * *", "每 7 天, 每月的 5 號 開始"),
+        ("zh_TW", "0 0 * * 5#2", "在 00:00, 每月的第二個星期五"),
+        ("zh_TW", "0 0 * */4 *", "在 00:00, 每 4 個月"),
+    ],
+)
+def test_chinese_word_order(locale_code: str, expression: str, expected: str) -> None:
+    # "starting" and "of the month" come before what they modify in Chinese, and months take a measure word.
+    descriptor = ExpressionDescriptor(expression, locale_code=locale_code, use_24hour_time_format=True)
+    assert expected in descriptor.get_description()

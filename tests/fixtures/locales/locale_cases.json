@@ -16418,7 +16418,7 @@
     "id": "zh_CN/TestDayOfWeekOnceInMonth/1",
     "locale": "zh_CN",
     "expression": "* * * * MON#3",
-    "expected": "每分钟, 在 第三个星期一 每月",
+    "expected": "每分钟, 每月的第三个星期一",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16682,7 +16682,7 @@
     "id": "zh_CN/TestDayOfWeekModifier/1",
     "locale": "zh_CN",
     "expression": "23 12 * * SUN#2",
-    "expected": "在 12:23, 在 第二个星期日 每月",
+    "expected": "在 12:23, 每月的第二个星期日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16693,7 +16693,7 @@
     "id": "zh_CN/TestDayOfWeekModifierWithSundayStartOne/1",
     "locale": "zh_CN",
     "expression": "23 12 * * 1#2",
-    "expected": "在 12:23, 在 第二个星期日 每月",
+    "expected": "在 12:23, 每月的第二个星期日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16727,7 +16727,7 @@
     "id": "zh_CN/TestSecondsInternalWithStepValue/1",
     "locale": "zh_CN",
     "expression": "5/30 * * * * ?",
-    "expected": "每 30 秒, 开始 在每分钟的 5 秒",
+    "expected": "每 30 秒, 在每分钟的 5 秒 开始",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16738,7 +16738,7 @@
     "id": "zh_CN/TestMinutesInternalWithStepValue/1",
     "locale": "zh_CN",
     "expression": "0 5/30 * * * ?",
-    "expected": "每 30 分钟, 开始 在每小时的 5 分",
+    "expected": "每 30 分钟, 在每小时的 5 分 开始",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16749,7 +16749,7 @@
     "id": "zh_CN/TestHoursInternalWithStepValue/1",
     "locale": "zh_CN",
     "expression": " * * 5/8 * * ?",
-    "expected": "每秒, 每 8 小时, 开始 在 05:00",
+    "expected": "每秒, 每 8 小时, 在 05:00 开始",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16760,7 +16760,7 @@
     "id": "zh_CN/TestDayOfMonthInternalWithStepValue/1",
     "locale": "zh_CN",
     "expression": "0 5 7 2/3 * ? *",
-    "expected": "在 07:05, 每 3 天, 开始 每月的 2 号",
+    "expected": "在 07:05, 每 3 天, 每月的 2 号 开始",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -16771,7 +16771,7 @@
     "id": "zh_CN/TestMonthInternalWithStepValue/1",
     "locale": "zh_CN",
     "expression": "0 5 7 ? 3/2 ? *",
-    "expected": "在 07:05, 每 2 月, 三月 到 十二月",
+    "expected": "在 07:05, 每 2 个月, 三月 到 十二月",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17090,7 +17090,7 @@
     "id": "zh_TW/TestDayOfWeekOnceInMonth/1",
     "locale": "zh_TW",
     "expression": "* * * * MON#3",
-    "expected": "每分鐘, 在 第三個星期一 每月",
+    "expected": "每分鐘, 每月的第三個星期一",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17354,7 +17354,7 @@
     "id": "zh_TW/TestDayOfWeekModifier/1",
     "locale": "zh_TW",
     "expression": "23 12 * * SUN#2",
-    "expected": "在 12:23, 在 第二個星期日 每月",
+    "expected": "在 12:23, 每月的第二個星期日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17365,7 +17365,7 @@
     "id": "zh_TW/TestDayOfWeekModifierWithSundayStartOne/1",
     "locale": "zh_TW",
     "expression": "23 12 * * 1#2",
-    "expected": "在 12:23, 在 第二個星期日 每月",
+    "expected": "在 12:23, 每月的第二個星期日",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17399,7 +17399,7 @@
     "id": "zh_TW/TestSecondsInternalWithStepValue/1",
     "locale": "zh_TW",
     "expression": "5/30 * * * * ?",
-    "expected": "每 30 秒, 開始 在每分鐘的 5 秒",
+    "expected": "每 30 秒, 在每分鐘的 5 秒 開始",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17410,7 +17410,7 @@
     "id": "zh_TW/TestMinutesInternalWithStepValue/1",
     "locale": "zh_TW",
     "expression": "0 5/30 * * * ?",
-    "expected": "每 30 分鐘, 開始 在每小時的 5 分",
+    "expected": "每 30 分鐘, 在每小時的 5 分 開始",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17421,7 +17421,7 @@
     "id": "zh_TW/TestHoursInternalWithStepValue/1",
     "locale": "zh_TW",
     "expression": " * * 5/8 * * ?",
-    "expected": "每秒, 每 8 小時, 開始 在 05:00",
+    "expected": "每秒, 每 8 小時, 在 05:00 開始",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17432,7 +17432,7 @@
     "id": "zh_TW/TestDayOfMonthInternalWithStepValue/1",
     "locale": "zh_TW",
     "expression": "0 5 7 2/3 * ? *",
-    "expected": "在 07:05, 每 3 天, 開始 每月的 2 號",
+    "expected": "在 07:05, 每 3 天, 每月的 2 號 開始",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -17443,7 +17443,7 @@
     "id": "zh_TW/TestMonthInternalWithStepValue/1",
     "locale": "zh_TW",
     "expression": "0 5 7 ? 3/2 ? *",
-    "expected": "在 07:05, 每 2 月, 3月 到 12月",
+    "expected": "在 07:05, 每 2 個月, 3月 到 12月",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
