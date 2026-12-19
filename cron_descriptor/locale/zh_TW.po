@@ -116,11 +116,11 @@ msgstr "第五個"
 
 #. ComaOnThe
 msgid ", on the "
-msgstr ", 在 "
+msgstr ", 每月的"
 
 #. SpaceX0OfTheMonth
 msgid " {0} of the month"
-msgstr "{0} 每月"
+msgstr "{0}"
 
 #. ComaOnTheLastX0OfTheMonth
 msgid ", on the last {0} of the month"
@@ -136,7 +136,7 @@ msgstr ", 或{0}"
 
 #. ComaEveryX0Months
 msgid ", every {0} months"
-msgstr ", 每 {0} 月"
+msgstr ", 每 {0} 個月"
 
 #. ComaOnlyInX0
 msgid ", only in {0}"
@@ -192,7 +192,7 @@ msgstr ", 每 {0} 年"
 
 #. CommaStartingX0
 msgid ", starting {0}"
-msgstr ", 開始 {0}"
+msgstr ", {0} 開始"
 
 #. CommaDaysBeforeTheLastDayOfTheMonth
 msgid ", {0} days before the last day of the month"
