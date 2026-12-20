@@ -568,3 +568,42 @@ def test_invalid_ranges_mixing_a_name_and_a_number_are_invalid(expression: str, 
 def test_malformed_ranges_mixing_a_name_and_a_number_are_invalid(expression: str) -> None:
     with pytest.raises(FormatError, match="Illegal Expression Format"):
         ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    [
+        "0 0 * * MONL",
+        "0 0 * * monl",
+        "0 0 * * SATL",
+        "0 0 * * 5L,6L",
+        "0 0 * * MONL,FRIL",
+        "0 0 * * 5#3,6#2",
+        "0 0 * * MON#3,FRI#2",
+        "0 0 * * 5L,MON",
+        "0 0 * * 5#3,MON",
+        "0 0 * * L,5L",
+        "0 0 * * 1,5L,6#2",
+    ],
+)
+def test_last_and_nth_weekdays_are_valid(expression: str) -> None:
+    # The descriptor describes these, so the validator accepts a name with L
+    # like its number and L/# items inside a list, each checked on its own
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "message"),
+    [
+        ("0 0 * * FOOL", "Invalid value"),
+        ("0 0 * * 5L,8L", "values must be between 0 and 7"),
+        ("0 0 * * 5L,FOOL", "Invalid value"),
+        ("0 0 * * 5#6,6#2", "Accepted week value"),
+        ("0 0 * * 5#0,6#2", "Accepted week value"),
+        ("0 0 * * MON#6,FRI#2", "Accepted week value"),
+        ("0 0 * * 1,2,3,4,5,6,7,5L", "Exceeded maximum number"),
+    ],
+)
+def test_invalid_last_and_nth_weekdays_are_invalid(expression: str, message: str) -> None:
+    with pytest.raises(FormatError, match=message):
+        ExpressionValidator().validate(expression)
