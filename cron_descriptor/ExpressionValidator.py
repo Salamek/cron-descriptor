@@ -473,23 +473,13 @@ class ExpressionValidator:
                 r"(?:,(?:(?:\d|[A-Za-z]{3})(?:-(?:\d|[A-Za-z]{3}))?(?:/\d)?|\*/\d|[lL]|\d[lL]|[A-Za-z]{3}[lL]|\d#\d|[A-Za-z]{3}#\d))*",
                 expr,
         ):
-            limit = 7
-            expr_ls = expr.split(",")
-            if len(expr_ls) > limit:
-                msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
-                raise FormatError(msg)
-            cron_days = {v: k for (k, v) in self._cron_days.items()}
-            self._check_names(expr, cron_days, prefix)
-            # Each item gets the same checks as on its own, like SAT-MON in 1,SAT-MON,
-            # 1-5/2 in 1-5/2,0 or 5L in 5L,6L
-            for day in expr_ls:
-                self.dayofweek(day, prefix)
+            self._dayofweek_list(expr, prefix)
 
         elif re.match(r"\d{1}([lL])$", expr):
             parts = expr.upper().split("L")
             self.check_range(expr=parts[0], mi=mi, mx=mx, prefix=prefix)
 
-elif re.match(r"[A-Za-z]{3}([lL])$", expr):
+        elif re.match(r"[A-Za-z]{3}([lL])$", expr):
             # A name takes L like its number, so MONL is checked like 1L
             cron_days = {v: k for (k, v) in self._cron_days.items()}
             if expr[:3].upper() not in cron_days:
@@ -511,6 +501,19 @@ elif re.match(r"[A-Za-z]{3}([lL])$", expr):
         else:
             msg = f"({prefix}) Illegal Expression Format '{expr}'"
             raise FormatError(msg)
+
+    def _dayofweek_list(self, expr: str, prefix: str) -> None:
+        limit = 7
+        expr_ls = expr.split(",")
+        if len(expr_ls) > limit:
+            msg = f"({prefix}) Exceeded maximum number({limit}) of specified value. '{len(expr_ls)}' is provided"
+            raise FormatError(msg)
+        cron_days = {v: k for (k, v) in self._cron_days.items()}
+        self._check_names(expr, cron_days, prefix)
+        # Each item gets the same checks as on its own, like SAT-MON in 1,SAT-MON,
+        # 1-5/2 in 1-5/2,0 or 5L in 5L,6L
+        for day in expr_ls:
+            self.dayofweek(day, prefix)
 
     @staticmethod
     def _day_of_week_range_end(st: str | int, ed: str | int) -> int:
