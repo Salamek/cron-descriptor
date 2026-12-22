@@ -990,8 +990,9 @@ class ExpressionDescriptor:
             between_desc = self.generate_between_segment_description(
                 sub_segments[0], get_range_format, get_single_item_description,
             )
-            between_desc = between_desc.removeprefix(self._leading_separator(between_desc))
-            step_description += ", " + between_desc
+            # Keep the range format's own separator ("、" in ja_JP, "، " in fa_IR), as outside a list
+            separator = self._leading_separator(between_desc)
+            step_description += (separator or ", ") + between_desc.removeprefix(separator)
         elif sub_segments[0] != "*":
             range_item = get_single_item_description(sub_segments[0])
             step_description += self.translate(", starting {0}").format(range_item)
