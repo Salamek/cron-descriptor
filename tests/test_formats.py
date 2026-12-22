@@ -825,12 +825,30 @@ def test_ranges_in_a_list_drop_the_locale_separator() -> None:
     # Range formats start with "、" in ja_JP and "، " in fa_IR; inside a list it was left in
     # after the step or the "and" ("2 日ごと, 、1 から 5 まで")
     ja = Options(locale_code="ja_JP")
-    assert get_description("0 0 1-5/2,20 * *", ja) == "次において実施 00:00、2 日ごと, 1 から 5 まで と 月の 20 日目"
-    assert get_description("0 0,6-23/2 * * *", ja) == "次において実施 00:00 と 2 時間ごと, 06:00 から 23:59 まで"
+    assert get_description("0 0 1-5/2,20 * *", ja) == "次において実施 00:00、2 日ごと、1 から 5 まで と 月の 20 日目"
+    assert get_description("0 0,6-23/2 * * *", ja) == "次において実施 00:00 と 2 時間ごと、06:00 から 23:59 まで"
     assert get_description("0 0 * * 0,1-3", ja) == "次において実施 00:00、日曜日 と 月曜日 から 水曜日 まで にのみ"
     fa = Options(locale_code="fa_IR")
-    assert get_description("0 0 1-5/2,20 * *", fa) == "در 00:00، هر 2 روز, از 1 تا 5 و در روز 20 ماه"
+    assert get_description("0 0 1-5/2,20 * *", fa) == "در 00:00، هر 2 روز، از 1 تا 5 و در روز 20 ماه"
     assert get_description("0 0 1,12-14 * *", fa) == "در 00:00، در روز 1 و از 12 تا 14 ماه"
+
+
+def test_stepped_range_in_a_list_keeps_the_locale_separator() -> None:
+    # A stepped range in a list put ", " before its range ("2 日ごと, 1 から 5 まで") instead of the
+    # range format's own separator, which the same step outside a list keeps ("2 日ごと、...")
+    ja = Options(locale_code="ja_JP")
+    assert get_description("0 0 * * 1-5/2,3", ja) == "次において実施 00:00、週のうち 2 日ごと、月曜日 から 金曜日 まで と 水曜日 にのみ"
+    assert get_description("0 0 * 3,1-5/2 *", ja) == "次において実施 00:00、3月 と 2 か月ごと、1月 から 5月 まで でのみ"
+    assert get_description("0 0 * * 2/3,4-5", ja) == (
+        "次において実施 00:00、週のうち 3 日ごと、火曜日 から 日曜日 まで と 木曜日 から 金曜日 まで にのみ"
+    )
+    fa = Options(locale_code="fa_IR")
+    assert get_description("0 0 * * 1-5/2,3", fa) == "در 00:00، هر 2 روز هفته، از دوشنبه تا جمعه و فقط در چهارشنبه"
+    assert get_description("0 0 * 3,1-5/2 *", fa) == "در 00:00، فقط در مارس و هر 2 ماه، از ژانویه تا مه"
+    en = Options(locale_code="en_US")
+    assert get_description("0 0 * * 1-5/2,3", en) == (
+        "At 12:00 AM, every 2 days of the week, Monday through Friday and on Wednesday"
+    )
 
 
 def test_stepped_range_and_step_start_keep_one_locale_separator() -> None:
