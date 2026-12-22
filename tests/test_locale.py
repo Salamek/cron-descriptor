@@ -329,3 +329,19 @@ def test_chinese_word_order(locale_code: str, expression: str, expected: str) ->
     # "starting" and "of the month" come before what they modify in Chinese, and months take a measure word.
     descriptor = ExpressionDescriptor(expression, locale_code=locale_code, use_24hour_time_format=True)
     assert expected in descriptor.get_description()
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
+        ("0 0 L * *", "次において実施 00:00、月の最終日に"),
+        ("0 0 L 2 *", "次において実施 00:00、月の最終日に、2月 でのみ"),
+        ("0 0 * * 5#2", "次において実施 00:00、月の第 2 金曜日"),
+        ("0 0 * * 1#1,5#3", "次において実施 00:00、月の第 1 月曜日 と 第 3 金曜日"),
+        ("0 0 * * 1#1,5L", "次において実施 00:00、月の第 1 月曜日 と 月の最後の 金曜日 に"),
+    ],
+)
+def test_japanese_day_of_month_wording(expression: str, expected: str) -> None:
+    # "on the" is not "next" (次), and the nth weekday reads as 月の第 N 曜日.
+    descriptor = ExpressionDescriptor(expression, locale_code="ja_JP", use_24hour_time_format=True)
+    assert descriptor.get_description() == expected
