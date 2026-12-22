@@ -211,3 +211,11 @@ msgstr ", {0} días antes del último día del mes"
 #. ComaOnlyInYearX0
 msgid ", only in year {0}"
 msgstr ", solo en {0}"
+
+#, python-brace-format
+msgid "at {0} seconds past the minute [singular]"
+msgstr "a {0} segundo después del minuto"
+
+#, python-brace-format
+msgid "at {0} minutes past the hour [singular]"
+msgstr "a {0} minuto después de la hora"

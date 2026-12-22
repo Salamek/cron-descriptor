@@ -479,7 +479,21 @@ def test_year_interval_with_step_value(options: Options) -> None:
     assert get_description("0 5 7 ? * ? 2016/4", options) == "At 07:05 AM, every 4 years, 2016 through 9999"
 
 def test_minutes_combined_with_multiple_hour_ranges(options: Options) -> None:
-    assert get_description("1 1,3-4 * * *", options) == "At 1 minutes past the hour, at 01:00 AM and 03:00 AM through 04:59 AM"
+    assert get_description("1 1,3-4 * * *", options) == "At 1 minute past the hour, at 01:00 AM and 03:00 AM through 04:59 AM"
+
+
+def test_minute_one_and_second_one_are_singular(options: Options) -> None:
+    assert get_description("1 * * * *", options) == "At 1 minute past the hour"
+    assert get_description("1 * * * * *", options) == "At 1 second past the minute"
+    assert get_description("1 1 * * * *", options) == "At 1 second past the minute, at 1 minute past the hour"
+    assert get_description("1/5 * * * *", options) == "Every 5 minutes, starting at 1 minute past the hour"
+    assert get_description("1/5 * * * * *", options) == "Every 5 seconds, starting at 1 second past the minute"
+
+
+def test_other_minutes_and_a_list_starting_with_one_stay_plural(options: Options) -> None:
+    assert get_description("2 * * * *", options) == "At 2 minutes past the hour"
+    assert get_description("21 * * * *", options) == "At 21 minutes past the hour"
+    assert get_description("1,5 * * * *", options) == "At 1 and 5 minutes past the hour"
 
 
 def test_minute_range_conbined_with_second_range(options: Options) -> None:

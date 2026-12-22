@@ -974,7 +974,7 @@
     "id": "en_US/TestMinutesCombinedWithMultipleHourRanges/1",
     "locale": "en_US",
     "expression": "1 1,3-4 * * *",
-    "expected": "At 1 minutes past the hour, at 01:00 AM and 03:00 AM through 04:59 AM",
+    "expected": "At 1 minute past the hour, at 01:00 AM and 03:00 AM through 04:59 AM",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {

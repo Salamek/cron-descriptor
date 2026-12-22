@@ -299,6 +299,10 @@ class ExpressionDescriptor:
                 return ""
 
             try:
+                if int(s) == 1:
+                    # a catalog without the singular keeps the plural message
+                    return self.translate("at {0} seconds past the minute [singular]") or self.translate("at {0} seconds past the minute")
+
                 if int(s) < 20:
                     return self.translate("at {0} seconds past the minute")
 
@@ -334,6 +338,10 @@ class ExpressionDescriptor:
                 return ""
 
             try:
+                if int(s) == 1:
+                    # a catalog without the singular keeps the plural message
+                    return self.translate("at {0} minutes past the hour [singular]") or self.translate("at {0} minutes past the hour")
+
                 if int(s) < 20:
                     return self.translate("at {0} minutes past the hour")
 
