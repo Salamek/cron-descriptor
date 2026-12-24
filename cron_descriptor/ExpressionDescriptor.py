@@ -295,9 +295,6 @@ class ExpressionDescriptor:
         """
 
         def get_description_format(s: str) -> str:
-            if s == "0":
-                return ""
-
             try:
                 if int(self._items_in_field_format(s)) == 1:
                     # a catalog without the singular keeps the plural message
@@ -328,13 +325,15 @@ class ExpressionDescriptor:
 
         """
         seconds_expression = self._expression_parts[0]
+        minute_expression = self._expression_parts[1]
         hour_expression = self._expression_parts[2]
         # A range of hours (9-17), also as a list item (9-11,13-17), reads as a whole time window,
         # so minute 0 is kept. A stepped range (9-17/2) already reads "every 2 hours".
         is_hour_range = any("-" in item and "/" not in item for item in hour_expression.split(","))
 
         def get_description_format(s: str) -> str:
-            if s == "0" and seconds_expression == "" and not is_hour_range:
+            # Only a lone minute 0 is left out: a list item such as 0/15 needs the 0 after "starting"
+            if minute_expression == "0" and seconds_expression == "" and not is_hour_range:
                 return ""
 
             try:
@@ -350,7 +349,7 @@ class ExpressionDescriptor:
                 return self.translate("at {0} minutes past the hour")
 
         return self.get_segment_description(
-            self._expression_parts[1],
+            minute_expression,
             self.translate("every minute"),
             lambda s: s,
             lambda s: self.translate("every {0} minutes").format(s),

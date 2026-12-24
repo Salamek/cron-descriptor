@@ -706,6 +706,23 @@ def test_comma_with_only_steps(options: Options) -> None:
     )
 
 
+def test_list_of_only_steps_keeps_a_start_of_zero(options: Options) -> None:
+    # A lone minute 0 is left out ("every hour"), but a step in a list needs it after "starting"
+    assert get_description("5/10,0/15 * * * *", options) == (
+        "Every 10 minutes, starting at 5 minutes past the hour and every 15 minutes, starting at 0 minutes past the hour"
+    )
+    assert get_description("*/10,0/15 * * * *", options) == (
+        "Every 10 minutes and every 15 minutes, starting at 0 minutes past the hour"
+    )
+    assert get_description("0-30/10,0/20,5/15 * * * *", options) == (
+        "Every 10 minutes, minutes 0 through 30 past the hour, every 20 minutes, starting at 0 minutes past the hour, "
+        "and every 15 minutes, starting at 5 minutes past the hour"
+    )
+    assert get_description("5/10,0/15 * * * * *", options) == (
+        "Every 10 seconds, starting at 5 seconds past the minute and every 15 seconds, starting at 0 seconds past the minute"
+    )
+
+
 def test_day_of_week_list_of_only_steps_keeps_and_or(options: Options) -> None:
     # The whole day-of-week field decides between AND and OR, as for other lists
     assert get_description("0 0 1 * 1-5/2,*/3", options) == (
