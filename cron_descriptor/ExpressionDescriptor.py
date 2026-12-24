@@ -299,6 +299,10 @@ class ExpressionDescriptor:
                 return ""
 
             try:
+                if int(self._items_in_field_format(s)) == 1:
+                    # a catalog without the singular keeps the plural message
+                    return self.translate("at {0} seconds past the minute [singular]") or self.translate("at {0} seconds past the minute")
+
                 if int(s) < 20:
                     return self.translate("at {0} seconds past the minute")
 
@@ -334,6 +338,10 @@ class ExpressionDescriptor:
                 return ""
 
             try:
+                if int(self._items_in_field_format(s)) == 1:
+                    # a catalog without the singular keeps the plural message
+                    return self.translate("at {0} minutes past the hour [singular]") or self.translate("at {0} minutes past the hour")
+
                 if int(s) < 20:
                     return self.translate("at {0} minutes past the hour")
 
@@ -918,8 +926,7 @@ class ExpressionDescriptor:
             ) + description_content
 
         description_format = get_description_format(expression)
-        first_other = ExpressionDescriptor._leading_steps_end(segments)
-        last_other = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
+        first_other, last_other = ExpressionDescriptor._field_format_bounds(segments)
         wrapped_length = item_starts[last_other + 1]
         if first_other == 0:
             return description_format.format(
@@ -941,6 +948,20 @@ class ExpressionDescriptor:
         are wrapped in the field format with it, as in lists that start with a value.
         """
         return next((i for i, segment in enumerate(segments) if "/" not in segment), 0)
+
+    @staticmethod
+    def _field_format_bounds(segments: list[str]) -> tuple[int, int]:
+        """Returns the first and last list items that the field format is applied to, see _wrap_list_description"""
+        first = ExpressionDescriptor._leading_steps_end(segments)
+        last = next((i for i in range(len(segments) - 1, 0, -1) if not segments[i].startswith("*/")), 0)
+        return first, last
+
+    @staticmethod
+    def _items_in_field_format(expression: str) -> str:
+        """Returns the part of an expression that the field format is applied to: "1" for "1", "1,*/5" and "*/5,1"."""
+        segments = expression.split(",")
+        first, last = ExpressionDescriptor._field_format_bounds(segments)
+        return ",".join(segments[first:last + 1])
 
     def _after_step_format(self, expression: str, message: str, default: str) -> str:
         """Returns the translated message for the items after a leading 1-5/2 or 2/3 step, else default.
