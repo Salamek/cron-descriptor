@@ -494,6 +494,38 @@ def test_other_minutes_and_a_list_starting_with_one_stay_plural(options: Options
     assert get_description("2 * * * *", options) == "At 2 minutes past the hour"
     assert get_description("21 * * * *", options) == "At 21 minutes past the hour"
     assert get_description("1,5 * * * *", options) == "At 1 and 5 minutes past the hour"
+    assert get_description("1,5 * * * * *", options) == "At 1 and 5 seconds past the minute"
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("field", "minutes", "seconds"),
+    [
+        ("1,*/5", "At 1 minute past the hour and every 5 minutes", "At 1 second past the minute and every 5 seconds"),
+        ("*/5,1", "Every 5 minutes and at 1 minute past the hour", "Every 5 seconds and at 1 second past the minute"),
+        (
+            "*/5,1,*/7",
+            "Every 5 minutes, at 1 minute past the hour, and every 7 minutes",
+            "Every 5 seconds, at 1 second past the minute, and every 7 seconds",
+        ),
+    ],
+)
+def test_one_as_the_only_value_next_to_steps_is_singular(options: Options, field: str, minutes: str, seconds: str) -> None:
+    assert get_description(f"{field} * * * *", options) == minutes
+    assert get_description(f"{field} * * * * *", options) == seconds
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
+        ("2,*/5 * * * *", "At 2 minutes past the hour and every 5 minutes"),
+        ("1,3,*/5 * * * *", "At 1, 3 minutes past the hour, and every 5 minutes"),
+        ("*/5,1,3 * * * *", "Every 5 minutes, at 1, and 3 minutes past the hour"),
+        ("1,*/5,3 * * * *", "At 1, every 5 minutes, and 3 minutes past the hour"),
+        ("1,10-20 * * * *", "At 1 and 10 through 20 minutes past the hour"),
+    ],
+)
+def test_other_mixed_lists_stay_plural(options: Options, expression: str, expected: str) -> None:
+    assert get_description(expression, options) == expected
 
 
 def test_minute_range_conbined_with_second_range(options: Options) -> None:
