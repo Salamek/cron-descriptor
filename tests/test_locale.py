@@ -345,3 +345,8 @@ def test_japanese_day_of_month_wording(expression: str, expected: str) -> None:
     # "on the" is not "next" (次), and the nth weekday reads as 月の第 N 曜日.
     descriptor = ExpressionDescriptor(expression, locale_code="ja_JP", use_24hour_time_format=True)
     assert descriptor.get_description() == expected
+
+
+def test_pt_br_uses_the_portuguese_catalog() -> None:
+    descriptor = ExpressionDescriptor("0 9 * * 1-5", locale_code="pt_BR", use_24hour_time_format=True)
+    assert descriptor.get_description() == "Às 09:00, de segunda-feira a sexta-feira"
