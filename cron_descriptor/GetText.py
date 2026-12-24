@@ -24,6 +24,7 @@ from __future__ import annotations
 import locale
 import logging
 from pathlib import Path
+from typing import ClassVar
 
 from babel import Locale, UnknownLocaleError
 from babel.support import NullTranslations, Translations
@@ -40,6 +41,8 @@ class FallBackNull(NullTranslations):
 class GetText:
     """Handles language translations
     """
+
+    _locale_fallbacks: ClassVar[dict[str, str]] = {"pt_BR": "pt_PT"}
 
     def __init__(self, locale_code: str, locale_location: str | None = None) -> None:
         """Initialize GetText
@@ -62,9 +65,9 @@ class GetText:
     def load_locale(self, locale_code: str, locale_location: str | None=None) -> Translations:
         dir_path = Path(locale_location) if locale_location else Path(__file__).resolve().parent.joinpath("locale")
         filename = dir_path.joinpath(f"{locale_code}.mo")
-        if locale_code == "pt_BR" and not filename.exists():
-            # Brazilian Portuguese has no catalog of its own
-            filename = dir_path.joinpath("pt_PT.mo")
+        fallback = self._locale_fallbacks.get(locale_code)
+        if fallback and not filename.exists():
+            filename = dir_path.joinpath(f"{fallback}.mo")
         with filename.open("rb") as f:
             trans = Translations(f)
         logger.debug("%s Loaded", filename)

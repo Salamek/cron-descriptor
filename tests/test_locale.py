@@ -386,3 +386,13 @@ def test_japanese_day_of_month_wording(expression: str, expected: str) -> None:
 def test_pt_br_uses_the_portuguese_catalog() -> None:
     descriptor = ExpressionDescriptor("0 9 * * 1-5", locale_code="pt_BR", use_24hour_time_format=True)
     assert descriptor.get_description() == "Às 09:00, de segunda-feira a sexta-feira"
+    assert str(descriptor.get_text.locale) == "pt_BR"
+
+
+def test_custom_pt_br_catalog_takes_priority_over_pt_pt(tmp_path: Path) -> None:
+    catalogs = Path(__file__).resolve().parents[1] / "cron_descriptor" / "locale"
+    shutil.copyfile(catalogs / "pt_PT.mo", tmp_path / "pt_PT.mo")
+    # Use a distinct translation to tell which catalog was loaded.
+    shutil.copyfile(catalogs / "de_DE.mo", tmp_path / "pt_BR.mo")
+    descriptor = ExpressionDescriptor("* * * * *", locale_code="pt_BR", locale_location=str(tmp_path))
+    assert descriptor.get_description() == "Jede Minute"
