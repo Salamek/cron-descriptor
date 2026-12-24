@@ -62,6 +62,9 @@ class GetText:
     def load_locale(self, locale_code: str, locale_location: str | None=None) -> Translations:
         dir_path = Path(locale_location) if locale_location else Path(__file__).resolve().parent.joinpath("locale")
         filename = dir_path.joinpath(f"{locale_code}.mo")
+        if locale_code == "pt_BR" and not filename.exists():
+            # Brazilian Portuguese has no catalog of its own
+            filename = dir_path.joinpath("pt_PT.mo")
         with filename.open("rb") as f:
             trans = Translations(f)
         logger.debug("%s Loaded", filename)
