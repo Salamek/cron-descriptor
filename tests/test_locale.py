@@ -58,7 +58,7 @@ def test_locale_keyword_respects_explicit_time_format() -> None:
 def test_locale_keyword_keeps_provided_options_time_format() -> None:
     options = Options(locale_code="en_US", use_24hour_time_format=False)
     descriptor = ExpressionDescriptor("0 18 * * *", options, locale_code="de_DE")
-    assert descriptor.get_description() == "Um 06:00"
+    assert descriptor.get_description() == "Um 06:00 PM"
 
 
 def describe_in_c_locale(expression: str, locale_code: str) -> str:
@@ -217,6 +217,30 @@ def test_days_before_the_last_day_of_the_month_in_every_locale(catalog: Path) ->
 def test_the_start_of_a_step_in_every_locale(catalog: Path, expression: str) -> None:
     descriptor = ExpressionDescriptor(expression, locale_code=catalog.stem, use_24hour_time_format=True)
     assert "7" in descriptor.get_description()
+
+
+@pytest.mark.parametrize("catalog", _catalogs(), ids=lambda path: path.stem)  # type: ignore[untyped-decorator]
+def test_12_hour_times_tell_morning_from_evening_in_every_locale(catalog: Path) -> None:
+    morning, evening = (
+        ExpressionDescriptor(expression, locale_code=catalog.stem, use_24hour_time_format=False).get_description()
+        for expression in ("30 9 * * *", "30 21 * * *")
+    )
+    assert "09:30 " in morning
+    assert "09:30 " in evening
+    assert morning != evening
+
+
+@pytest.mark.parametrize(("locale_code", "expected"), [  # type: ignore[untyped-decorator]
+    # The marker comes from Babel when the catalog does not translate it
+    ("fr_FR", "À 12:30 AM et 12:30 PM"),
+    ("sv_SE", "Vid 12:30 fm och 12:30 em"),
+    ("ro_RO", "La 12:30 a.m. și 12:30 după amiază"),
+    # and from the catalog when it does
+    ("ko_KR", "시간 12:30 오전 및 12:30 오후"),
+])
+def test_12_hour_marker_of_midnight_and_noon(locale_code: str, expected: str) -> None:
+    descriptor = ExpressionDescriptor("30 0,12 * * *", locale_code=locale_code, use_24hour_time_format=False)
+    assert descriptor.get_description() == expected
 
 
 def test_thai_every_minute_is_described_instead_of_raising() -> None:

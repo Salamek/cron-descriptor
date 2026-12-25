@@ -1041,10 +1041,8 @@ class ExpressionDescriptor:
 
         period = ""
         if self._use_24hour_time_format is False:
-            period = self.translate("PM") if (hour >= 12) else self.translate("AM")
-            if period:
-                # add preceding space
-                period = " " + period
+            # Most catalogs do not translate AM and PM; without a marker 09:00 could be morning or evening
+            period = " " + (self.translate("PM" if hour >= 12 else "AM") or self.get_text.day_period(hour))
 
             if hour > 12:
                 hour -= 12

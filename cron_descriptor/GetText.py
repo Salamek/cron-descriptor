@@ -98,3 +98,7 @@ class GetText:
 
     def month_name(self, month: int) -> str:
         return str(self.locale.months["stand-alone"]["wide"][month])
+
+    def day_period(self, hour: int) -> str:
+        """Return the AM or PM marker for an hour from 0 to 23."""
+        return str(self.locale.day_periods["format"]["abbreviated"]["pm" if hour >= 12 else "am"])
