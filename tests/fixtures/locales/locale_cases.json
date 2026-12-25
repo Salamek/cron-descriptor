@@ -7827,7 +7827,7 @@
     "id": "kk_KZ/TestTimeOfDayCertainDaysOfWeek/1",
     "locale": "kk_KZ",
     "expression": "0 23 ? * MON-FRI",
-    "expected": "Сағат 11:00, дүйсенбі-жұма",
+    "expected": "Сағат 11:00 PM, дүйсенбі-жұма",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7893,7 +7893,7 @@
     "id": "kk_KZ/TestWeekdaysAtTime/1",
     "locale": "kk_KZ",
     "expression": "30 11 * * 1-5",
-    "expected": "Сағат 11:30, дүйсенбі-жұма",
+    "expected": "Сағат 11:30 AM, дүйсенбі-жұма",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7915,7 +7915,7 @@
     "id": "kk_KZ/TestMinuteSpan/1",
     "locale": "kk_KZ",
     "expression": "0-10 11 * * *",
-    "expected": "Әрбір минут арасында 11:00 және 11:10",
+    "expected": "Әрбір минут арасында 11:00 AM және 11:10 AM",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7948,7 +7948,7 @@
     "id": "kk_KZ/TestTwoTimesEachAfternoon/1",
     "locale": "kk_KZ",
     "expression": "30 14,16 * * *",
-    "expected": "Сағат 02:30 және 04:30",
+    "expected": "Сағат 02:30 PM және 04:30 PM",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7959,7 +7959,7 @@
     "id": "kk_KZ/TestThreeTimesDaily/1",
     "locale": "kk_KZ",
     "expression": "30 6,14,16 * * *",
-    "expected": "Сағат 06:30, 02:30 және 04:30",
+    "expected": "Сағат 06:30 AM, 02:30 PM және 04:30 PM",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7970,7 +7970,7 @@
     "id": "kk_KZ/TestOnceAWeek/1",
     "locale": "kk_KZ",
     "expression": "46 9 * * 1",
-    "expected": "Сағат 09:46, тек дүйсенбі",
+    "expected": "Сағат 09:46 AM, тек дүйсенбі",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7981,7 +7981,7 @@
     "id": "kk_KZ/TestDayOfMonth/1",
     "locale": "kk_KZ",
     "expression": "23 12 15 * *",
-    "expected": "Сағат 12:23, 15-ші күні ай",
+    "expected": "Сағат 12:23 PM, 15-ші күні ай",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -7992,7 +7992,7 @@
     "id": "kk_KZ/TestMonthName/1",
     "locale": "kk_KZ",
     "expression": "23 12 * JAN *",
-    "expected": "Сағат 12:23, тек Қаңтар",
+    "expected": "Сағат 12:23 PM, тек Қаңтар",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8003,7 +8003,7 @@
     "id": "kk_KZ/TestDayOfMonthWithQuestionMark/1",
     "locale": "kk_KZ",
     "expression": "23 12 ? JAN *",
-    "expected": "Сағат 12:23, тек Қаңтар",
+    "expected": "Сағат 12:23 PM, тек Қаңтар",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8014,7 +8014,7 @@
     "id": "kk_KZ/TestMonthNameRange2/1",
     "locale": "kk_KZ",
     "expression": "23 12 * JAN-FEB *",
-    "expected": "Сағат 12:23, Қаңтар-Ақпан",
+    "expected": "Сағат 12:23 PM, Қаңтар-Ақпан",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8025,7 +8025,7 @@
     "id": "kk_KZ/TestMonthNameRange3/1",
     "locale": "kk_KZ",
     "expression": "23 12 * JAN-MAR *",
-    "expected": "Сағат 12:23, Қаңтар-Наурыз",
+    "expected": "Сағат 12:23 PM, Қаңтар-Наурыз",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8036,7 +8036,7 @@
     "id": "kk_KZ/TestDayOfWeekName/1",
     "locale": "kk_KZ",
     "expression": "23 12 * * SUN",
-    "expected": "Сағат 12:23, тек жексенбі",
+    "expected": "Сағат 12:23 PM, тек жексенбі",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8047,7 +8047,7 @@
     "id": "kk_KZ/TestDayOfWeekRange/1",
     "locale": "kk_KZ",
     "expression": "*/5 15 * * MON-FRI",
-    "expected": "Әрбір 5 минут, арасында 03:00 және 03:59, дүйсенбі-жұма",
+    "expected": "Әрбір 5 минут, арасында 03:00 PM және 03:59 PM, дүйсенбі-жұма",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8179,7 +8179,7 @@
     "id": "kk_KZ/TestSecondMinutesHoursIntervals/1",
     "locale": "kk_KZ",
     "expression": "5-10 30-35 10-12 * * *",
-    "expected": "Секунд 5 жөніндегі 10 минутына, минут 30-35, арасында 10:00 және 12:59",
+    "expected": "Секунд 5 жөніндегі 10 минутына, минут 30-35, арасында 10:00 AM және 12:59 PM",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8201,7 +8201,7 @@
     "id": "kk_KZ/TestMinutesPastTheHourRange/1",
     "locale": "kk_KZ",
     "expression": "0 30 10-13 ? * WED,FRI",
-    "expected": "30 минуттан кейін сағат, арасында 10:00 және 01:59, тек сәрсенбі және жұма",
+    "expected": "30 минуттан кейін сағат, арасында 10:00 AM және 01:59 PM, тек сәрсенбі және жұма",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8223,7 +8223,7 @@
     "id": "kk_KZ/TestBetweenWithInterval/1",
     "locale": "kk_KZ",
     "expression": "2-59/3 1,9,22 11-26 1-6 ?",
-    "expected": "Әрбір 3 минут, минут 2-59, сағат 01:00, 09:00, және 10:00, арасында 11 және 26-күндіз ай, Қаңтар-Маусым",
+    "expected": "Әрбір 3 минут, минут 2-59, сағат 01:00 AM, 09:00 AM, және 10:00 PM, арасында 11 және 26-күндіз ай, Қаңтар-Маусым",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8289,7 +8289,7 @@
     "id": "kk_KZ/TestYearRange2/1",
     "locale": "kk_KZ",
     "expression": "23 12 * JAN-FEB * 2013-2014",
-    "expected": "Сағат 12:23, Қаңтар-Ақпан, 2013-2014",
+    "expected": "Сағат 12:23 PM, Қаңтар-Ақпан, 2013-2014",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8300,7 +8300,7 @@
     "id": "kk_KZ/TestYearRange3/1",
     "locale": "kk_KZ",
     "expression": "23 12 * JAN-MAR * 2013-2015",
-    "expected": "Сағат 12:23, Қаңтар-Наурыз, 2013-2015",
+    "expected": "Сағат 12:23 PM, Қаңтар-Наурыз, 2013-2015",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8311,7 +8311,7 @@
     "id": "kk_KZ/TestHourRange/1",
     "locale": "kk_KZ",
     "expression": "0 0/30 8-9 5,20 * ?",
-    "expected": "Әрбір 30 минут, арасында 08:00 және 09:59, 5 және 20-ші күні ай",
+    "expected": "Әрбір 30 минут, арасында 08:00 AM және 09:59 AM, 5 және 20-ші күні ай",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8322,7 +8322,7 @@
     "id": "kk_KZ/TestDayOfWeekModifier/1",
     "locale": "kk_KZ",
     "expression": "23 12 * * SUN#2",
-    "expected": "Сағат 12:23, екінші жексенбі ай",
+    "expected": "Сағат 12:23 PM, екінші жексенбі ай",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8333,7 +8333,7 @@
     "id": "kk_KZ/TestDayOfWeekModifierWithSundayStartOne/1",
     "locale": "kk_KZ",
     "expression": "23 12 * * 1#2",
-    "expected": "Сағат 12:23, екінші жексенбі ай",
+    "expected": "Сағат 12:23 PM, екінші жексенбі ай",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8345,7 +8345,7 @@
     "id": "kk_KZ/TestHourRangeWithEveryPortion/1",
     "locale": "kk_KZ",
     "expression": "0 25 7-19/13 ? * *",
-    "expected": "25 минуттан кейін сағат, әрбір 13 сағат, арасында 07:00 және 07:59",
+    "expected": "25 минуттан кейін сағат, әрбір 13 сағат, арасында 07:00 AM және 07:59 PM",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8356,7 +8356,7 @@
     "id": "kk_KZ/TestHourRangeWithTrailingZeroWithEveryPortion/1",
     "locale": "kk_KZ",
     "expression": "0 25 7-20/13 ? * *",
-    "expected": "25 минуттан кейін сағат, әрбір 13 сағат, арасында 07:00 және 08:59",
+    "expected": "25 минуттан кейін сағат, әрбір 13 сағат, арасында 07:00 AM және 08:59 PM",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8400,7 +8400,7 @@
     "id": "kk_KZ/TestDayOfMonthInternalWithStepValue/1",
     "locale": "kk_KZ",
     "expression": "0 5 7 2/3 * ? *",
-    "expected": "Сағат 07:05, әрбір 3 күн, бастап 2-ші күні ай",
+    "expected": "Сағат 07:05 AM, әрбір 3 күн, бастап 2-ші күні ай",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8411,7 +8411,7 @@
     "id": "kk_KZ/TestMonthInternalWithStepValue/1",
     "locale": "kk_KZ",
     "expression": "0 5 7 ? 3/2 ? *",
-    "expected": "Сағат 07:05, әрбір 2 ай сайын, Наурыз-Желтоқсан",
+    "expected": "Сағат 07:05 AM, әрбір 2 ай сайын, Наурыз-Желтоқсан",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8422,7 +8422,7 @@
     "id": "kk_KZ/TestDayOfWeekInternalWithStepValue/1",
     "locale": "kk_KZ",
     "expression": "0 5 7 ? * 2/3 *",
-    "expected": "Сағат 07:05, әрбір 3 күн апта, сейсенбі-жексенбі",
+    "expected": "Сағат 07:05 AM, әрбір 3 күн апта, сейсенбі-жексенбі",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -8433,7 +8433,7 @@
     "id": "kk_KZ/TestYearInternalWithStepValue/1",
     "locale": "kk_KZ",
     "expression": "0 5 7 ? * ? 2016/4",
-    "expected": "Сағат 07:05, әрбір 4 жыл сайын, 2016-9999",
+    "expected": "Сағат 07:05 AM, әрбір 4 жыл сайын, 2016-9999",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {

@@ -5,7 +5,7 @@ from cron_descriptor import CasingTypeEnum, ExpressionDescriptor, Options
 
 def test_time_format_override_can_restore_autodetection() -> None:
     options = Options(locale_code="de_DE", use_24hour_time_format=False)
-    assert str(ExpressionDescriptor("0 18 * * *", options)) == "Um 06:00"
+    assert str(ExpressionDescriptor("0 18 * * *", options)) == "Um 06:00 PM"
     assert str(ExpressionDescriptor("0 18 * * *", options, use_24hour_time_format=None)) == "Um 18:00"
     assert options.use_24hour_time_format is False
 
