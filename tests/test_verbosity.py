@@ -46,3 +46,9 @@ def test_repeated_descriptions_do_not_accumulate_step_items(options: Options) ->
     assert "every day, starting on day 5" in expected
     assert descriptor.get_description() == expected
     assert len(descriptor._kept_verbose_items) == 1  # noqa: SLF001 - duplicate entries do not affect the output
+
+    single_descriptor = ExpressionDescriptor("0 0 5/1 * *", options)
+    single_expected = single_descriptor.get_description()
+    assert single_expected == "At 12:00 AM, every day, starting on day 5 of the month"
+    assert single_descriptor.get_description() == single_expected
+    assert len(single_descriptor._kept_verbose_items) == 1  # noqa: SLF001 - duplicate entries do not affect the output

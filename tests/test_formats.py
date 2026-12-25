@@ -454,6 +454,44 @@ def test_minutes_interval_with_step_of_one(options: Options) -> None:
 def test_hours_interval_with_step_of_one(options: Options) -> None:
     assert get_description("0 0 1/1 * * ?", options) == "Every hour, starting at 01:00 AM"
 
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
+        ("10 5/1 * * * *", "At 10 seconds past the minute, every minute, starting at 5 minutes past the hour"),
+        ("*/10 5/1 * * * *", "Every 10 seconds, every minute, starting at 5 minutes past the hour"),
+        ("30 5/1 * * *", "At 30 minutes past the hour, every hour, starting at 05:00 AM"),
+        ("*/5 5/1 * * *", "Every 5 minutes, every hour, starting at 05:00 AM"),
+        ("10 30 5/1 * * *", "At 10 seconds past the minute, at 30 minutes past the hour, every hour, starting at 05:00 AM"),
+        ("0 0 5/1 * *", "At 12:00 AM, every day, starting on day 5 of the month"),
+        ("0 0 5/01 * *", "At 12:00 AM, every day, starting on day 5 of the month"),
+        ("0 0 5/1 * MON", "At 12:00 AM, every day, starting on day 5 of the month, or on Monday"),
+        ("0 0 5/1,L * *", "At 12:00 AM, every day, starting on day 5 of the month and on the last day of the month"),
+        ("0 0 5/1,15W * *", "At 12:00 AM, every day, starting on day 5 of the month and on the weekday nearest day 15 of the month"),
+        (
+            "10 5/1 6/1 7/1 * *",
+            "At 10 seconds past the minute, every minute, starting at 5 minutes past the hour, every hour, starting at 06:00 AM, every day, starting on day 7 of the month",
+        ),
+    ],
+)
+def test_step_of_one_with_start_keeps_frequency(options: Options, expression: str, expected: str) -> None:
+    # Non-verbose output strips standalone ", every minute/hour/day", which must not drop the frequency before ", starting ..."
+    assert get_description(expression, options) == expected
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("locale_code", "expression", "expected"),
+    [
+        ("de_DE", "0 0 5/1 * *", "Um 00:00, jeden Tag, beginnend am 5 Tag des Monats"),
+        ("de_DE", "30 5/1 * * *", "Bei Minute 30, jede Stunde, beginnend um 05:00"),
+        ("fr_FR", "0 0 5/1 * *", "À 00:00, tous les jours, départ le 5 du mois"),
+        ("ja_JP", "0 5/1 * * * *", "毎分、毎時 5 分過ぎ に開始"),
+        ("ja_JP", "0 0 5/1 * *", "次において実施 00:00、毎日、月の 5 日目 に開始"),
+    ],
+)
+def test_step_of_one_with_start_keeps_frequency_in_locales(locale_code: str, expression: str, expected: str) -> None:
+    assert get_description(expression, Options(locale_code=locale_code)) == expected
+
 def test_years_interval_with_step_of_one(options: Options) -> None:
     assert get_description("0 0 12 * * ? 2025/1", options) == "At 12:00 PM, 2025 through 9999"
 

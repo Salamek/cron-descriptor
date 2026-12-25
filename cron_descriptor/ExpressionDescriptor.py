@@ -781,6 +781,11 @@ class ExpressionDescriptor:
                 range_item_description = range_item_description.removeprefix(self._leading_separator(range_item_description))
 
                 description += self.translate(", starting {0}").format(range_item_description)
+                # A step of one (5/1) reads "every day, starting on day 5": keep its "every ..."
+                # in the non-verbose format, or the clause would lose its frequency.
+                if segments[1] == "1" and all_description:
+                    item = description.removeprefix(self._leading_separator(description))
+                    self._kept_verbose_items[item] = None
             return description
 
         if "-" in expression:
@@ -808,7 +813,7 @@ class ExpressionDescriptor:
         if self._is_list_of_steps(expression):
             # Only steps, like 0-30/10,40-59/5: describe each as on its own, since the field
             # format would read "at every 10 minutes, 0 through 30 and ... minutes past the hour"
-            parts = [
+            first, *rest = (
                 self.get_segment_description(
                     segment,
                     all_description,
@@ -819,14 +824,7 @@ class ExpressionDescriptor:
                     get_range_format,
                 )
                 for segment in segments
-            ]
-            for segment, part in zip(segments, parts, strict=True):
-                # A step of one (5/1) reads "every day, starting on day 5": keep its "every day"
-                # in the non-verbose format, or the item would lose its frequency
-                if segment.endswith("/1") and part != all_description:
-                    item = part.removeprefix(self._leading_separator(part))
-                    self._kept_verbose_items[item] = None
-            first, *rest = parts
+            )
             return self.get_list_description([first, *(part.removeprefix(self._leading_separator(part)) for part in rest)])
 
         description_content = ""
@@ -1067,7 +1065,7 @@ class ExpressionDescriptor:
 
         """
         if not use_verbose_format:
-            # Items of a list of steps with a step of one keep their "every day" (see _get_list_segment_description)
+            # Steps of one with a start value (e.g. 5/1) keep their "every ..." clause (see get_segment_description)
             kept = {f"\x00{i}\x00": item for i, item in enumerate(self._kept_verbose_items)}
             for placeholder, item in kept.items():
                 description = description.replace(item, placeholder)
