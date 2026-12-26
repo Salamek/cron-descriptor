@@ -829,6 +829,33 @@ def test_zero_padded_step_of_one(options: Options) -> None:
     )
 
 
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
+        ("00 * * * *", "Every hour"),
+        ("05 * * * *", "At 5 minutes past the hour"),
+        ("00,30 * * * *", "At 0 and 30 minutes past the hour"),
+        ("00-09 * * * *", "Minutes 0 through 9 past the hour"),
+        ("00/15 * * * *", "Every 15 minutes"),
+        ("00 */2 * * *", "Every 2 hours"),
+        ("00 00/6 * * *", "Every 6 hours"),
+        ("00 */5 * * * *", "Every 5 minutes"),
+        ("00 0 12 * * *", "At 12:00 PM"),
+        ("0 0 01 * *", "At 12:00 AM, on day 1 of the month"),
+        ("0 0 01/5 * *", "At 12:00 AM, every 5 days"),
+        ("0 0 08-14 * *", "At 12:00 AM, between day 8 and 14 of the month"),
+        ("0 0 L-03 * *", "At 12:00 AM, 3 days before the last day of the month"),
+        ("0 0 * 01/3 *", "At 12:00 AM, every 3 months"),
+        ("0 0 * * 01#02", "At 12:00 AM, on the second Monday of the month"),
+        # zeros that are not padding
+        ("10 20 30 10 *", "At 08:10 PM, on day 30 of the month, only in October"),
+    ],
+)
+def test_zero_padded_values(expression: str, expected: str, options: Options) -> None:
+    # 00 is 0 and 05 is 5, as cron reads them
+    assert get_description(expression, options) == expected
+
+
 def test_step_starting_at_the_last_month_or_year(options: Options) -> None:
     # Starting at the last month or year, only that one is matched: not "December through December"
     assert get_description("0 0 1 1,12/1 *", options) == (
