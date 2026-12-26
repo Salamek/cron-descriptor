@@ -148,7 +148,7 @@ msgstr ", mỗi ngày"
 #: ExpressionDescriptor.py:318
 #, python-brace-format
 msgid ", every {0} days of the week"
-msgstr ", mỗi ngày {0} của tuần"
+msgstr ", mỗi {0} ngày trong tuần"
 
 #: ExpressionDescriptor.py:319 ExpressionDescriptor.py:335
 #: ExpressionDescriptor.py:398 ExpressionDescriptor.py:467

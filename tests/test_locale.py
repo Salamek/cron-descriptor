@@ -206,6 +206,26 @@ def test_translations_keep_the_placeholders_of_their_message(catalog: Path) -> N
         assert set(re.findall(r"\{\d+\}", entry.msgstr)) == placeholders, (entry.msgid, entry.msgstr)
 
 
+@pytest.mark.parametrize("catalog", _catalogs(), ids=lambda catalog: catalog.stem)  # type: ignore[untyped-decorator]
+def test_the_step_of_the_weekday_is_kept_without_verbose_in_every_locale(catalog: Path) -> None:
+    # The non-verbose description leaves out ", every day", which must not cut a part of ", every 2 days of the week".
+    brief = ExpressionDescriptor("0 9 * * */2", locale_code=catalog.stem, verbose=False)
+    verbose = ExpressionDescriptor("0 9 * * */2", locale_code=catalog.stem, verbose=True)
+    assert brief.get_description() == verbose.get_description()
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
+        ("0 9 * * */2", "Tại 09:00, mỗi 2 ngày trong tuần"),
+        ("30 8 * * 1-5/2", "Tại 08:30, mỗi 2 ngày trong tuần, từ Thứ Hai đến Thứ Sáu"),
+        ("0 9 * * 1,*/3", "Tại 09:00, chỉ trên Thứ Hai và mỗi 3 ngày trong tuần"),
+    ],
+)
+def test_vietnamese_weekday_step(expression: str, expected: str) -> None:
+    assert ExpressionDescriptor(expression, locale_code="vi_VN").get_description() == expected
+
+
 @pytest.mark.parametrize("catalog", _catalogs(), ids=lambda path: path.stem)  # type: ignore[untyped-decorator]
 def test_days_before_the_last_day_of_the_month_in_every_locale(catalog: Path) -> None:
     descriptor = ExpressionDescriptor("0 0 L-5 * *", locale_code=catalog.stem, use_24hour_time_format=True)
