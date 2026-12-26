@@ -130,8 +130,9 @@ class ExpressionParser:
         # Before any rewriting, so that names such as JAN are still names and errors quote the input
         self._check_steps(expression_parts)
 
-        # A zero-padded step reads as its value: 5/01 is 5/1, so it is "every hour", not "every 01 hours"
-        expression_parts[:] = [re.sub(r"/0+(?=\d)", "/", part) for part in expression_parts]
+        # A zero-padded number reads as its value: 00 is 0 and 5/01 is 5/1, so 00 * * * * is "every hour",
+        # not "at 00 minutes past the hour"
+        expression_parts[:] = [re.sub(r"(?<!\d)0+(?=\d)", "", part) for part in expression_parts]
 
         # convert ? to * only for DOM and DOW
         # (DOM is upper-cased too: l/w mean L/W, as the validator allows)
