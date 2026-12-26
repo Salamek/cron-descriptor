@@ -26,7 +26,7 @@ from .Exception import FormatError, FormatException, MissingFieldError, MissingF
 from .ExpressionDescriptor import ExpressionDescriptor, get_description
 from .Options import Options
 
-__version__ = "2.3.24"
+__version__ = "2.3.25"
 __all__ = [
     "CasingTypeEnum",
     "DescriptionTypeEnum",
