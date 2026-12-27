@@ -15129,7 +15129,7 @@
     "id": "tr_TR/TestParticularWeekdayOfTheMonth/1",
     "locale": "tr_TR",
     "expression": "* * 5W * *",
-    "expected": "Her dakika, ayın 5. günü sonrasındaki ilk iş günü",
+    "expected": "Her dakika, ayın 5. gününe en yakın iş günü",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -15140,7 +15140,7 @@
     "id": "tr_TR/TestParticularWeekdayOfTheMonth2/1",
     "locale": "tr_TR",
     "expression": "* * W5 * *",
-    "expected": "Her dakika, ayın 5. günü sonrasındaki ilk iş günü",
+    "expected": "Her dakika, ayın 5. gününe en yakın iş günü",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -15361,7 +15361,7 @@
     "id": "tr_TR/TestHoursInternalWithStepValue/1",
     "locale": "tr_TR",
     "expression": "* * 5/8 * * ?",
-    "expected": "Her saniye, her 8 saatte, başlangıç saat 05:00",
+    "expected": "Her saniye, her 8 saatte bir, başlangıç saat 05:00",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {
@@ -15394,7 +15394,7 @@
     "id": "tr_TR/TestDayOfWeekInternalWithStepValue/1",
     "locale": "tr_TR",
     "expression": "0 5 7 ? * 2/3 *",
-    "expected": "Saat 07:05, ayın her 3 günü, Salı ile Pazar arasında",
+    "expected": "Saat 07:05, haftanın her 3 gününde bir, Salı ile Pazar arasında",
     "comparison": "equal",
     "normalize_apostrophe": false,
     "options": {

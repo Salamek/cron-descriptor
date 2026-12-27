@@ -64,5 +64,49 @@
       "use_24hour_time_format": true
     },
     "normalize_apostrophe": false
+  },
+  {
+    "id": "tr_TR/NearestWeekday/1",
+    "locale": "tr_TR",
+    "expression": "0 9 15W * *",
+    "expected": "Saat 09:00, ayın 15. gününe en yakın iş günü",
+    "comparison": "equal",
+    "options": {
+      "use_24hour_time_format": true
+    },
+    "normalize_apostrophe": false
+  },
+  {
+    "id": "tr_TR/WeekdayStep/1",
+    "locale": "tr_TR",
+    "expression": "0 9 * * */2",
+    "expected": "Saat 09:00, haftanın her 2 gününde bir",
+    "comparison": "equal",
+    "options": {
+      "use_24hour_time_format": true
+    },
+    "normalize_apostrophe": false
+  },
+  {
+    "id": "tr_TR/HourStep/1",
+    "locale": "tr_TR",
+    "expression": "0 */2 * * *",
+    "expected": "Her 2 saatte bir",
+    "comparison": "equal",
+    "options": {
+      "use_24hour_time_format": true
+    },
+    "normalize_apostrophe": false
+  },
+  {
+    "id": "tr_TR/HourStepWithStart/1",
+    "locale": "tr_TR",
+    "expression": "0 3/4 * * *",
+    "expected": "Her 4 saatte bir, başlangıç saat 03:00",
+    "comparison": "equal",
+    "options": {
+      "use_24hour_time_format": true
+    },
+    "normalize_apostrophe": false
   }
 ]

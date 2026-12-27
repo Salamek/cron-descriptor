@@ -86,7 +86,7 @@ msgstr "her saat"
 #: ExpressionDescriptor.py:218
 #, python-brace-format
 msgid "every {0} hours"
-msgstr "her {0} saatte"
+msgstr "her {0} saatte bir"
 
 #: ExpressionDescriptor.py:218
 #, python-brace-format
@@ -149,7 +149,7 @@ msgstr ", her gün"
 #: ExpressionDescriptor.py:260
 #, python-brace-format
 msgid ", every {0} days of the week"
-msgstr ", ayın her {0} günü"
+msgstr ", haftanın her {0} gününde bir"
 
 #: ExpressionDescriptor.py:260 ExpressionDescriptor.py:274
 #: ExpressionDescriptor.py:318
@@ -182,7 +182,7 @@ msgstr "ilk iş günü"
 #: ExpressionDescriptor.py:297
 #, python-brace-format
 msgid "weekday nearest day {0}"
-msgstr "{0}. günü sonrasındaki ilk iş günü"
+msgstr "{0}. gününe en yakın iş günü"
 
 #: ExpressionDescriptor.py:299
 #, python-brace-format
