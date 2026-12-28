@@ -20,6 +20,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+import re
+
 import pytest
 
 from cron_descriptor import DescriptionTypeEnum, ExpressionDescriptor, FormatError, MissingFieldError, Options
@@ -76,6 +78,31 @@ def test_day_of_week_out_of_range_with_start_index_zero_false_exception(options:
 def test_out_of_range_weekday_tokens(weekday: str, *, one_based: bool) -> None:
     with pytest.raises(FormatError, match=r"Day of week '(8|10)' is out of range"):
         ExpressionDescriptor(f"0 0 * * {weekday}", locale_code="en_US", day_of_week_start_index_zero=not one_based)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "message"),
+    [
+        ("60 * * * * *", "Second '60' is out of range.  Expected values are 0-59."),
+        ("60 * * * *", "Minute '60' is out of range.  Expected values are 0-59."),
+        ("-1 * * * *", "Minute '-1' is out of range.  Expected values are 0-59."),
+        ("0 24 * * *", "Hour '24' is out of range.  Expected values are 0-23."),
+        ("0 9-24 * * *", "Hour '24' is out of range.  Expected values are 0-23."),
+        ("0 1,25/2 * * *", "Hour '25' is out of range.  Expected values are 0-23."),
+        ("0 0 0 * *", "Day of month '0' is out of range.  Expected values are 1-31."),
+        ("0 0 32 * *", "Day of month '32' is out of range.  Expected values are 1-31."),
+        ("0 0 * 0 *", "Month '0' is out of range.  Expected values are 1-12."),
+        ("0 0 * 13 *", "Month '13' is out of range.  Expected values are 1-12."),
+    ],
+)
+def test_out_of_range_values(expression: str, message: str) -> None:
+    with pytest.raises(FormatError, match=f"^Error: {re.escape(message)}$"):
+        ExpressionDescriptor(expression, locale_code="en_US").get_description()
+
+
+@pytest.mark.parametrize("expression", ["59 59 23 31 12 *", "0 0 0 1 1 *", "0 22-2 * * *", "00 00 01 01 *"])  # type: ignore[untyped-decorator]
+def test_values_at_the_ends_of_the_ranges(expression: str) -> None:
+    assert ExpressionDescriptor(expression, locale_code="en_US").get_description()
 
 
 @pytest.mark.parametrize("weekday", ["1#0", "1#6", "1#9", "MON#0", "5#7", "1#", "1#a", "1#-1", "1#2,3#0", "1#10"])  # type: ignore[untyped-decorator]
@@ -139,8 +166,8 @@ def test_invalid_step(expression: str) -> None:
         ("* $ * * *", DescriptionTypeEnum.HOURS, ValueError),
         ("* $ * * *", DescriptionTypeEnum.TIMEOFDAY, ValueError),
         ("* $ * * *", DescriptionTypeEnum.FULL, ValueError),
-        ("0 0 * 0 *", DescriptionTypeEnum.MONTH, KeyError),
-        ("0 0 * 0 *", DescriptionTypeEnum.FULL, KeyError),
+        ("0 0 * $ *", DescriptionTypeEnum.MONTH, ValueError),
+        ("0 0 * $ *", DescriptionTypeEnum.FULL, ValueError),
         ("0 0 * * BAD", DescriptionTypeEnum.DAYOFWEEK, ValueError),
     ],
 )

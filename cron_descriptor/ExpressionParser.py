@@ -129,6 +129,7 @@ class ExpressionParser:
         """
         # Before any rewriting, so that names such as JAN are still names and errors quote the input
         self._check_steps(expression_parts)
+        self._check_ranges(expression_parts)
 
         # A zero-padded number reads as its value: 00 is 0 and 5/01 is 5/1, so 00 * * * * is "every hour",
         # not "at 00 minutes past the hour"
@@ -328,6 +329,18 @@ class ExpressionParser:
             if not (start and step.isdecimal() and int(step) > 0):
                 msg = f"Error: Step '{item}' is not valid.  Expected a value such as */5 or 0/15."
                 raise FormatError(msg)
+
+    @staticmethod
+    def _check_ranges(expression_parts: list[str]) -> None:
+        """Numbers of the time, day of month and month fields are within the field's range (weekdays are checked later)."""
+        fields = (("Second", 0, 59), ("Minute", 0, 59), ("Hour", 0, 23), ("Day of month", 1, 31), ("Month", 1, 12))
+        for part, (name, minimum, maximum) in zip(expression_parts, fields, strict=False):
+            for item in part.split(","):
+                value = re.fullmatch(r"(-?\d+)(?:-(\d+))?", item.partition("/")[0])
+                for number in value.groups() if value else ():
+                    if number is not None and not minimum <= int(number) <= maximum:
+                        msg = f"Error: {name} '{number}' is out of range.  Expected values are {minimum}-{maximum}."
+                        raise FormatError(msg)
 
     @staticmethod
     def _check_day_of_week_occurrences(expression: str) -> None:
