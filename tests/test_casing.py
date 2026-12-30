@@ -45,6 +45,7 @@ def test_title_casing(options: Options) -> None:
         ("30 9 * * *", "en_US", "At 09:30 AM"),
         ("0 0 1W * *", "en_US", "At 12:00 AM, On The First Weekday Of The Month"),
         ("0 9 15W * *", "fr_FR", "À 09:00, Le Jour Ouvrable Le Plus Proche Du 15 Du Mois"),
+        ("5 * * * *", "fr_FR", "5 Minutes Après L'heure"),
     ],
 )
 def test_title_casing_changes_only_first_letters(expression: str, locale_code: str, expected: str) -> None:
