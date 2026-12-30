@@ -69,7 +69,7 @@ def test_zero_minutes_with_hour_range_verbose(options: Options) -> None:
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     ("casing", "expected"),
     [
-        (CasingTypeEnum.Title, "At 0 Minutes Past The Hour, Between 12:00 Am And 01:59 Pm"),
+        (CasingTypeEnum.Title, "At 0 Minutes Past The Hour, Between 12:00 AM And 01:59 PM"),
         (CasingTypeEnum.LowerCase, "at 0 minutes past the hour, between 12:00 am and 01:59 pm"),
     ],
 )

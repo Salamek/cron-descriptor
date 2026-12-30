@@ -20,6 +20,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+import pytest
+
 from cron_descriptor import CasingTypeEnum, DescriptionTypeEnum, ExpressionDescriptor, Options
 
 """
@@ -35,6 +37,19 @@ def test_title_casing(options: Options) -> None:
     options.casing_type = CasingTypeEnum.Title
     ceh = ExpressionDescriptor("* * * * *", options)
     assert ceh.get_description(DescriptionTypeEnum.FULL) == "Every Minute"
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "locale_code", "expected"),
+    [
+        ("0 12 * * MON-FRI", "en_US", "At 12:00 PM, Monday Through Friday"),
+        ("30 9 * * *", "en_US", "At 09:30 AM"),
+        ("0 0 1W * *", "en_US", "At 12:00 AM, On The First Weekday Of The Month"),
+        ("0 9 15W * *", "fr_FR", "À 09:00, Le Jour Ouvrable Le Plus Proche Du 15 Du Mois"),
+    ],
+)
+def test_title_casing_changes_only_first_letters(expression: str, locale_code: str, expected: str) -> None:
+    options = Options(casing_type=CasingTypeEnum.Title, locale_code=locale_code)
+    assert ExpressionDescriptor(expression, options).get_description() == expected
 
 def test_lower_casing(options: Options) -> None:
     options.casing_type = CasingTypeEnum.LowerCase

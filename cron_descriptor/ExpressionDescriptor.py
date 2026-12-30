@@ -1097,7 +1097,8 @@ class ExpressionDescriptor:
         if case_type == CasingTypeEnum.Sentence:
             description = f"{description[0].upper()}{description[1:]}"
         elif case_type == CasingTypeEnum.Title:
-            description = description.title()
+            # Unlike str.title(), keep the case of the other letters, as in PM
+            description = re.sub(r"(?<![\w'\u2019])[^\W\d_]", lambda match: match.group().upper(), description)
         else:
             description = description.lower()
         return description
