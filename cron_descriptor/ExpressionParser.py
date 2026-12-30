@@ -129,6 +129,7 @@ class ExpressionParser:
         """
         # Before any rewriting, so that names such as JAN are still names and errors quote the input
         self._check_steps(expression_parts)
+        self._check_ranges(expression_parts)
 
         # A zero-padded number reads as its value: 00 is 0 and 5/01 is 5/1, so 00 * * * * is "every hour",
         # not "at 00 minutes past the hour"
@@ -327,6 +328,15 @@ class ExpressionParser:
             start, _, step = item.partition("/")
             if not (start and step.isdecimal() and int(step) > 0):
                 msg = f"Error: Step '{item}' is not valid.  Expected a value such as */5 or 0/15."
+                raise FormatError(msg)
+
+    @staticmethod
+    def _check_ranges(expression_parts: list[str]) -> None:
+        """A range is a start and an end, as in "1-5".  Offsets such as "L-3" are checked with the day of month."""
+        for item in (item for part in expression_parts for item in part.split(",") if "-" in item):
+            start, _, end = item.partition("/")[0].partition("-")
+            if start.upper() != "L" and (not (start and end) or "-" in end):
+                msg = f"Error: Range '{item}' is not valid.  Expected a value such as 1-5."
                 raise FormatError(msg)
 
     @staticmethod

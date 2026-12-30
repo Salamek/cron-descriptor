@@ -151,3 +151,17 @@ def test_description_conversion_errors(expression: str, description_type: Descri
     with pytest.raises(FormatError, match=f"^{message}") as error:
         descriptor.get_description(description_type)
     assert isinstance(error.value.__cause__, cause)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
+    ["0 0 * * 1-5-7", "0 0 * JAN-MAR-JUN *", "1-/2 * * * *", "-5 * * * *", "1-5- * * * *", "0 0 1-5-9/2 * *", "0 0 * * 1,3-"],
+)
+def test_malformed_range(expression: str) -> None:
+    with pytest.raises(FormatError, match=r"^Error: Range "):
+        ExpressionDescriptor(expression).get_description()
+
+
+@pytest.mark.parametrize("expression", ["0 0 L-3 * *", "0 0 * * FRI-MON", "0 0 1-5,10-20/2 * *"])  # type: ignore[untyped-decorator]
+def test_valid_range(expression: str) -> None:
+    assert ExpressionDescriptor(expression).get_description()
