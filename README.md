@@ -12,6 +12,7 @@ A Python library that converts cron expressions into human readable strings. Por
 ## Features         
  * Supports all cron expression special characters including * / , - ? L W, #
  * Supports 5, 6 (w/ seconds or year), or 7 (w/ seconds and year) part cron expressions
+ * Checks cron syntax and field ranges with `ExpressionValidator`
  * Provides casing options (Sentence, Title, Lower, etc.)
  * Localization with support for ~31 languages
  * Supports Python 3.10 - 3.13
@@ -27,40 +28,70 @@ translations and weekday/month names without changing the process locale.
 Missing message catalogs fall back to English. Custom catalogs with a locale
 identifier unknown to Babel retain their messages and use English calendar names.
 
-## Usage example
+## Usage
 
-### Simple
+### Validate and describe a cron expression
+
+**Validate expressions from users or configuration files before describing them.**
+`ExpressionValidator.validate()` checks syntax and field ranges. It returns
+`None` on success and raises `FormatError` on invalid input.
+
 ```python
-from cron_descriptor import get_description, ExpressionDescriptor
+from cron_descriptor import FormatError, MissingFieldError, Options, get_description
+from cron_descriptor.ExpressionValidator import ExpressionValidator
 
-print(get_description("* 2 3 * *"))
-
-#OR
-
-print(str(ExpressionDescriptor("* 2 3 * *")))
+expression = "0 9 * * MON-FRI"
+try:
+    ExpressionValidator().validate(expression)
+    description = get_description(expression, Options(locale_code="en_US"))
+except (FormatError, MissingFieldError) as error:
+    print(f"Cannot describe {expression!r}: {error}")
+else:
+    print(description)  # At 09:00 AM, Monday through Friday
 ```
 
-### Advanced
-```python
-# Consult Options.py/CasingTypeEnum.py/DescriptionTypeEnum.py for more info
-from cron_descriptor import Options, CasingTypeEnum, DescriptionTypeEnum, ExpressionDescriptor
+Try changing the expression to `0 24 * * *`. The validator rejects hour `24`
+before the descriptor can display it as noon.
 
+Validation is optional. Neither `get_description()` nor `ExpressionDescriptor`
+calls the validator automatically. An invalid expression can still produce a
+plausible description. Check your scheduler's rules if it uses a different
+cron dialect.
+
+See [the crontab reader](https://github.com/Salamek/cron-descriptor/blob/master/examples/crontabReader.py) for an example that
+validates each schedule and continues after an invalid entry.
+
+### Describe an already validated expression
+
+If your application validates schedules when saving them, you can describe
+them directly when displaying them.
+
+```python
+from cron_descriptor import ExpressionDescriptor, get_description
+
+print(get_description("*/15 * * * *"))
+print(str(ExpressionDescriptor("*/15 * * * *")))
+```
+
+### Customize the description
+```python
+from cron_descriptor import CasingTypeEnum, DescriptionTypeEnum, ExpressionDescriptor, Options
+from cron_descriptor.ExpressionValidator import ExpressionValidator
+
+expression = "*/10 * * * *"
+ExpressionValidator().validate(expression)
 descriptor = ExpressionDescriptor(
-    expression = "*/10 * * * *",
-    casing_type = CasingTypeEnum.Sentence,
-    use_24hour_time_format = True
+    expression,
+    casing_type=CasingTypeEnum.Sentence,
+    use_24hour_time_format=True,
 )
 
-# GetDescription uses DescriptionTypeEnum.FULL by default:
+# get_description() defaults to DescriptionTypeEnum.FULL.
 print(descriptor.get_description())
-print(f"{descriptor = }")
 
-# Or passing Options class as second argument:
-
-options = Options()
-options.casing_type = CasingTypeEnum.Sentence
-options.use_24hour_time_format = True
-descriptor = ExpressionDescriptor("*/10 * * * *", options)
+# Alternatively, pass an Options instance.
+options = Options(casing_type=CasingTypeEnum.Sentence, use_24hour_time_format=True)
+descriptor = ExpressionDescriptor(expression, options)
 print(descriptor.get_description(DescriptionTypeEnum.FULL))
 ```
 
@@ -72,7 +103,10 @@ Set `six_field_expression_has_seconds` to select the format:
 - `True`: Read the fields as seconds, minutes, hours, day of month, month, and day of week.
 - `False`: Read the fields as minutes, hours, day of month, month, day of week, and year.
 
-This option applies only to expressions with six fields.
+This option applies only to descriptions of expressions with six fields.
+`ExpressionValidator` always uses automatic detection. If you override the
+layout for an ambiguous expression, check that your scheduler interprets it
+the same way.
 
 ```python
 from cron_descriptor import ExpressionDescriptor, Options, get_description
@@ -89,24 +123,13 @@ descriptor = ExpressionDescriptor(
 print(descriptor.get_description())  # Every minute
 ```
 
-### Handling malformed expressions
+### Handling errors
 
-Catch `FormatError` when parsing or describing an expression fails. Input conversion
+Both validation and description can raise `FormatError`. Input conversion
 errors retain the original exception in `__cause__`, including when requesting a
 partial description through `get_description(DescriptionTypeEnum.DAYOFWEEK)`.
-Empty expressions raise `MissingFieldError`.
-
-```python
-from cron_descriptor import FormatError, MissingFieldError, get_description
-
-try:
-    description = get_description("* $ * * *")
-except (FormatError, MissingFieldError) as error:
-    print(f"Cannot describe expression: {error}")
-```
-
-Descriptions do not guarantee that an expression is valid for your scheduler.
-Use the separate `ExpressionValidator` class when validation is needed.
+For an empty string, `validate()` raises `FormatError` and calling
+`get_description()` directly raises `MissingFieldError`.
 
 ## Languages Available
 
@@ -206,7 +229,11 @@ msgfmt -o cron_descriptor/locale/YOUR_LOCALE_CODE.mo cron_descriptor/locale/YOUR
 
 ## Developing
 
-All suggestions and PR's are welcomed
+Suggestions and pull requests are welcome.
+
+Keep cron validation rules in `ExpressionValidator`. If malformed input causes
+an unexpected exception in the parser or descriptor, include a regression test
+that reproduces the exception without calling the validator.
 
 Just clone this repository and register pre-commit hook by running:
 

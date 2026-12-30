@@ -31,7 +31,8 @@ import re
 from pathlib import Path
 
 try:
-    from cron_descriptor import ExpressionDescriptor, Options
+    from cron_descriptor import ExpressionDescriptor, FormatError, MissingFieldError, Options
+    from cron_descriptor.ExpressionValidator import ExpressionValidator
 except ImportError:
     print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
     print('\033[1mFailed to import cron_descriptor, maybe ? "pip install cron-descriptor ?"\033[0m')
@@ -40,9 +41,7 @@ except ImportError:
 
 
 class CrontabReader:
-    """Simple example reading /etc/crontab"""
-
-    rex = re.compile(r"^(\S{1,3}\s+\S{1,3}\s+\S{1,3}\s+\S{1,3}\s+\S{1,3}).+$")
+    """Validate and describe five-field schedules from /etc/crontab."""
 
     def __init__(self, cronfile: Path) -> None:
         """Initialize CrontabReader
@@ -52,12 +51,20 @@ class CrontabReader:
         Returns:
             None
         """
-        options = Options()
-        options.use_24hour_time_format = True
+        validator = ExpressionValidator()
+        options = Options(use_24hour_time_format=True)
         with cronfile.open("r", encoding="utf-8") as f:
-            for line in f.readlines():
-                if parsed_line := self.parse_cron_line(line):
-                    print(f"{parsed_line} -> {ExpressionDescriptor(parsed_line, options)}")
+            for line_number, line in enumerate(f, start=1):
+                expression = self.parse_cron_line(line)
+                if expression is None:
+                    continue
+                try:
+                    validator.validate(expression)
+                    description = ExpressionDescriptor(expression, options).get_description()
+                except (FormatError, MissingFieldError) as error:
+                    print(f"{cronfile}:{line_number}: {expression} -> {error}")
+                    continue
+                print(f"{expression} -> {description}")
 
     def parse_cron_line(self, line: str) -> str | None:
         """Parses crontab line and returns only starting time string
@@ -67,12 +74,12 @@ class CrontabReader:
         Returns:
             Time part of cron line or None
         """
-        if (stripped := line.strip()) and not stripped.startswith("#"):
-            rexres = self.rex.search(stripped)
-            if rexres:
-                return " ".join(rexres.group(1).split())
-
-        return None
+        stripped = line.strip()
+        if stripped.startswith(("#", "@")) or re.match(r"\w+\s*=", stripped):
+            return None
+        # Leave the user and command out of the expression.
+        fields = stripped.split(maxsplit=5)
+        return " ".join(fields[:5]) if len(fields) == 6 else None
 
 
 if __name__ == "__main__":

@@ -9,6 +9,12 @@ from .ExpressionParser import _six_fields_have_year
 
 
 class ExpressionValidator:
+    """Check cron syntax and field ranges before describing user input.
+
+    >>> from cron_descriptor.ExpressionValidator import ExpressionValidator
+    >>> ExpressionValidator().validate("0 9 * * MON-FRI")
+    """
+
     _cron_days: ClassVar[dict[int, str]] = {
         0: "SUN",
         1: "MON",
@@ -35,14 +41,12 @@ class ExpressionValidator:
     }
 
     def validate(self, expression: str) -> None:
-        """Parses the cron expression string
-        Returns:
-            A 7 part string array, one part for each component of the cron expression (seconds, minutes, etc.)
+        """Validate a cron expression and return None on success.
+
+        Six-field expressions use automatic detection of seconds or a year.
 
         Raises:
-            MissingFieldException: if _expression is empty or None
-            FormatException: if _expression has wrong format
-
+            FormatError: If the expression is empty or fails a validation check.
         """
         # Initialize all elements of parsed array to empty strings
         parsed = ["", "", "", "", "", "", ""]
