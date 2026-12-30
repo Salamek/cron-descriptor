@@ -3937,7 +3937,7 @@
     "id": "es_MX/TestEveryMinute/1",
     "locale": "es_MX",
     "expression": "* * * * *",
-    "expected": "Cada un minuto",
+    "expected": "Cada minuto",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3948,7 +3948,7 @@
     "id": "es_MX/TestEvery1Minute/1",
     "locale": "es_MX",
     "expression": "*/1 * * * *",
-    "expected": "Cada un minuto",
+    "expected": "Cada minuto",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3959,7 +3959,7 @@
     "id": "es_MX/TestEvery1Minute/2",
     "locale": "es_MX",
     "expression": "0 0/1 * * * ?",
-    "expected": "Cada un minuto",
+    "expected": "Cada minuto",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3970,7 +3970,7 @@
     "id": "es_MX/TestEveryHour/1",
     "locale": "es_MX",
     "expression": "0 0 * * * ?",
-    "expected": "Cada una hora",
+    "expected": "Cada hora",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -3981,7 +3981,7 @@
     "id": "es_MX/TestEveryHour/2",
     "locale": "es_MX",
     "expression": "0 0 0/1 * * ?",
-    "expected": "Cada una hora",
+    "expected": "Cada hora",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4003,7 +4003,7 @@
     "id": "es_MX/TestEverySecond/1",
     "locale": "es_MX",
     "expression": "* * * * * *",
-    "expected": "Cada un segundo",
+    "expected": "Cada segundo",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4080,7 +4080,7 @@
     "id": "es_MX/TestMinuteSpan/1",
     "locale": "es_MX",
     "expression": "0-10 11 * * *",
-    "expected": "Cada un minuto entre las 11:00 A. M. y las 11:10 A. M.",
+    "expected": "Cada minuto entre las 11:00 A. M. y las 11:10 A. M.",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4091,7 +4091,7 @@
     "id": "es_MX/TestOneMonthOnly/1",
     "locale": "es_MX",
     "expression": "* * * 3 *",
-    "expected": "Cada un minuto, solo en marzo",
+    "expected": "Cada minuto, solo en marzo",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4102,7 +4102,7 @@
     "id": "es_MX/TestTwoMonthsOnly/1",
     "locale": "es_MX",
     "expression": "* * * 3,6 *",
-    "expected": "Cada un minuto, solo en marzo y junio",
+    "expected": "Cada minuto, solo en marzo y junio",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4212,7 +4212,7 @@
     "id": "es_MX/TestDayOfWeekRange/1",
     "locale": "es_MX",
     "expression": "*/5 15 * * MON-FRI",
-    "expected": "Cada 5 minutos, entre 03:00 P. M. y 03:59 P. M., lunes hasta viernes",
+    "expected": "Cada 5 minutos, entre las 03:00 P. M. y las 03:59 P. M., lunes hasta viernes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4223,7 +4223,7 @@
     "id": "es_MX/TestDayOfWeekOnceInMonth/1",
     "locale": "es_MX",
     "expression": "* * * * MON#3",
-    "expected": "Cada un minuto, el tercero lunes del mes",
+    "expected": "Cada minuto, el tercer lunes del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4234,7 +4234,7 @@
     "id": "es_MX/TestLastDayOfTheWeekOfTheMonth/1",
     "locale": "es_MX",
     "expression": "* * * * 4L",
-    "expected": "Cada un minuto, el último jueves del mes",
+    "expected": "Cada minuto, el último jueves del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4256,7 +4256,7 @@
     "id": "es_MX/TestLastWeekdayOfTheMonth/1",
     "locale": "es_MX",
     "expression": "* * LW * *",
-    "expected": "Cada un minuto, el último día hábil del mes",
+    "expected": "Cada minuto, el último día hábil del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4267,7 +4267,7 @@
     "id": "es_MX/TestLastWeekdayOfTheMonth2/1",
     "locale": "es_MX",
     "expression": "* * WL * *",
-    "expected": "Cada un minuto, el último día hábil del mes",
+    "expected": "Cada minuto, el último día hábil del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4278,7 +4278,7 @@
     "id": "es_MX/TestFirstWeekdayOfTheMonth/1",
     "locale": "es_MX",
     "expression": "* * 1W * *",
-    "expected": "Cada un minuto, el primer día hábil del mes",
+    "expected": "Cada minuto, el primer día hábil del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4289,7 +4289,7 @@
     "id": "es_MX/TestFirstWeekdayOfTheMonth2/1",
     "locale": "es_MX",
     "expression": "* * W1 * *",
-    "expected": "Cada un minuto, el primer día hábil del mes",
+    "expected": "Cada minuto, el primer día hábil del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4300,7 +4300,7 @@
     "id": "es_MX/TestParticularWeekdayOfTheMonth/1",
     "locale": "es_MX",
     "expression": "* * 5W * *",
-    "expected": "Cada un minuto, el el día más próximo al día hábil 5 del mes",
+    "expected": "Cada minuto, el día hábil más próximo al día 5 del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4311,7 +4311,7 @@
     "id": "es_MX/TestParticularWeekdayOfTheMonth2/1",
     "locale": "es_MX",
     "expression": "* * W5 * *",
-    "expected": "Cada un minuto, el el día más próximo al día hábil 5 del mes",
+    "expected": "Cada minuto, el día hábil más próximo al día 5 del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4344,7 +4344,7 @@
     "id": "es_MX/TestSecondMinutesHoursIntervals/1",
     "locale": "es_MX",
     "expression": "5-10 30-35 10-12 * * *",
-    "expected": "Segundos 5 hasta 10 después del minuto, minutos 30 hasta 35 después de la hora, entre 10:00 A. M. y 12:59 P. M.",
+    "expected": "Segundos 5 hasta 10 después del minuto, minutos 30 hasta 35 después de la hora, entre las 10:00 A. M. y las 12:59 P. M.",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4366,7 +4366,7 @@
     "id": "es_MX/TestMinutesPastTheHourRange/1",
     "locale": "es_MX",
     "expression": "0 30 10-13 ? * WED,FRI",
-    "expected": "A 30 minutos después de la hora, entre 10:00 A. M. y 01:59 P. M., solo el miércoles y viernes",
+    "expected": "A 30 minutos después de la hora, entre las 10:00 A. M. y las 01:59 P. M., solo el miércoles y viernes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4388,7 +4388,7 @@
     "id": "es_MX/TestBetweenWithInterval/1",
     "locale": "es_MX",
     "expression": "2-59/3 1,9,22 11-26 1-6 ?",
-    "expected": "Cada 3 minutos, minutos 2 hasta 59 después de la hora, a 01:00 A. M., 09:00 A. M., y 10:00 P. M., entre el 11 y el 26 día del mes, enero hasta junio",
+    "expected": "Cada 3 minutos, minutos 2 hasta 59 después de la hora, a las 01:00 A. M., 09:00 A. M., y 10:00 P. M., entre el día 11 y el 26 del mes, enero hasta junio",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4421,7 +4421,7 @@
     "id": "es_MX/TestOneYearOnlyWithSeconds/1",
     "locale": "es_MX",
     "expression": "* * * * * * 2013",
-    "expected": "Cada un segundo, solo en 2013",
+    "expected": "Cada segundo, solo en 2013",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4432,7 +4432,7 @@
     "id": "es_MX/TestOneYearOnlyWithoutSeconds/1",
     "locale": "es_MX",
     "expression": "* * * * * 2013",
-    "expected": "Cada un minuto, solo en 2013",
+    "expected": "Cada minuto, solo en 2013",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4443,7 +4443,7 @@
     "id": "es_MX/TestTwoYearsOnly/1",
     "locale": "es_MX",
     "expression": "* * * * * 2013,2014",
-    "expected": "Cada un minuto, solo en 2013 y 2014",
+    "expected": "Cada minuto, solo en 2013 y 2014",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4476,7 +4476,7 @@
     "id": "es_MX/TestSecondsInternalWithStepValue/1",
     "locale": "es_MX",
     "expression": "5/30 * * * * ?",
-    "expected": "Cada 30 segundos, a partir de a 5 segundos después del minuto",
+    "expected": "Cada 30 segundos, empezando a 5 segundos después del minuto",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4487,7 +4487,7 @@
     "id": "es_MX/TestMinutesInternalWithStepValue/1",
     "locale": "es_MX",
     "expression": "0 5/30 * * * ?",
-    "expected": "Cada 30 minutos, a partir de a 5 minutos después de la hora",
+    "expected": "Cada 30 minutos, empezando a 5 minutos después de la hora",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4498,7 +4498,7 @@
     "id": "es_MX/TestHoursInternalWithStepValue/1",
     "locale": "es_MX",
     "expression": "* * 5/8 * * ?",
-    "expected": "Cada un segundo, cada 8 horas, a partir de a 05:00 A. M.",
+    "expected": "Cada segundo, cada 8 horas, empezando a las 05:00 A. M.",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
@@ -4509,7 +4509,7 @@
     "id": "es_MX/TestDayOfMonthInternalWithStepValue/1",
     "locale": "es_MX",
     "expression": "0 5 7 2/3 * ? *",
-    "expected": "A las 07:05 A. M., cada 3 días, a partir de el día 2 del mes",
+    "expected": "A las 07:05 A. M., cada 3 días, empezando el día 2 del mes",
     "comparison": "contains_casefold",
     "normalize_apostrophe": false,
     "options": {
