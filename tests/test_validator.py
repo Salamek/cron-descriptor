@@ -327,6 +327,14 @@ def test_six_fields_accept_stepped_years(expression: str) -> None:
 
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     "expression",
+    ["30 9 15 jan-mar * *", "0 9 * * MON-FRI */2", "0 9 * * fri#2 *", "30 15 10 * JAN MON"],
+)
+def test_six_fields_with_month_or_weekday_names(expression: str) -> None:
+    ExpressionValidator().validate(expression)
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    "expression",
     ["5 7 1 * * 2016/0", "5 7 ? * * 2016/0", "5 7 ? * * */0"],
 )
 def test_six_fields_validate_the_detected_year(expression: str) -> None:
