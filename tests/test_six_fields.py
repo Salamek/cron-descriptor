@@ -34,6 +34,10 @@ def test_six_fields_without_seconds(expression: str, expected: str) -> None:
         ("30 15 10 * * */2", "At 10:15:30 AM, every 2 days of the week"),
         ("30 9 ? * MON *", "At 09:30 AM, only on Monday"),
         ("30 9 * * ? *", "At 09:30 AM"),
+        ("30 9 15 jan-mar * *", "At 09:30 AM, on day 15 of the month, January through March"),
+        ("0 9 * * MON-FRI */2", "At 09:00 AM, Monday through Friday, every 2 years"),
+        ("0 9 * * fri#2 *", "At 09:00 AM, on the second Friday of the month"),
+        ("30 15 10 * JAN MON", "At 10:15:30 AM, only on Monday, only in January"),
     ],
 )
 def test_six_fields_default_detection(expression: str, expected: str, options: Options) -> None:

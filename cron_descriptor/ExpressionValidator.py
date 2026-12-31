@@ -62,7 +62,7 @@ class ExpressionValidator:
             for i, expression_part_temp in enumerate(expression_parts_temp):
                 parsed[i + 1] = expression_part_temp
         elif expression_parts_temp_length == 6:
-            is_year_with_no_seconds_part = _six_fields_have_year(expression_parts_temp)
+            is_year_with_no_seconds_part = _six_fields_have_year(expression_parts_temp, self._cron_months, self._cron_days)
             for i, expression_part_temp in enumerate(expression_parts_temp):
                 if is_year_with_no_seconds_part:
                     # Shift parts over by one

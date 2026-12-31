@@ -26,10 +26,15 @@ from typing import ClassVar
 from .Exception import FormatError, MissingFieldError
 
 
-def _six_fields_have_year(parts: list[str]) -> bool:
-    """Detect a year from the last field or a question mark in a day field."""
+def _six_fields_have_year(parts: list[str], months: dict[int, str], weekdays: dict[int, str]) -> bool:
+    """Detect a year from the last field or from an unambiguous day or month field."""
     year_item = r"(?:^|,)\d{4}(?:-\d{4})?(?:/\d+)?(?=,|$)"
-    return bool(re.search(year_item, parts[5])) or "?" in (parts[2], parts[4])
+    if re.search(year_item, parts[5]) or "?" in (parts[2], parts[4]):
+        return True
+
+    # With seconds these fields would be day of month and month, respectively.
+    month, weekday = parts[3].upper(), parts[4].upper()
+    return any(name in month for name in months.values()) or any(name in weekday for name in weekdays.values())
 
 
 class ExpressionParser:
@@ -101,7 +106,7 @@ class ExpressionParser:
                 parsed[i + 1] = expression_part_temp
         elif expression_parts_temp_length == 6:
             has_seconds = self._six_field_expression_has_seconds
-            is_year_with_no_seconds_part = _six_fields_have_year(expression_parts_temp) if has_seconds is None else not has_seconds
+            is_year_with_no_seconds_part = _six_fields_have_year(expression_parts_temp, self._cron_months, self._cron_days) if has_seconds is None else not has_seconds
             for i, expression_part_temp in enumerate(expression_parts_temp):
                 if is_year_with_no_seconds_part:
                     # Shift parts over by one
