@@ -231,7 +231,9 @@ def test_vietnamese_weekday_step(expression: str, expected: str) -> None:
     [
         ("5 * * * *", "Tại phút 5 mỗi giờ"),
         ("0 9 5-10 * *", "Tại 09:00, giữa ngày 5 và 10 của mỗi tháng"),
-        ("0 0 7/3 * *", "Tại 00:00, mỗi 3 ngày, bắt đầu từ vào ngày 7 của mỗi tháng"),
+        ("0 0 7/3 * *", "Tại 00:00, mỗi 3 ngày, bắt đầu vào ngày 7 của mỗi tháng"),
+        ("5/10 * * * *", "Mỗi 10 phút, bắt đầu tại phút 5 mỗi giờ"),
+        ("0 3/4 * * *", "Mỗi 4 giờ, bắt đầu lúc 03:00"),
     ],
 )
 def test_vietnamese_wording(expression: str, expected: str) -> None:

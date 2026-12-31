@@ -211,7 +211,7 @@ msgstr ", mỗi {0} năm"
 #: ExpressionDescriptor.py:449
 #, python-brace-format
 msgid ", starting {0}"
-msgstr ", bắt đầu từ {0}"
+msgstr ", bắt đầu {0}"
 
 #: ExpressionDescriptor.py:462
 msgid " and "
