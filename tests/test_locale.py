@@ -226,6 +226,20 @@ def test_vietnamese_weekday_step(expression: str, expected: str) -> None:
     assert ExpressionDescriptor(expression, locale_code="vi_VN").get_description() == expected
 
 
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
+        ("5 * * * *", "Tại phút 5 mỗi giờ"),
+        ("0 9 5-10 * *", "Tại 09:00, giữa ngày 5 và 10 của mỗi tháng"),
+        ("0 0 7/3 * *", "Tại 00:00, mỗi 3 ngày, bắt đầu vào ngày 7 của mỗi tháng"),
+        ("5/10 * * * *", "Mỗi 10 phút, bắt đầu tại phút 5 mỗi giờ"),
+        ("0 3/4 * * *", "Mỗi 4 giờ, bắt đầu lúc 03:00"),
+    ],
+)
+def test_vietnamese_wording(expression: str, expected: str) -> None:
+    assert ExpressionDescriptor(expression, locale_code="vi_VN").get_description() == expected
+
+
 @pytest.mark.parametrize("catalog", _catalogs(), ids=lambda path: path.stem)  # type: ignore[untyped-decorator]
 def test_days_before_the_last_day_of_the_month_in_every_locale(catalog: Path) -> None:
     descriptor = ExpressionDescriptor("0 0 L-5 * *", locale_code=catalog.stem, use_24hour_time_format=True)
