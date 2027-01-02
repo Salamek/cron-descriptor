@@ -224,6 +224,10 @@ msgid ", {0} days before the last day of the month"
 msgstr ", {0} dias antes do último dia do mês"
 
 #, python-brace-format
+msgid ", {0} days before the last day of the month [singular]"
+msgstr ", {0} dia antes do último dia do mês"
+
+#, python-brace-format
 msgid ", starting {0}"
 msgstr ", iniciando {0}"
 

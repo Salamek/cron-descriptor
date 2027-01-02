@@ -202,6 +202,10 @@ msgstr "după amiază"
 msgid ", {0} days before the last day of the month"
 msgstr ", {0} zile înainte de ultima zi a lunii"
 
+#, python-brace-format
+msgid ", {0} days before the last day of the month [singular]"
+msgstr ", {0} zi înainte de ultima zi a lunii"
+
 #. ComaOnlyInYearX0
 msgid ", only in year {0}"
 msgstr ", doar în {0}"

@@ -107,7 +107,7 @@ def test_invalid_day_of_month_special_tokens(day: str) -> None:
         ("LW", "last weekday"),
         ("lw", "last weekday"),
         ("L-0", "on the last day of the month"),
-        ("L-1", "1 days before"),
+        ("L-1", "1 day before"),
         ("L-30", "30 days before"),
         ("1W", "first weekday"),
         ("15W", "nearest day 15"),

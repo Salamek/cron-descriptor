@@ -195,6 +195,37 @@ def test_catalog_without_the_singular_keeps_its_message() -> None:
     assert descriptor.get_description() == "Bei Minute 1"
 
 
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("locale_code", "clause"),
+    [
+        ("en_US", "1 day before the last day of the month"),
+        ("es_ES", "1 día antes del último día del mes"),
+        ("es_MX", "1 día antes del último día del mes"),
+        ("fr_FR", "1 jour avant le dernier jour du mois"),
+        ("nl_NL", "1 dag vóór de laatste dag van de maand"),
+        ("pt_PT", "1 dia antes do último dia do mês"),
+        ("de_DE", "1 Tag vor dem letzten Tag des Monats"),
+        ("it_IT", "1 giorno prima dell'ultimo giorno del mese"),
+        ("ro_RO", "1 zi înainte de ultima zi a lunii"),
+    ],
+)
+def test_one_day_before_the_last_day_of_the_month_is_singular(locale_code: str, clause: str) -> None:
+    descriptor = ExpressionDescriptor("0 0 L-1 * *", locale_code=locale_code)
+    assert descriptor.get_description().endswith(f", {clause}")
+
+    msgid = ", {0} days before the last day of the month [singular]"
+    po = polib.pofile(str(Path(__file__).resolve().parents[1] / "cron_descriptor" / "locale" / f"{locale_code}.po"))
+    entry = po.find(msgid)
+    assert entry is not None
+    assert descriptor.translate(msgid) == entry.msgstr
+
+
+def test_catalog_without_the_singular_day_keeps_its_message() -> None:
+    descriptor = ExpressionDescriptor("0 0 L-1 * *", locale_code="sv_SE")
+    assert descriptor.translate(", {0} days before the last day of the month [singular]") == ""
+    assert descriptor.get_description() == "Vid 00:00, 1 dagar före den sista dagen i månaden"
+
+
 def _catalogs() -> list[Path]:
     return sorted((Path(__file__).resolve().parents[1] / "cron_descriptor" / "locale").glob("*.mo"))
 

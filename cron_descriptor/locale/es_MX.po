@@ -208,6 +208,10 @@ msgstr "P. M."
 msgid ", {0} days before the last day of the month"
 msgstr ", {0} días antes del último día del mes"
 
+#, python-brace-format
+msgid ", {0} days before the last day of the month [singular]"
+msgstr ", {0} día antes del último día del mes"
+
 #. ComaOnlyInYearX0
 msgid ", only in year {0}"
 msgstr ", solo en {0}"

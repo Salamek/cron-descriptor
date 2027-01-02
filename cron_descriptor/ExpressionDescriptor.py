@@ -656,7 +656,15 @@ class ExpressionDescriptor:
         if offset:
             if int(offset[1]) == 0:
                 return self.translate(", on the last day of the month")
-            return self.translate(", {0} days before the last day of the month").format(offset[1])
+            if int(offset[1]) == 1:
+                # a catalog without the singular keeps the plural message
+                message = (
+                    self.translate(", {0} days before the last day of the month [singular]")
+                    or self.translate(", {0} days before the last day of the month")
+                )
+            else:
+                message = self.translate(", {0} days before the last day of the month")
+            return message.format(offset[1])
 
         return self.get_segment_description(
             expression,

@@ -236,3 +236,7 @@ msgstr ", a partire {0}"
 #, python-brace-format
 msgid ", {0} days before the last day of the month"
 msgstr ", {0} giorni prima dell'ultimo giorno del mese"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month [singular]"
+msgstr ", {0} giorno prima dell'ultimo giorno del mese"

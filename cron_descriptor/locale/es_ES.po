@@ -246,6 +246,10 @@ msgstr ", empezando {0}"
 msgid ", {0} days before the last day of the month"
 msgstr ", {0} días antes del último día del mes"
 
+#, python-brace-format
+msgid ", {0} days before the last day of the month [singular]"
+msgstr ", {0} día antes del último día del mes"
+
 #: ExpressionDescriptor.py:231
 msgid "at {0} seconds past the minute [grThen20]"
 msgstr "a los {0} segundos del minuto"
