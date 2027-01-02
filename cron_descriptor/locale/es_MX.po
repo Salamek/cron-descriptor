@@ -14,11 +14,11 @@ msgstr ""
 
 #. EveryMinute
 msgid "every minute"
-msgstr "cada un minuto"
+msgstr "cada minuto"
 
 #. EveryHour
 msgid "every hour"
-msgstr "cada una hora"
+msgstr "cada hora"
 
 #. AnErrorOccurredWhenGeneratingTheExpressionD
 msgid ""
@@ -34,7 +34,7 @@ msgstr "A las "
 
 #. EveryMinuteBetweenX0AndX1
 msgid "Every minute between {0} and {1}"
-msgstr "Cada un minuto entre las {0} y las {1}"
+msgstr "Cada minuto entre las {0} y las {1}"
 
 #. At
 msgid "At"
@@ -46,7 +46,7 @@ msgstr " y"
 
 #. EverySecond
 msgid "every second"
-msgstr "cada un segundo"
+msgstr "cada segundo"
 
 #. EveryX0Seconds
 msgid "every {0} seconds"
@@ -78,11 +78,11 @@ msgstr "cada {0} horas"
 
 #. BetweenX0AndX1
 msgid "between {0} and {1}"
-msgstr "entre {0} y {1}"
+msgstr "entre las {0} y las {1}"
 
 #. AtX0
 msgid "at {0}"
-msgstr "a {0}"
+msgstr "a las {0}"
 
 #. ComaEveryDay
 msgid ", every day"
@@ -98,7 +98,7 @@ msgstr ", {0} hasta {1}"
 
 #. First
 msgid "first"
-msgstr "primero"
+msgstr "primer"
 
 #. Second
 msgid "second"
@@ -106,7 +106,7 @@ msgstr "segundo"
 
 #. Third
 msgid "third"
-msgstr "tercero"
+msgstr "tercer"
 
 #. Fourth
 msgid "fourth"
@@ -158,7 +158,7 @@ msgstr "primer día hábil"
 
 #. WeekdayNearestDayX0
 msgid "weekday nearest day {0}"
-msgstr "el día más próximo al día hábil {0}"
+msgstr "día hábil más próximo al día {0}"
 
 #. ComaOnTheX0OfTheMonth
 msgid ", on the {0} of the month"
@@ -170,7 +170,7 @@ msgstr ", cada {0} días"
 
 #. ComaBetweenDayX0AndX1OfTheMonth
 msgid ", between day {0} and {1} of the month"
-msgstr ", entre el {0} y el {1} día del mes"
+msgstr ", entre el día {0} y el {1} del mes"
 
 #. ComaOnDayX0OfTheMonth
 msgid ", on day {0} of the month"
@@ -182,11 +182,11 @@ msgstr " y "
 
 #. ComaEveryMinute
 msgid ", every minute"
-msgstr ", cada un minuto"
+msgstr ", cada minuto"
 
 #. ComaEveryHour
 msgid ", every hour"
-msgstr ", cada una hora"
+msgstr ", cada hora"
 
 #. ComaEveryX0Years
 msgid ", every {0} years"
@@ -194,7 +194,7 @@ msgstr ", cada {0} años"
 
 #. CommaStartingX0
 msgid ", starting {0}"
-msgstr ", a partir de {0}"
+msgstr ", empezando {0}"
 
 #. AMPeriod
 msgid "AM"
