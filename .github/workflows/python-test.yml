@@ -5,6 +5,23 @@ on:
   - pull_request
 
 jobs:
+  commit-attribution:
+    name: Commit attribution
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Check commits introduced by this pull request
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: python3 -I tests/check_commit_metadata.py "$BASE_SHA..$HEAD_SHA"
+
   build:
     runs-on: ubuntu-24.04
     strategy:

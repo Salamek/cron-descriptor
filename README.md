@@ -231,6 +231,24 @@ msgfmt -o cron_descriptor/locale/YOUR_LOCALE_CODE.mo cron_descriptor/locale/YOUR
 
 Suggestions and pull requests are welcome.
 
+### Commit attribution
+
+AI-assisted contributions are welcome. Review and test the changes yourself
+and take responsibility for the code you submit. Use your own Git identity
+and credit human co-authors. Keep AI identities out of the author, committer
+and `Co-authored-by` fields. Disable automatic tool attribution and remove
+AI session links and metadata from commit messages before submitting a PR.
+You can describe how you used a tool in the PR description.
+
+The **Commit attribution** check scans the commits introduced by your PR.
+To check your branch locally against an up-to-date `origin/master`, run
+
+```bash
+python tests/check_commit_metadata.py origin/master..HEAD
+```
+
+### Development setup
+
 Keep cron validation rules in `ExpressionValidator`. If malformed input causes
 an unexpected exception in the parser or descriptor, include a regression test
 that reproduces the exception without calling the validator.
