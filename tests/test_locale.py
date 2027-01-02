@@ -393,6 +393,7 @@ def test_translations_add_no_stray_space(locale_code: str, expression: str, expe
         ("he_IL", "0 9 1W * *", "ביום העבודה הראשון של החודש"),
         ("he_IL", "0 9 15W * *", "ביום העבודה הקרוב ל-15 של החודש"),
         ("cs_CZ", "0 9 1W * *", "v první všední den měsíce"),
+        ("sk_SK", "0 9 1W * *", "prvý pracovný deň mesiaca"),
         ("vi_VN", "0 9 LW * *", "vào ngày làm việc cuối cùng của tháng"),
         ("vi_VN", "0 9 1W * *", "vào ngày làm việc đầu tiên của tháng"),
         ("vi_VN", "0 9 15W * *", "vào ngày làm việc gần ngày 15 nhất của tháng"),
