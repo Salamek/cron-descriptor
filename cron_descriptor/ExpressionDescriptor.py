@@ -262,7 +262,8 @@ class ExpressionDescriptor:
             hour_parts = hour_expression.split(",")
             description.append(self.translate("At"))
             for i, hour_part in enumerate(hour_parts):
-                description.append(" ")
+                if description:
+                    description.append(" ")
                 description.append(self.format_time(hour_part, minute_expression))
 
                 if i < (len(hour_parts) - 2):

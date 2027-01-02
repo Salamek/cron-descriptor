@@ -33,7 +33,7 @@ from unittest.mock import patch
 import polib
 import pytest
 
-from cron_descriptor import ExpressionDescriptor, Options
+from cron_descriptor import DescriptionTypeEnum, ExpressionDescriptor, Options
 
 
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
@@ -350,6 +350,45 @@ def test_separator_translations_keep_the_whitespace_of_the_msgid(locale_code: st
 def test_hungarian_hour_list_has_no_double_space() -> None:
     descriptor = ExpressionDescriptor("30 6,14,16 * * *", locale_code="hu_HU", use_24hour_time_format=True)
     assert "14:30 és 16:30" in descriptor.get_description()
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "full", "time_of_day"),
+    [
+        ("30 6,14,16 * * *", "06:30, 14:30 és 16:30", "06:30, 14:30 és 16:30"),
+        ("0 6,14 * * 1", "06:00 és 14:00, csak hétfő", "06:00 és 14:00"),
+    ],
+)
+def test_hungarian_hour_list_does_not_start_with_a_space(expression: str, full: str, time_of_day: str) -> None:
+    descriptor = ExpressionDescriptor(expression, locale_code="hu_HU", use_24hour_time_format=True)
+    assert descriptor.get_description() == full
+    assert descriptor.get_description(DescriptionTypeEnum.TIMEOFDAY) == time_of_day
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("locale_code", "expected"),
+    [
+        ("en_US", "At 06:30, 14:30 and 16:30"),
+        ("de_DE", "Um 06:30, 14:30 und 16:30"),
+    ],
+)
+def test_hour_list_keeps_the_text_before_the_first_time(locale_code: str, expected: str) -> None:
+    descriptor = ExpressionDescriptor("30 6,14,16 * * *", locale_code=locale_code, use_24hour_time_format=True)
+    assert descriptor.get_description() == expected
+
+
+@pytest.mark.parametrize("catalog", _catalogs(), ids=lambda path: path.stem)  # type: ignore[untyped-decorator]
+@pytest.mark.parametrize("expression", ["30 6,14,16 * * *", "0 6,14 * * 1"])  # type: ignore[untyped-decorator]
+@pytest.mark.parametrize("use_24hour_time_format", [True, False])  # type: ignore[untyped-decorator]
+def test_hour_list_has_no_outer_space_in_every_locale(
+    catalog: Path, expression: str, *, use_24hour_time_format: bool,
+) -> None:
+    descriptor = ExpressionDescriptor(
+        expression, locale_code=catalog.stem, use_24hour_time_format=use_24hour_time_format,
+    )
+    for description_type in (DescriptionTypeEnum.FULL, DescriptionTypeEnum.TIMEOFDAY):
+        description = descriptor.get_description(description_type)
+        assert description == description.strip(" ")
 
 
 def test_no_translation_adds_a_double_space() -> None:
