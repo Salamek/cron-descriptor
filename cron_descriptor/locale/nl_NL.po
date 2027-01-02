@@ -230,6 +230,10 @@ msgid ", {0} days before the last day of the month"
 msgstr ", {0} dagen vóór de laatste dag van de maand"
 
 #, python-brace-format
+msgid ", {0} days before the last day of the month [singular]"
+msgstr ", {0} dag vóór de laatste dag van de maand"
+
+#, python-brace-format
 msgid "at {0} seconds past the minute [singular]"
 msgstr "op {0} seconde na de minuut"
 

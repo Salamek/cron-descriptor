@@ -232,3 +232,7 @@ msgstr ", alle {0} Wochen"
 #, python-brace-format
 msgid ", {0} days before the last day of the month"
 msgstr ", {0} Tage vor dem letzten Tag des Monats"
+
+#, python-brace-format
+msgid ", {0} days before the last day of the month [singular]"
+msgstr ", {0} Tag vor dem letzten Tag des Monats"
